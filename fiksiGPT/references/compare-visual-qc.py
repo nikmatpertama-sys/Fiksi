@@ -202,10 +202,27 @@ def main() -> int:
 
     # Validate scene locks at leaf-path granularity.
     base_flat, cand_flat = flatten(base_lock), flatten(cand_lock)
-    changed_paths = sorted(
+    all_changed = sorted(
         path for path in set(base_flat) | set(cand_flat)
         if base_flat.get(path, object()) != cand_flat.get(path, object())
     )
+    # Root provenance metadata (script/action/story/world hashes, baseline
+    # label, timestamps) is version provenance, not a scene-lock change.
+    # Only paths inside /scenes participate in scene-lock regression checks;
+    # unknown non-scene changes are still reported so nothing is hidden.
+    SCENE_KEYS = {"episode_id", "script_sha256", "scene_sequence_sha256",
+                  "action_events_sha256", "story_ts_sha256", "world_ts_sha256",
+                  "baseline", "generated_at", "version", "schema_version"}
+    changed_paths = []
+    metadata_paths = []
+    for path in all_changed:
+        key = path.strip("/").split("/", 1)[0]
+        if path == "/scenes" or path.startswith("/scenes/"):
+            changed_paths.append(path)
+        elif "/" not in path.strip("/") and key in SCENE_KEYS:
+            metadata_paths.append(path)
+        else:
+            changed_paths.append(path)
     approved_scene_paths: list[str] = []
     for entry in allow["scene_changes"]:
         if not isinstance(entry, dict):
@@ -253,6 +270,8 @@ def main() -> int:
     print(f"Aksi FAIL yang diperbaiki: {fixed}")
     print(f"Regresi PASS→FAIL: {regressions}")
     print(f"Perubahan scene-lock: {len(changed_paths)} | diizinkan: {len(approved_scene_paths)}")
+    if metadata_paths:
+        print(f"Metadata provenance berubah (bukan perubahan scene): {len(metadata_paths)}")
     for note in allowed_notes:
         print(note)
     if issues:
