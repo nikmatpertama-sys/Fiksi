@@ -83,3 +83,5 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Tidak mengubah aturan VO, QC, gaya visual, naskah, atau template render.
 
 - Memperbaiki template workflow render: paket Ubuntu `libegl1-mesa` tidak tersedia di runner (ganti ke `libegl1` seperti workflow render yang terbukti jalan).
+
+- Memperbaiki script template render agar tahan output ffprobe CSV berakhiran koma (`-of csv=p=0` di ffmpeg baru): `sed 's/,$//'` pada hitung frame/FPS/audio dan `sed 's/[,x]$//'` pada dimensi di `render-animatic-chunk.sh`, `render-chunk.sh`, `verify-chunks.sh`, `merge-final.sh` (disamakan dengan script yang terbukti jalan di repo render).
