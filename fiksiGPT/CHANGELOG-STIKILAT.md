@@ -129,3 +129,30 @@ Revisi ini memakai laporan `laporan-lengkap-rick-clips-stikilat-protokol-v2.md` 
 - Panduan Rick Clips belum diuji pada episode baru; efeknya ke kualitas visual baru bisa dinilai pada produksi berikutnya.
 - Klaim tentang musik/SFX, model suara, kontak prop per frame, dan gerak kamera persis video referensi tetap `[UNVERIFIED]` di laporan dan tidak dijadikan gate.
 - Bobot relatif penilaian selera naskah terhadap arah Stikilat baru tetap penilaian verifier fresh berbatas 2 putaran selera; tidak ada skor otomatis baru.
+
+
+## Follow-up fix — satu arah kreatif (Stikilat + Rick Clips), CAS diturunkan ke arsip, checker ketat (27 Desember 2026)
+
+Perbaikan terfokus atas revisi sebelumnya; commit awal `de01c12`, dikerjakan langsung di `main`. Bagian ini menggantikan butir revisi sebelumnya yang bertentangan (mis. yang masih menyebut CAS look sebagai target aktif atau gate tampilan).
+
+### Prioritas dan status CAS
+- Menambahkan bagian **"Prioritas aturan"** di `SKILL.md` dan `references/arah-kreatif-stikilat-rick-clips.md`: (1) kebutuhan kreatif user, (2) cerita Stikilat + visual/animasi/komposisi/kamera Rick Clips, (3) kontrak teknis pipeline, (4) nilai tampilan CAS lama sebagai catatan arsip.
+- **Kontrak teknis dipertahankan:** skema data, action-events, `scene-sequence`, facing sync (`viewOf`/`keyEnd`), integritas frame/timing, registry pixel landscape, kompatibilitas render, nama ekspresi face library, kode cast satu sumber, template GitHub render, `short_qa.py`.
+- **Lock gaya CAS diturunkan/ dihapus sebagai syarat:** "char/art style/camera movement/QC sama persis CAS", skor akhir Bridge CAS, side-by-side lawan contoh CAS sebagai ambang lulus, proporsi/ink/palet/lighting/DOF/pose/CAS sebagai gate tampilan, "cut hanya di batas lokasi" sebagai syarat mutlak, dan skor kategori CAS. Nilai tersebut tetap ada sebagai default teknis/arsip; "CAS look" hanya aktif bila user memintanya eksplisit.
+- Rick Clips menjadi arah aktif di Tahap 2, 3, 5, 5g, Gate 3/5/8, checklist final, dan QA final; angka kamera Tahap 5a menjadi default teknis yang boleh diadaptasi selama deterministik, termotivasi, dan tercatat di tabel kamera.
+
+### Duplikasi dan aturan penutup
+- Menambahkan **"Aturan kanonik penutup, pepatah, dan CTA"** di `SKILL.md`; enam salinan panjang yang berulang diganti rujukan singkat. Pepatah opsional, sambungan/CTA ke penonton opsional, CTA generik subscribe/like/share tetap dilarang, penutup wajib membayar pembukaan, penutup tanpa CTA tetap sah.
+- Memperbaiki punctuation ganda `sah..` di seluruh `SKILL.md`.
+
+### Checker integritas
+- `references/check-skill-integrity.py` ditulis ulang: mirror dan ZIP wajib ada (hilang = FAIL, exit 1); daftar + isi byte mirror dan ZIP dicek; ZIP memeriksa validitas, akar `fiksiGPT/`, entri ganda, entri di luar akar, file ekstra/hilang, entri cache/.pyc; secret scan tetap jalan; flag `--skip-mirror`/`--skip-zip` eksplisit dicetak SKIP (bukan PASS).
+- Diuji dengan fixture sementara: 1 kasus valid PASS dan 13 kasus negatif (mirror hilang, ZIP hilang, isi mirror beda, file mirror ekstra/hilang, isi ZIP beda, entri ZIP ganda, file ZIP ekstra/hilang, entri di luar akar, SKILL.md kanonis hilang, referensi lokal hilang, mirror+ZIP hilang) semuanya exit 1 dengan alasan tercetak.
+
+### Renderer / runtime
+- Inspeksi `dontol-episode-export-243/remotion-project/src/videos/dontol2/` (dan salinan episode lain): semuanya sumber episode Dontol/spesifik episode (dilindungi, tidak diubah). Script generik di paket skill (`github-render/scripts`, validator, helper QC) tidak berisi logika tampilan CAS. Tidak ada perubahan kode runtime generik; kualitas visual Rick Clips tetap `UNVERIFIED` sampai ada render yang diinspeksi visual.
+
+### File diubah
+- `fiksiGPT/SKILL.md`, `fiksiGPT/CHANGELOG-STIKILAT.md`, `fiksiGPT/README.md`, `fiksiGPT/references/arah-kreatif-stikilat-rick-clips.md`, `fiksiGPT/references/qc-berlapis.md`, `fiksiGPT/references/check-skill-integrity.py`.
+- Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan `fiksi1.zip`.
+- Tidak diubah: naskah, narasi, scene data, aset, source animasi, render/animatic Dontol, `dontol-episode-export-243-upload.zip`, workflow GitHub Actions (tidak dijalankan).

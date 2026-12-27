@@ -141,7 +141,7 @@ Pakai alat yang sudah ada sebelum membuat validator baru:
 - `references/compare-visual-qc.py` — regresi aksi/scene-lock antar baseline.
 - `references/visual-qc-repair-templates.md` — format `scene-lock.json`,
   `allowed-scene-changes.json`, `failure-clusters.md`, `action-proof.csv`.
-- `short_qa.py` (proyek CAS/episode) — QA teknis frame final.
+- `short_qa.py` (proyek episode) — QA teknis frame final.
 
 Semua alat otomatis hanya membuktikan lapisan A. Lapisan B–D tetap wajib
 verifier fresh yang memeriksa bukti nyata.

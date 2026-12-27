@@ -12,11 +12,11 @@ thumbnail, caption, serah terima), dengan trigger **`cf`**.
 | `CHANGELOG-STIKILAT.md` | Riwayat perubahan skill dan keputusan konflik. |
 | `references/muse-protocol.md` | Protokol eksekusi A–E, kosakata status, template laporan. |
 | `references/qc-berlapis.md` | QC lapisan struktural/semantik/perseptual/audio, aksi kritis, template bukti. |
-| `references/arah-kreatif-stikilat-rick-clips.md` | Panduan arah cerita Stikilat + visual/kamera/subtitle Rick Clips + label bukti. |
+| `references/arah-kreatif-stikilat-rick-clips.md` | Panduan arah cerita Stikilat + visual/kamera/subtitle Rick Clips, prioritas aturan, status CAS, label bukti. |
 | `references/visual-qc-repair-templates.md` | Template `scene-lock.json`, `allowed-scene-changes.json`, `failure-clusters.md`, `action-proof.csv`. |
 | `references/validate-animation-contract.py` | Validator struktural kontrak animasi (bukan bukti visual). |
 | `references/compare-visual-qc.py` | Pemeriksa regresi aksi/scene-lock antar baseline. |
-| `references/check-skill-integrity.py` | Cek integritas paket: frontmatter, tautan referensi, mirror, ZIP, secret. |
+| `references/check-skill-integrity.py` | Cek integritas paket: frontmatter, tautan referensi, mirror wajib, ZIP wajib, secret. |
 | `references/github-render.md`, `github-render.yml`, `github-render/` | Template GitHub Actions render (stills/animatic/render, merge `animatic`/`animation`/`final`). |
 
 ## Cara pasang
@@ -28,7 +28,7 @@ thumbnail, caption, serah terima), dengan trigger **`cf`**.
 2. Pastikan `SKILL.md` berada tepat di `fiksiGPT/SKILL.md` dan semua path
    `references/...` ada relatif terhadap folder skill itu.
 3. Prasyarat pipeline (lihat bagian "Cek kesiapan" di `SKILL.md`): Node,
-   Python 3, ffmpeg; skill CAS (`claude-animated-shorts`) dan humanizer bila
+   Python 3, ffmpeg; referensi teknis lama (opsional) dan humanizer bila
    tersedia di mesin; repo render GitHub terpisah untuk komputasi berat;
    kredensial VO hanya lewat secure entry (jangan di file/chat/repo).
 4. Pemicu: tulis **`cf`** untuk pipeline penuh, atau **`cf <nama-episode>`**
@@ -40,8 +40,12 @@ thumbnail, caption, serah terima), dengan trigger **`cf`**.
    ```
 
    Skrip memeriksa frontmatter, keberadaan file yang dirujuk `SKILL.md`,
-   kesamaan mirror `dontol-episode-export-243/skill/fiksiGPT/`, isi ZIP
-   `fiksi1.zip`, dan pola secret sederhana. Exit 0 = semua PASS.
+   daftar dan isi mirror `dontol-episode-export-243/skill/fiksiGPT/`,
+   validitas dan isi ZIP `fiksi1.zip` (termasuk nama entri ganda, file
+   ekstra/hilang, entri di luar akar `fiksiGPT/`), dan pola secret
+   sederhana. Mirror dan ZIP wajib ada; keduanya hilang = FAIL. Exit 0 =
+   semua PASS. Flag `--skip-mirror` / `--skip-zip` hanya untuk mode
+   eksplisit dan dicetak SKIP, bukan PASS.
 
 ## Paket ZIP
 

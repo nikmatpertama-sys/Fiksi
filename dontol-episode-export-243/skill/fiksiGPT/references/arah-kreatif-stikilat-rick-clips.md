@@ -4,8 +4,9 @@ Dokumen ini adalah **panduan arah kreatif**, bukan gate angka baru. Targetnya
 adalah bahasa visual dan kualitas bercerita yang dihasilkan, bukan meniru
 teknologi produksi internal video referensi. Kontrak Fiksi yang sudah ada
 (format landscape 1280×720, 1.000–1.500 kata terucap, tanpa musik, word-aligned
-subtitle, animatic internal full-episode, gate persetujuan user, CAS look)
-tetap berlaku.
+subtitle, animatic internal full-episode, gate persetujuan user) tetap berlaku.
+Nilai tampilan CAS lama adalah catatan implementasi arsip, bukan target atau
+gate penerimaan; aktifkan "CAS look" hanya bila user memintanya eksplisit.
 
 Bukti mana yang termasuk pengamatan, interpretasi, atau belum terverifikasi
 dicatat di bagian akhir dokumen.
@@ -69,7 +70,7 @@ Kualitas yang dituju:
   adalah perkiraan visual referensi, **bukan spesifikasi keras**; jangan
   mengunci gerbang angka rasio kepala.
 - Penampilan 2D/semi-2D tetap cocok bila ditempatkan meyakinkan di dunia
-  berdimensi (sesuai arsitektur billboard karakter CAS di dunia 3D Fiksi).
+  berdimensi (sesuai arsitektur billboard karakter 2D/semi-2D di dunia 3D Fiksi).
 - Orientasi kepala, fitur wajah, sudut badan, anggota tubuh, gestur, dan
   postur ekspresif.
 - Lingkungan detail, bertekstur, dan relevan dengan cerita, dengan pemisahan
@@ -146,7 +147,9 @@ Hindari kegagalan visual yang umum terlihat:
 - Angka perubahan framing yang lebih sering di bagian aktif dan tahanan lebih
   panjang di bagian emosi hanyalah **panduan awal**, bukan ambang lulus/gagal
   universal. Jangan memaksa cut setiap jumlah detik tetap.
-- Grammar kamera CAS dan angka terukurnya di Tahap 5a tetap berlaku.
+- Kontrak kamera Tahap 5a tetap berlaku; angka templat CAS di dalamnya adalah
+default teknis yang boleh diadaptasi selama deterministik, termotivasi cerita,
+dan tercatat di tabel kamera. Cut di dalam lokasi boleh bila termotivasi.
 
 ## 6. Subtitle
 
@@ -194,4 +197,16 @@ Tidak diadopsi sebagai gate keras:
   preview klip pendek.
 - Mengganti seluruh pipeline karakter menjadi 3D penuh tanpa bukti penyebab.
 - Menghapus aturan lama yang masih relevan (1.000–1.500 kata, 1280×720, tanpa
-  musik, CAS look, approval gates).
+  musik, approval gates).
+
+## 9. Prioritas aturan dan status CAS
+
+Urutan prioritas: (1) kebutuhan kreatif user saat ini; (2) cerita Stikilat +
+visual/animasi/komposisi/kamera Rick Clips; (3) kontrak teknis pipeline yang
+kompatibel (data, action-events, facing sync, timing/frame, registry pixel
+landscape, kompatibilitas render); (4) nilai tampilan CAS lama sebagai catatan
+arsip. Lock gaya CAS (tampilan karakter persis CAS, arah seni persis CAS,
+gerak/kamera persis CAS, skor look-match CAS, "cut hanya di batas lokasi"
+sebagai syarat mutlak) diturunkan menjadi default/panduan dan tidak boleh
+menimpa target Rick Clips. Arsitektur billboard 2D/semi-2D + dunia 3D painted
+tetap dipakai sampai ada bukti render yang menunjukkan ia menghalangi target.
