@@ -1,0 +1,53 @@
+scene_id,beat_id,beat_title,sequence_index,visual_ids,start_frame,end_frame,proof_frame_start,proof_frame_end,verdict,actions_pass,actions_total,verdict_reason
+S001,B01,"Kantor pengiriman, ruang rapat, Senin pagi",0,V001,0,120,0,120,PASS,11,11,semua aksi terbaca
+S002,B01,"Kantor pengiriman, ruang rapat, Senin pagi",1,V002,120,1006,120,1006,PASS,5,5,semua aksi terbaca
+S003,B01,"Kantor pengiriman, ruang rapat, Senin pagi",2,V003,1007,1395,1007,1395,FAIL,3,4,gagal: A020
+S004,B01,"Kantor pengiriman, ruang rapat, Senin pagi",3,V004,1396,1743,1396,1743,FAIL,2,5,"gagal: A022, A024, A025"
+S005,B01,"Kantor pengiriman, ruang rapat, Senin pagi",4,V005,1744,2864,1744,2864,PASS,3,3,semua aksi terbaca
+S006,B01,"Kantor pengiriman, ruang rapat, Senin pagi",5,V006,2865,2963,2865,2963,FAIL,2,8,"gagal: A029, A031, A032, A034, A035, A036"
+S007,B02,"Halaman rumah di kampung, masa kecil Dontol",6,V007,2963,3226,2963,3226,PASS,7,7,semua aksi terbaca
+S008,B02,"Halaman rumah di kampung, masa kecil Dontol",7,V008,3226,3625,3226,3625,FAIL,1,2,gagal: A045
+S009,B02,"Halaman rumah di kampung, masa kecil Dontol",8,V009,3626,3934,3626,3934,PASS,7,7,semua aksi terbaca
+S010,B02,"Halaman rumah di kampung, masa kecil Dontol",9,V010,3935,4262,3935,4262,PASS,4,4,semua aksi terbaca
+S011,B02,"Halaman rumah di kampung, masa kecil Dontol",10,V011,4263,4683,4263,4683,FAIL,5,8,"gagal: A061, A063, A064"
+S012,B02,"Halaman rumah di kampung, masa kecil Dontol",11,V012,4684,4967,4684,4967,FAIL,2,5,"gagal: A067, A068, A069"
+S013,B02,"Halaman rumah di kampung, masa kecil Dontol",12,V013,4967,5012,4967,5012,FAIL,1,2,gagal: A071
+S014,B03,"Rumah orang tua di kampung, Senin malam",13,V014,5012,5384,5012,5384,FAIL,6,8,"gagal: A075, A076"
+S015,B03,"Rumah orang tua di kampung, Senin malam",14,V015,5384,6523,5384,6523,FAIL,2,6,"gagal: A081, A082, A083, A085"
+S016,B03,"Rumah orang tua di kampung, Senin malam",15,V016,6524,6895,6524,6895,FAIL,1,3,"gagal: A086, A087"
+S017,B03,"Rumah orang tua di kampung, Senin malam",16,V017,6896,7368,6896,7368,FAIL,2,3,gagal: A090
+S018,B03,"Rumah orang tua di kampung, Senin malam",17,V018,7369,7611,7369,7611,FAIL,3,5,"gagal: A092, A094"
+S019,B03,"Rumah orang tua di kampung, Senin malam",18,V019,7612,7700,7612,7700,FAIL,2,4,"gagal: A098, A100"
+S020,B03,"Rumah orang tua di kampung, Senin malam",19,V020,7700,7866,7700,7866,FAIL,2,3,gagal: A101
+S021,B03,"Rumah orang tua di kampung, Senin malam",20,V021,7866,8150,7866,8150,FAIL,2,5,"gagal: A106, A107, A108"
+S022,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",21,V022,8150,8765,8150,8765,PASS,6,6,semua aksi terbaca
+S023,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",22,V023,8766,9041,8766,9041,FAIL,2,3,gagal: A117
+S024,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",23,V024,9042,9462,9042,9462,FAIL,3,4,gagal: A118
+S025,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",24,V025,9463,9673,9463,9673,FAIL,0,3,"gagal: A122, A123, A124"
+S026,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",25,V026,9674,9916,9674,9916,FAIL,2,4,"gagal: A125, A127"
+S027,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",26,V027,9916,10079,9916,10079,FAIL,3,4,gagal: A129
+S028,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",27,V028,10080,10309,10080,10309,PASS,5,5,semua aksi terbaca
+S029,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",28,V029,10309,10741,10309,10741,FAIL,0,3,"gagal: A138, A139, A140"
+S030,B04,"Kantor pengiriman, meja Nadia, Selasa pagi",29,V030,10741,10875,10741,10875,FAIL,3,4,gagal: A142
+S031,B05,"Agen pengiriman di kampung, Selasa sore",30,V031,10875,11428,10875,11428,FAIL,10,12,"gagal: A147, A152"
+S032,B05,"Agen pengiriman di kampung, Selasa sore",31,V032,11429,11537,11429,11537,FAIL,0,2,"gagal: A157, A158"
+S033,B05,"Agen pengiriman di kampung, Selasa sore",32,V033,11538,12093,11538,12093,FAIL,0,5,"gagal: A159, A160, A161, A162, A163"
+S034,B05,"Agen pengiriman di kampung, Selasa sore",33,V034,12094,12667,12094,12667,FAIL,1,4,"gagal: A165, A166, A167"
+S035,B05,"Agen pengiriman di kampung, Selasa sore",34,V035,12668,12949,12668,12949,FAIL,1,4,"gagal: A169, A170, A171"
+S036,B05,"Agen pengiriman di kampung, Selasa sore",35,V036,12950,13447,12950,13447,PASS,4,4,semua aksi terbaca
+S037,B05,"Agen pengiriman di kampung, Selasa sore",36,V037,13447,13609,13447,13609,PASS,3,3,semua aksi terbaca
+S038,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",37,V038,13609,13965,13609,13965,FAIL,7,8,gagal: A186
+S039,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",38,V039,13966,14257,13966,14257,FAIL,4,6,"gagal: A190, A192"
+S040,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",39,V040,14258,14500,14258,14500,FAIL,1,3,"gagal: A193, A195"
+S041,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",40,V041,14501,14739,14501,14739,FAIL,2,5,"gagal: A196, A199, A200"
+S042,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",41,V042,14740,14916,14740,14916,FAIL,1,3,"gagal: A201, A203"
+S043,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",42,V043,14916,15051,14916,15051,FAIL,3,4,gagal: A207
+S044,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",43,V044,15052,15540,15052,15540,FAIL,0,3,"gagal: A208, A209, A210"
+S045,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",44,V045,15541,15890,15541,15890,FAIL,0,2,"gagal: A211, A212"
+S046,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",45,V046,15891,16131,15891,16131,PASS,4,4,semua aksi terbaca
+S047,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",46,V047,16132,16417,16132,16417,PASS,5,5,semua aksi terbaca
+S048,B06,"Kantor pengiriman, ruang rapat, Rabu pagi",47,V048,16418,16636,16418,16636,FAIL,4,6,"gagal: A225, A226"
+S049,B07,"Kantor pengiriman, ruang rapat, sebulan kemudian",48,V049,16636,17037,16636,17037,FAIL,5,6,gagal: A233
+S050,B07,"Kantor pengiriman, ruang rapat, sebulan kemudian",49,V050,17038,17399,17038,17399,FAIL,4,5,gagal: A236
+S051,B07,"Kantor pengiriman, ruang rapat, sebulan kemudian",50,V051,17400,17943,17400,17943,FAIL,0,4,"gagal: A239, A240, A241, A242"
+S052,B07,"Kantor pengiriman, ruang rapat, sebulan kemudian",51,V052,17943,20013,17943,20013,FAIL,5,8,"gagal: A244, A245, A250"

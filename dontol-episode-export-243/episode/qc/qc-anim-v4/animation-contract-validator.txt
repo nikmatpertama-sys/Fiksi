@@ -1,0 +1,7 @@
+python references/validate-animation-contract.py --script /home/hatch/workspace/films/cerita-fiksi-stikilat/dontol-tong-kosong/running-2026-12-24-stikilat-revisi-ending-v2/SCRIPT.md --script-lock /home/hatch/workspace/films/cerita-fiksi-stikilat/dontol-tong-kosong/running-2026-12-24-stikilat-revisi-ending-v2/script-lock.json --sequence /home/hatch/workspace/films/cerita-fiksi-stikilat/dontol-tong-kosong/running-2026-12-24-stikilat-revisi-ending-v2/animation/scene-sequence.json --actions /home/hatch/workspace/films/cerita-fiksi-stikilat/dontol-tong-kosong/running-2026-12-24-stikilat-revisi-ending-v2/animation/action-events.json --timeline /home/hatch/workspace/films/cerita-fiksi-stikilat/dontol-tong-kosong/running-2026-12-24-stikilat-revisi-ending-v2/animation/action-timeline.csv --story ~/workspace/films/cas/src/videos/dontol2/story.ts
+PASS — animation contract struktural
+script_sha256=c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4
+beats=7 scenes=52 visuals=52 actions=250 holds=0
+fps=30 total_frames=20014
+CATATAN: PASS ini hanya validasi struktur; verifier fresh tetap wajib mencocokkan SCRIPT.md dengan animatic full.
+exit_code=0

@@ -1,0 +1,269 @@
+{
+ "action_changes": [],
+ "scene_changes": [
+  {
+   "scene_id": "S012",
+   "paths": [
+    "/scenes/S012/actions/A066/motion",
+    "/scenes/S012/actors",
+    "/scenes/S012/props"
+   ],
+   "action_ids": [
+    "A066"
+   ],
+   "reason": "RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat"
+  },
+  {
+   "scene_id": "S012",
+   "paths": [
+    "/scenes/S012/actions/A067/motion",
+    "/scenes/S012/actors",
+    "/scenes/S012/props"
+   ],
+   "action_ids": [
+    "A067"
+   ],
+   "reason": "RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905"
+  },
+  {
+   "scene_id": "S012",
+   "paths": [
+    "/scenes/S012/actions/A068/motion",
+    "/scenes/S012/actors",
+    "/scenes/S012/props"
+   ],
+   "action_ids": [
+    "A068"
+   ],
+   "reason": "RC-01 segmen kamera simultan digeser sesudah kontak menulis A067, tetap tampil f4906-4935"
+  },
+  {
+   "scene_id": "S012",
+   "paths": [
+    "/scenes/S012/actions/A069/motion",
+    "/scenes/S012/actors",
+    "/scenes/S012/props"
+   ],
+   "action_ids": [
+    "A069"
+   ],
+   "reason": "RC-01 segmen kamera simultan digeser, tetap tampil f4936-4967"
+  },
+  {
+   "scene_id": "S024",
+   "paths": [
+    "/scenes/S024/actions/A118/motion",
+    "/scenes/S024/actors",
+    "/scenes/S024/props"
+   ],
+   "action_ids": [
+    "A118"
+   ],
+   "reason": "RC-02 tangan mengetik di belakang laptop: dirL/dirR sisi keyboard"
+  },
+  {
+   "scene_id": "S024",
+   "paths": [
+    "/scenes/S024/actions/A120/motion",
+    "/scenes/S024/actors",
+    "/scenes/S024/props"
+   ],
+   "action_ids": [
+    "A120"
+   ],
+   "reason": "RC-03 teks laptop terpotong rambut: camDist/camOff lokal safe-area"
+  },
+  {
+   "scene_id": "S026",
+   "paths": [
+    "/scenes/S026/actions/A125/motion",
+    "/scenes/S026/actors",
+    "/scenes/S026/props"
+   ],
+   "action_ids": [
+    "A125"
+   ],
+   "reason": "RC-04 gaze frontal: rotY/look/head ke laptop dipertegas"
+  },
+  {
+   "scene_id": "S026",
+   "paths": [
+    "/scenes/S026/actions/A127/motion",
+    "/scenes/S026/actors",
+    "/scenes/S026/props"
+   ],
+   "action_ids": [
+    "A127"
+   ],
+   "reason": "RC-05 sampul menekuk tidak terbaca: grip squeeze world.ts + skala/rotasi prop"
+  },
+  {
+   "scene_id": "S029",
+   "paths": [
+    "/scenes/S029/actions/A139/motion",
+    "/scenes/S029/actors",
+    "/scenes/S029/props"
+   ],
+   "action_ids": [
+    "A139"
+   ],
+   "reason": "RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat"
+  },
+  {
+   "scene_id": "S033",
+   "paths": [
+    "/scenes/S033/actions/A161/motion",
+    "/scenes/S033/actors",
+    "/scenes/S033/props"
+   ],
+   "action_ids": [
+    "A161"
+   ],
+   "reason": "RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo"
+  },
+  {
+   "scene_id": "S033",
+   "paths": [
+    "/scenes/S033/actions/A162/motion",
+    "/scenes/S033/actors",
+    "/scenes/S033/props"
+   ],
+   "action_ids": [
+    "A162"
+   ],
+   "reason": "RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo"
+  },
+  {
+   "scene_id": "S033",
+   "paths": [
+    "/scenes/S033/actions/A163/motion",
+    "/scenes/S033/actors",
+    "/scenes/S033/props"
+   ],
+   "action_ids": [
+    "A163"
+   ],
+   "reason": "RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku"
+  },
+  {
+   "scene_id": "S034",
+   "paths": [
+    "/scenes/S034/actions/A165/motion",
+    "/scenes/S034/actors",
+    "/scenes/S034/props"
+   ],
+   "action_ids": [
+    "A165"
+   ],
+   "reason": "RC-01 segmen kamera Dontol mencatat diperpanjang, segmen teks dipadatkan"
+  },
+  {
+   "scene_id": "S034",
+   "paths": [
+    "/scenes/S034/actions/A166/motion",
+    "/scenes/S034/actors",
+    "/scenes/S034/props"
+   ],
+   "action_ids": [
+    "A166"
+   ],
+   "reason": "RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar"
+  },
+  {
+   "scene_id": "S034",
+   "paths": [
+    "/scenes/S034/actions/A167/motion",
+    "/scenes/S034/actors",
+    "/scenes/S034/props"
+   ],
+   "action_ids": [
+    "A167"
+   ],
+   "reason": "RC-06 kontinuitas bodyFrom Dimas mengikuti akhir A163"
+  },
+  {
+   "scene_id": "S035",
+   "paths": [
+    "/scenes/S035/actions/A169/motion",
+    "/scenes/S035/actors",
+    "/scenes/S035/props"
+   ],
+   "action_ids": [
+    "A169"
+   ],
+   "reason": "RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo"
+  },
+  {
+   "scene_id": "S036",
+   "paths": [
+    "/scenes/S036/actions/A173/motion",
+    "/scenes/S036/actors",
+    "/scenes/S036/props"
+   ],
+   "action_ids": [
+    "A173"
+   ],
+   "reason": "RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan"
+  },
+  {
+   "scene_id": "S037",
+   "paths": [
+    "/scenes/S037/actions/A178/motion",
+    "/scenes/S037/actors",
+    "/scenes/S037/props"
+   ],
+   "action_ids": [
+    "A178"
+   ],
+   "reason": "RC-05 kontinuitas body Dontol teras mengikuti A173"
+  },
+  {
+   "scene_id": "S041",
+   "paths": [
+    "/scenes/S041/actions/A196/motion",
+    "/scenes/S041/actors",
+    "/scenes/S041/props"
+   ],
+   "action_ids": [
+    "A196"
+   ],
+   "reason": "RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard"
+  },
+  {
+   "scene_id": "S046",
+   "paths": [
+    "/scenes/S046/actions/A214/motion",
+    "/scenes/S046/actors",
+    "/scenes/S046/props"
+   ],
+   "action_ids": [
+    "A214"
+   ],
+   "reason": "RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak"
+  },
+  {
+   "scene_id": "S048",
+   "paths": [
+    "/scenes/S048/actions/A225/motion",
+    "/scenes/S048/actors",
+    "/scenes/S048/props"
+   ],
+   "action_ids": [
+    "A225"
+   ],
+   "reason": "RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge"
+  },
+  {
+   "scene_id": "S012",
+   "paths": [
+    "/action_events_sha256",
+    "/world_ts_sha256"
+   ],
+   "action_ids": [
+    "A066",
+    "A127"
+   ],
+   "reason": "hash config berubah karena edit motion batch 1 + grip squeeze world.ts"
+  }
+ ]
+}

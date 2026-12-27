@@ -1,0 +1,138 @@
+{
+ "action_changes": [],
+ "scene_changes": [
+  {
+   "scene_id": "S024",
+   "paths": [
+    "/scenes/S024/actions/A118/motion",
+    "/scenes/S024/actions/A121/motion",
+    "/scenes/S024/actors/Nadia/body_offset"
+   ],
+   "action_ids": [
+    "A118",
+    "A121"
+   ],
+   "reason": "A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119"
+  },
+  {
+   "scene_id": "S024",
+   "paths": [
+    "/scenes/S024/actions/A119/motion"
+   ],
+   "action_ids": [
+    "A119"
+   ],
+   "reason": "A119 regresi Dontol luar frame: kunci kamera identik A118 (Nadia+Dontol+laptop dist2.35) supaya aktor simultan dalam frame"
+  },
+  {
+   "scene_id": "S024",
+   "paths": [
+    "/scenes/S024/actions/A120/motion"
+   ],
+   "action_ids": [
+    "A120"
+   ],
+   "reason": "A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat"
+  },
+  {
+   "scene_id": "S026",
+   "paths": [
+    "/scenes/S026/actions/A125/motion"
+   ],
+   "action_ids": [
+    "A125"
+   ],
+   "reason": "A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop"
+  },
+  {
+   "scene_id": "S033",
+   "paths": [
+    "/scenes/S033/actions/A161/motion"
+   ],
+   "action_ids": [
+    "A161"
+   ],
+   "reason": "A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0"
+  },
+  {
+   "scene_id": "S033",
+   "paths": [
+    "/scenes/S033/actions/A162/motion",
+    "/scenes/S033/props/karung-beras-warga"
+   ],
+   "action_ids": [
+    "A162"
+   ],
+   "reason": "A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung"
+  },
+  {
+   "scene_id": "S033",
+   "paths": [
+    "/scenes/S033/actions/A163/motion",
+    "/scenes/S033/props/buku-catatan-agen-tertutup"
+   ],
+   "action_ids": [
+    "A163"
+   ],
+   "reason": "A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku"
+  },
+  {
+   "scene_id": "S034",
+   "paths": [
+    "/scenes/S034/actions/A165/motion",
+    "/scenes/S034/actions/A167/motion",
+    "/scenes/S034/actors/Dimas/body_from"
+   ],
+   "action_ids": [
+    "A165",
+    "A167"
+   ],
+   "reason": "A165 regresi teks buku tertutup: camAlt segmen Dontol dipersingkat, segmen teks buku/laptop dist0.85+off bebas foreground bergantian; A167 bodyFrom kontinuitas akhir A163"
+  },
+  {
+   "scene_id": "S035",
+   "paths": [
+    "/scenes/S035/actions/A169/motion",
+    "/scenes/S035/actors/Dimas/body_offset",
+    "/scenes/S035/props/paket-terakhir"
+   ],
+   "action_ids": [
+    "A169"
+   ],
+   "reason": "A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi"
+  },
+  {
+   "scene_id": "S041",
+   "paths": [
+    "/scenes/S041/actions/A196/motion"
+   ],
+   "action_ids": [
+    "A196"
+   ],
+   "reason": "A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0"
+  },
+  {
+   "scene_id": "S046",
+   "paths": [
+    "/scenes/S046/actions/A214/motion"
+   ],
+   "action_ids": [
+    "A214"
+   ],
+   "reason": "A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja"
+  },
+  {
+   "scene_id": "S024",
+   "paths": [
+    "/action_events_sha256",
+    "/story_ts_sha256",
+    "/world_ts_sha256",
+    "/baseline"
+   ],
+   "action_ids": [
+    "A118"
+   ],
+   "reason": "hash berubah karena edit motion batch2 + gripDots world.ts/story.ts lokal aksi FAIL; baseline candidate menunjuk v13"
+  }
+ ]
+}

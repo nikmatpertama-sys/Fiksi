@@ -1,0 +1,63 @@
+{
+ "action_changes": [],
+ "scene_changes": [
+  {
+   "scene_id": "S026",
+   "paths": [
+    "/scenes/S026/actions/A125/motion"
+   ],
+   "action_ids": [
+    "A125"
+   ],
+   "reason": "A125 v15: kamera two-shot Dontol+laptop (dist2.5 off0.1) lalu insert layar laptop (dist0.8) lalu kembali two-shot; rotY -0.5; reset tangan/badan Nadia (resetActors) supaya pena A124 tidak menutup layar; tangan kiri tetap memegang buku"
+  },
+  {
+   "scene_id": "S033",
+   "paths": [
+    "/scenes/S033/actions/A160/motion",
+    "/scenes/S033/actions/A161/motion",
+    "/scenes/S033/actions/A162/motion",
+    "/scenes/S033/actions/A163/motion"
+   ],
+   "action_ids": [
+    "A161",
+    "A162",
+    "A163"
+   ],
+   "reason": "S033 v15: warga beras (extra:21) menyingkir ke sudut rak (A160 stageMove); A161 extra:22 mengulur tangan (stageHands) memegang paket di kanan, Dimas di kanan-belakang counter menempel label (handTo + propRotX, attach L sampai 0.55, label tampil showAfter) ke muka paket; A162 tangan mengikuti karung (handToProp) + kamera dekat; A163 kamera off -1.0 menjauhi Dontol/Nadia, tangan mengikuti buku"
+  },
+  {
+   "scene_id": "S034",
+   "paths": [
+    "/scenes/S034/actions/A164/motion",
+    "/scenes/S034/actions/A165/motion",
+    "/scenes/S034/actions/A166/motion",
+    "/scenes/S034/actions/A167/motion"
+   ],
+   "action_ids": [
+    "A165"
+   ],
+   "reason": "S034 v15: Nadia geser kanan (body 0.45) + tangan ke sudut halaman (handTo); Dontol bergeser ke kiri (stageMove A164, A166 bodyFrom=body) dan Nadia ke kanan (stageMove A165) supaya kamera dekat buku/laptop bebas tubuh; camAlt buku dist1.6 dan laptop dist0.9 off-0.3 (layar terbaca), segmen buku/laptop bergantian h01/h02/catatan; A167 melayani extra:22 di kanan (badan/tangan direset ke arah kanan, rotY 0.45)"
+  },
+  {
+   "scene_id": "S035",
+   "paths": [
+    "/scenes/S035/actions/A169/motion"
+   ],
+   "action_ids": [
+    "A169"
+   ],
+   "reason": "S035 v15: A169 Dimas membawa paket terakhir (attach both dari 0.28) berjalan ke rak paket dan menumpuknya di rak (handTo ke slot rak, propTo rak, kamera dekat rak)"
+  },
+  {
+   "scene_id": "S046",
+   "paths": [
+    "/scenes/S046/actions/A214/motion"
+   ],
+   "action_ids": [
+    "A214"
+   ],
+   "reason": "S046 v15: A214 tangan Dontol memakai handTo (dari dada ke meja) di atas permukaan meja, buku terbuka menempel di tangan sampai swap 0.65 ke buku-kecil-meja di meja, buku tidak hilang/membesar, tangan tetap di buku"
+  }
+ ]
+}

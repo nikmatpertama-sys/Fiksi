@@ -1,0 +1,5 @@
+PASS — animation contract struktural
+script_sha256=c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4
+beats=7 scenes=52 visuals=52 actions=250 holds=0
+fps=30 total_frames=20014
+CATATAN: PASS ini hanya validasi struktur; verifier fresh tetap wajib mencocokkan SCRIPT.md dengan animatic full.

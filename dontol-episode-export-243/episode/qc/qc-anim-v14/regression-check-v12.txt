@@ -1,0 +1,457 @@
+Baseline: 250 aksi | 234 PASS | 16 FAIL
+Candidate: 250 aksi | 243 PASS | 7 FAIL
+Aksi FAIL yang diperbaiki: 10
+Regresi PASS→FAIL: 1
+Perubahan scene-lock: 448 | diizinkan: 254
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/body/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/camDist — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/camWho2 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/cycles — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirL/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirL/1 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirR/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirR/1 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/0/at/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/0/at/1 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/0/at/2 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/0/bob — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/0/r — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/0/who — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/1/at/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/1/at/1 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/1/at/2 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/1/bob — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/1/r — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/gripDots/1/who — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A121/motion/body/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A121/motion/body/1 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A121/motion/body/2 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A121/motion/bodyFrom/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A121/motion/bodyFrom/1 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A121/motion/bodyFrom/2 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actors/Nadia/body_offset/0 — A118 gripDots di atas keyboard + dirL/dirR ke keyboard + body Nadia geser kanan bebas rambut; A121 bodyFrom/body kontinuitas kembali; kamera bersama A119
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camDist — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camOff/0 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camOff/1 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camY — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/0/at/0 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/0/at/1 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/0/at/2 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/0/bob — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/0/r — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/0/who — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/1/at/0 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/1/at/1 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/1/at/2 — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/1/bob — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/1/r — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/gripDots/1/who — A120 teks laptop terpotong rambut: camDist/camOff/camY safe-area + gripDots keyboard tetap terlihat
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/camDist — A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/camWho2 — A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/camY — A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/dir/0 — A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/dir/1 — A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/head — A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/rotY — A125 gaze frontal: kamera Dontol+Nadia+laptop dist2.6, rotY/look/head/dir tangan menunjuk laptop
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachFrom — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachHand — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachOff/0 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachOff/1 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachOff/2 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachScale — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachUntil — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/body/0 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/body/2 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/camDist — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir/0 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir/1 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir2/0 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir2/1 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/gripDots/0/off/0 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/gripDots/0/off/1 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/gripDots/0/off/2 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/gripDots/0/prop — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/gripDots/0/r — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/gripDots/0/who — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/propTo/1 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/propTo/2 — A161 label tanpa tangan/Dimas absen: lepas attach-ke-tangan, label slide dunia ke muka paket baju, gripDot ter-parent label, body Dimas belakang counter, kamera dist3.0
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachFrom — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachHand — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachOff/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachOff/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachOff/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachUntil — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/body/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/body/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/bodyFrom/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/bodyFrom/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/camDist — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/camWho — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/camY — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir2/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir2/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dirL/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dirL/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dirR/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dirR/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/0/off/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/0/off/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/0/off/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/0/prop — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/0/r — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/0/who — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/1/off/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/1/off/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/1/off/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/1/prop — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/1/r — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/gripDots/1/who — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/hand — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/propTo/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/propTo/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/propTo/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_hand — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/0 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/1 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/2 — A162 karung bergerak sendiri: lepas attach, slide dunia, dua gripDot sisi karung, body Dimas mengikuti karung
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachFrom — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachHand — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachOff/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachOff/1 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachOff/2 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachUntil — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/body/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/body/2 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/bodyFrom/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/bodyFrom/2 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/camDist — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/camOff/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/camOff/1 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/camOff/2 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/camWho2 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/dir/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/dir/1 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/dir2/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/dir2/1 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/gripDots/0/off/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/gripDots/0/off/1 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/gripDots/0/off/2 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/gripDots/0/prop — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/gripDots/0/r — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/gripDots/0/who — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_hand — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/0 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/1 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/2 — A163 buku agen tanpa tangan/kamera pergi: lepas attach, slide ke tengah meja, gripDot tepi buku, Dimas jalan belakang counter mengikuti buku, kamera Dimas+buku
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachFrom — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachHand — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachOff/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachOff/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachOff/2 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachUntil — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/body/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/body/2 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/camDist — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dir/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dir/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dir2/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dirL/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dirL/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dirR/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dirR/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/0/off/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/0/off/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/0/off/2 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/0/prop — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/0/r — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/0/who — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/1/off/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/1/off/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/1/off/2 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/1/prop — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/1/r — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/gripDots/1/who — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/propTo/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/propTo/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actors/Dimas/body_offset/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/actors/Dimas/body_offset/2 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_hand — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_off — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_off/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_off/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_off/2 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/prop_to/0 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/prop_to/1 — A169 paket tidak ditumpuk: lepas attach, paket terangkat ke tumpukan rak propTo, dua gripDot sisi paket, body Dimas di rak, tangan tinggi
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/camDist — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/camOff/0 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/camOff/1 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/camY — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/cycles — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirL/0 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirL/1 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirR/0 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirR/1 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/0/at/0 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/0/at/1 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/0/at/2 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/0/bob — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/0/r — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/0/who — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/1/at/0 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/1/at/1 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/1/at/2 — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/1/bob — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/1/r — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/gripDots/1/who — A196 kepalan sisi laptop: dirL/dirR ke keyboard, gripDots tombol bob tap, kamera Nadia+laptop dist1.6 camY1.0
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/attachOff/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/attachOff/2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/attachUntil — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/body/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/body/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/body/2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/bodyFrom/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/bodyFrom/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/bodyFrom/2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/camProp2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/camY — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dir/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dir2/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dirL/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dirL/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dirR/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dirR/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/facing — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/0/off/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/0/off/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/0/off/2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/0/prop — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/0/r — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/0/until — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/0/who — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/1/off/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/1/off/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/1/off/2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/1/prop — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/1/r — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/1/until — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/1/who — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/2/at/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/2/at/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/2/at/2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/2/from — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/2/r — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/2/who — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/3/at/0 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/3/at/1 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/3/at/2 — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/3/from — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/3/r — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/gripDots/3/who — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/look — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/rotY — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/swapAt — A214 buku muncul tangan tak terlihat: rotY reset dari profil pilar A211, facing/look ke buku, gripDots buku->meja, swap/attachUntil0.65, kamera Dontol+buku+buku-meja
+RESULT: FAIL (batch ditolak; baseline tidak boleh ditimpa)
+- REGRESSION: A165 berubah PASS → FAIL
+- ALLOWLIST_ERROR: scene change S024 harus terkait minimal satu aksi baseline FAIL
+- ALLOWLIST_ERROR: scene change S034 harus terkait minimal satu aksi baseline FAIL
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /action_events_sha256
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /baseline
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/attachOff/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/attachOff/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/attachOff/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/attachScale
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/body/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/body/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/body/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/bodyFrom/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/dir/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/dir/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/dir2/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A066/motion/dir2/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/attachOff/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/attachOff/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/attachOff/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/attachScale
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/body/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/body/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/body/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/bodyFrom/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/camTo
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/dir/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A067/motion/dir/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A068/motion/camFrom
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A068/motion/camTo
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A069/motion/camFrom
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/props/pensil-pendek/attach_off
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/props/pensil-pendek/attach_off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/props/pensil-pendek/attach_off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/props/pensil-pendek/attach_off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S024/actions/A119/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S024/actions/A119/motion/camPropName
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S024/actions/A119/motion/camWho
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S024/actions/A119/motion/camWho2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S026/actions/A127/motion/attachScale
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S026/actions/A127/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S026/actions/A127/motion/propRotZ
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S026/actions/A127/motion/propScale
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/attach2Off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/attach2Off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/attach2Off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/attachOff/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/attachOff/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/attachOff/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/attachScale
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/dir/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/actions/A139/motion/dir/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/props/jempol-ponsel/attach_off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/props/jempol-ponsel/attach_off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S029/props/jempol-ponsel/attach_off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/1/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/1/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/6/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/6/off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/6/off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/6/off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/attachFrom
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/attachOff/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/attachOff/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/attachScale
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/cycles
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/dir/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/dir/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/dirL/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/dirL/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/showAt
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A166/motion/swapAt
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A167/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A167/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actors/Dimas/body_from/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actors/Dimas/body_from/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/props/buku-kecil-terbuka/attach_off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/props/buku-kecil-terbuka/attach_off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/props/pulpen-dontol/attach_off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/props/pulpen-dontol/attach_off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/attachFrom
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/attachHand
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/attachOff/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/attachOff/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/attachOff/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/body/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/body/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/body/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/bodyFrom/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/camPropName
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/dir/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/mode
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actions/A173/motion/prop
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_from/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_from/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_from/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_offset
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_offset/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_offset/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/actors/Dontol/body_offset/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-di-tangan/attach_hand
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-di-tangan/attach_off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-di-tangan/attach_off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-di-tangan/attach_off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-di-tangan/prop_from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-di-tangan/prop_to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-kecil-cokelat/attach_hand
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-kecil-cokelat/attach_off
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-kecil-cokelat/prop_from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S036/props/buku-kecil-cokelat/prop_to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/body/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/body/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/body/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/bodyFrom/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S046/props/buku-kecil-meja/attach_off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S046/props/buku-kecil-meja/attach_off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S046/props/buku-kecil-terbuka/attach_off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S046/props/buku-kecil-terbuka/attach_off/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/attachOff/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/attachOff/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/attachUntil
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/body/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/body/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/body/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/bodyFrom/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/camAlt/0/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/camAlt/0/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/camAlt/1/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/camAlt/1/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/camDist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/dir/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/dir2/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/dir2/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/hideAt
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/hingeSpan/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/hingeSpan/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actions/A225/motion/swapAt
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actors/Dontol/body_from/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actors/Dontol/body_from/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actors/Dontol/body_from/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actors/Dontol/body_offset/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actors/Dontol/body_offset/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/actors/Dontol/body_offset/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/props/buku-kecil-cokelat/attach_off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/props/buku-kecil-cokelat/attach_off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/props/buku-kecil-meja/attach_off/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S048/props/buku-kecil-meja/attach_off/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /story_ts_sha256
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /world_ts_sha256

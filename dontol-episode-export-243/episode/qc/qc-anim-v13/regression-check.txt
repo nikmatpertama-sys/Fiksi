@@ -1,0 +1,313 @@
+command: python ~/workspace/custom-skills/fiksiGPT/references/compare-visual-qc.py --baseline-proof qc-anim-v12/action-proof.csv --candidate-proof qc-anim-v13/action-proof.csv --baseline-lock qc-anim-v12/scene-lock.json --candidate-lock qc-anim-v13/scene-lock.json --allowlist qc-anim-v13/allowed-scene-changes.json
+Baseline: 250 aksi | 234 PASS | 16 FAIL
+Candidate: 250 aksi | 239 PASS | 11 FAIL
+Aksi FAIL yang diperbaiki: 7
+Regresi PASS→FAIL: 2
+Perubahan scene-lock: 275 | diizinkan: 265
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/attachOff/0 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/attachOff/1 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/attachOff/2 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/attachScale — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/body/0 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/body/1 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/body/2 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/bodyFrom/0 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/bodyFrom/1 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/bodyFrom/2 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/camDist — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/dir/0 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/dir/1 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/dir2/0 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A066/motion/dir2/1 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off/0 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off/1 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off/2 — RC-01 Dontol kecil tertutup Pak Darma: body depan-kiri + kamera aksi rapat
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/attachOff/0 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/attachOff/1 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/attachOff/2 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/attachScale — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/body/0 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/body/1 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/body/2 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/bodyFrom/0 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/bodyFrom/1 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/bodyFrom/2 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/camDist — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/camTo — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/dir/0 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/actions/A067/motion/dir/1 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off/0 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off/1 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S012/props/pensil-pendek/attach_off/2 — RC-01 menulis tidak ditampilkan: body sama + segmen kamera menulis sampai f4905
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/camDist — RC-02 tangan mengetik di belakang laptop: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/cycles — RC-02 tangan mengetik di belakang laptop: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirL/0 — RC-02 tangan mengetik di belakang laptop: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirL/1 — RC-02 tangan mengetik di belakang laptop: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirR/0 — RC-02 tangan mengetik di belakang laptop: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A118/motion/dirR/1 — RC-02 tangan mengetik di belakang laptop: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camDist — RC-03 teks laptop terpotong rambut: camDist/camOff lokal safe-area
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camOff/0 — RC-03 teks laptop terpotong rambut: camDist/camOff lokal safe-area
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camOff/1 — RC-03 teks laptop terpotong rambut: camDist/camOff lokal safe-area
+ALLOW_SCENE_CHANGE: /scenes/S024/actions/A120/motion/camY — RC-03 teks laptop terpotong rambut: camDist/camOff lokal safe-area
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/camDist — RC-04 gaze frontal: rotY/look/head ke laptop dipertegas
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/dir/0 — RC-04 gaze frontal: rotY/look/head ke laptop dipertegas
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/dir/1 — RC-04 gaze frontal: rotY/look/head ke laptop dipertegas
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/head — RC-04 gaze frontal: rotY/look/head ke laptop dipertegas
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/look — RC-04 gaze frontal: rotY/look/head ke laptop dipertegas
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/rotY — RC-04 gaze frontal: rotY/look/head ke laptop dipertegas
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A127/motion/attachScale — RC-05 sampul menekuk tidak terbaca: grip squeeze world.ts + skala/rotasi prop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A127/motion/camDist — RC-05 sampul menekuk tidak terbaca: grip squeeze world.ts + skala/rotasi prop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A127/motion/propRotZ — RC-05 sampul menekuk tidak terbaca: grip squeeze world.ts + skala/rotasi prop
+ALLOW_SCENE_CHANGE: /scenes/S026/actions/A127/motion/propScale — RC-05 sampul menekuk tidak terbaca: grip squeeze world.ts + skala/rotasi prop
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/attach2Off/0 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/attach2Off/1 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/attach2Off/2 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/attachOff/0 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/attachOff/1 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/attachOff/2 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/attachScale — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/camDist — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/dir/0 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/actions/A139/motion/dir/1 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/props/jempol-ponsel/attach_off/0 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/props/jempol-ponsel/attach_off/1 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S029/props/jempol-ponsel/attach_off/2 — RC-05 jempol kolom balasan tidak terlihat: ponsel naik, jempol depan kolom bawah, kamera rapat
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachOff/0 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachOff/1 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/attachUntil — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/body/0 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/body/2 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/camDist — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir/0 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir/1 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir2/0 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/dir2/1 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/propTo/1 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A161/motion/propTo/2 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/0 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/1 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/2 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_hand — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/1 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/2 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/0 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/1 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/2 — RC-06 label tanpa tangan: body Dimas ke paket baju, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachFrom — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachHand — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachOff/1 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachOff/2 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/attachUntil — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/body/0 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/body/2 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/bodyFrom/0 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/bodyFrom/2 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/camDist — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/camWho — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir/0 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir/1 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir2/0 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/dir2/1 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/hand — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/propTo/0 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/propTo/1 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A162/motion/propTo/2 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/0 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/1 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/2 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_hand — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/1 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/2 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/0 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/1 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/2 — RC-06 karung bergeser sendiri: dua tangan attach karung, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachOff/0 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachOff/1 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/attachOff/2 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/body/0 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/body/2 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/bodyFrom/0 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/bodyFrom/2 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/camDist — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/dir/0 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/dir/1 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/actions/A163/motion/dir2/0 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/0 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/1 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/buku-catatan-agen-tertutup/attach_off/2 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_hand — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/1 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/attach_off/2 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/0 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/1 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S033/props/karung-beras-warga/prop_to/2 — RC-06 buku agen bergeser sendiri: tangan di tepi buku, body mengikuti buku
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/attachFrom — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/attachOff/0 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/attachOff/2 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/attachScale — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/camDist — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/cycles — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/dir/0 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/dir/1 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/dirL/0 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/dirL/1 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/showAt — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actions/A166/motion/swapAt — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actors/Dimas/body_from/0 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/actors/Dimas/body_from/2 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/props/buku-kecil-terbuka/attach_off/0 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/props/buku-kecil-terbuka/attach_off/2 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/props/pulpen-dontol/attach_off/0 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S034/props/pulpen-dontol/attach_off/2 — RC-01 pulpen/buku terlambat + tangan kecil: show/swap/attach lebih awal, tangan besar
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachOff/0 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachOff/1 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachOff/2 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/attachUntil — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/body/0 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/body/2 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/camDist — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dir/0 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dir/1 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/dir2/1 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/propTo/0 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actions/A169/motion/propTo/1 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actors/Dimas/body_offset/0 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/actors/Dimas/body_offset/2 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_off/0 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_off/1 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/attach_off/2 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/prop_to/0 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S035/props/paket-terakhir/prop_to/1 — RC-06 paket tidak ditumpuk: body ke tumpukan rak, tangan tinggi, attach end=propTo
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/attachFrom — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/attachHand — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/attachOff/0 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/attachOff/1 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/attachOff/2 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/body/0 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/body/1 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/body/2 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/bodyFrom/0 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/bodyFrom/1 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/bodyFrom/2 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/camDist — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/camPropName — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/dir/1 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/mode — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actions/A173/motion/prop — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_from — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_from/0 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_from/1 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_from/2 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_offset — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_offset/0 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_offset/1 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/actors/Dontol/body_offset/2 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-di-tangan/attach_hand — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-di-tangan/attach_off/0 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-di-tangan/attach_off/1 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-di-tangan/attach_off/2 — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-di-tangan/prop_from — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-di-tangan/prop_to — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-kecil-cokelat/attach_hand — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-kecil-cokelat/attach_off — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-kecil-cokelat/prop_from — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S036/props/buku-kecil-cokelat/prop_to — RC-05 buku tergeletak di bangku: kembali duduk di bangku, attach buku dua tangan
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/camDist — RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/camOff/0 — RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/cycles — RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirL/0 — RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirL/1 — RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirR/0 — RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S041/actions/A196/motion/dirR/1 — RC-02 tangan menekan tombol tersembunyi: dirL/dirR sisi keyboard
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/attachOff/1 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/attachOff/2 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/attachUntil — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/body/0 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/body/1 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/body/2 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/bodyFrom/0 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/bodyFrom/1 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/bodyFrom/2 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/camDist — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dir/1 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/dir2/1 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/swapAt — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/props/buku-kecil-meja/attach_off/1 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/props/buku-kecil-meja/attach_off/2 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/props/buku-kecil-terbuka/attach_off/1 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S046/props/buku-kecil-terbuka/attach_off/2 — RC-07 buku muncul tanpa kontak/Dontol tertutup: body terlihat + kamera rapat + swap sesudah kontak
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/attachOff/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/attachOff/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/attachUntil — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/body/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/body/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/body/2 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/bodyFrom/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/bodyFrom/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/bodyFrom/2 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/camAlt/0/dist — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/camAlt/0/to — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/camAlt/1/dist — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/camAlt/1/from — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/camDist — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/dir/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/dir2/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/dir2/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/hideAt — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/hingeSpan/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/hingeSpan/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actions/A225/motion/swapAt — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actors/Dontol/body_from/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actors/Dontol/body_from/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actors/Dontol/body_from/2 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actors/Dontol/body_offset/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actors/Dontol/body_offset/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/actors/Dontol/body_offset/2 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/props/buku-kecil-cokelat/attach_off/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/props/buku-kecil-cokelat/attach_off/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/props/buku-kecil-meja/attach_off/0 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+ALLOW_SCENE_CHANGE: /scenes/S048/props/buku-kecil-meja/attach_off/1 — RC-07 buku hilang tanpa menutup: kamera Dontol+buku, swap/hide sesudah hinge
+RESULT: FAIL (batch ditolak; baseline tidak boleh ditimpa)
+- REGRESSION: A119 berubah PASS → FAIL
+- REGRESSION: A165 berubah PASS → FAIL
+- ALLOWLIST_ERROR: scene change S012 harus terkait minimal satu aksi baseline FAIL
+- ALLOWLIST_ERROR: scene change S012 harus terkait minimal satu aksi baseline FAIL
+- ALLOWLIST_ERROR: scene change S034 harus terkait minimal satu aksi baseline FAIL
+- ALLOWLIST_ERROR: scene change S034 harus terkait minimal satu aksi baseline FAIL
+- ALLOWLIST_ERROR: scene change S037 harus terkait minimal satu aksi baseline FAIL
+- ALLOWLIST_ERROR: action_ids bukan milik scene S012: ['A127']
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /action_events_sha256
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A068/motion/camFrom
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A068/motion/camTo
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S012/actions/A069/motion/camFrom
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/1/dist
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/1/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/2/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/3/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/4/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/5/to
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A165/motion/camAlt/6/from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A167/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S034/actions/A167/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/body/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/body/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/body/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/bodyFrom/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/bodyFrom/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actions/A178/motion/bodyFrom/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_from/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset/0
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset/1
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /scenes/S037/actors/Dontol/body_offset/2
+- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /world_ts_sha256
+exit_code=1

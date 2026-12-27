@@ -1,0 +1,113 @@
+{
+ "duration_s": 666.62,
+ "raka": [
+  {
+   "idx": 0,
+   "start": 0.0,
+   "dur": 3.99,
+   "words": 9,
+   "tempo_wps": 2.26,
+   "pitch_hz": 121.2,
+   "semitone_vs_first": 0.0,
+   "text": "Kalau nunggu Dontol jawab, rapatnya bisa lanjut besok pagi.",
+   "semitone_vs_median": -1.87
+  },
+  {
+   "idx": 7,
+   "start": 52.62,
+   "dur": 4.97,
+   "words": 8,
+   "tempo_wps": 1.61,
+   "pitch_hz": 144.6,
+   "semitone_vs_first": 3.05,
+   "text": "Nah, itu dia. Ditanya apa, jawabnya cek dulu.",
+   "semitone_vs_median": 1.18
+  },
+  {
+   "idx": 9,
+   "start": 65.51,
+   "dur": 13.98,
+   "words": 30,
+   "tempo_wps": 2.15,
+   "pitch_hz": 133.7,
+   "semitone_vs_first": 1.7,
+   "text": "Data tiga bulan terakhir jelas, Bu. Paketnya cuma 380 paket, padahal batas supaya sewanya tertutup 750 paket. Kalau diteruskan, kita cuma bayar sewa tempat.",
+   "semitone_vs_median": -0.17
+  },
+  {
+   "idx": 46,
+   "start": 336.51,
+   "dur": 7.13,
+   "words": 14,
+   "tempo_wps": 1.96,
+   "pitch_hz": 136.4,
+   "semitone_vs_first": 2.04,
+   "text": "Tim, agen kampung siap-siap ditutup Jumat ini, ya. Dontol, data terakhir wilayahmu tolong dibereskan.",
+   "semitone_vs_median": 0.17
+  },
+  {
+   "idx": 64,
+   "start": 472.6,
+   "dur": 2.668,
+   "words": 7,
+   "tempo_wps": 2.62,
+   "pitch_hz": 151.9,
+   "semitone_vs_first": 3.91,
+   "text": "Karena kode lamanya sudah tidak dipakai, Tol.",
+   "semitone_vs_median": 2.04
+  },
+  {
+   "idx": 68,
+   "start": 497.738,
+   "dur": 3.946,
+   "words": 11,
+   "tempo_wps": 2.79,
+   "pitch_hz": 137.5,
+   "semitone_vs_first": 2.19,
+   "text": "Saya tarik dari data kantor, Bu. Saya kira datanya sudah lengkap.",
+   "semitone_vs_median": 0.31
+  },
+  {
+   "idx": 73,
+   "start": 538.274,
+   "dur": 4.379,
+   "words": 9,
+   "tempo_wps": 2.06,
+   "pitch_hz": 127.0,
+   "semitone_vs_first": 0.81,
+   "text": "Tol, di rapat Senin aku kelewatan ngomongnya. Maaf, ya.",
+   "semitone_vs_median": -1.06
+  },
+  {
+   "idx": 79,
+   "start": 574.233,
+   "dur": 5.754,
+   "words": 15,
+   "tempo_wps": 2.61,
+   "pitch_hz": 131.1,
+   "semitone_vs_first": 1.36,
+   "text": "Datanya sudah aku cek bareng Dontol kemarin, Bu. Kali ini tidak ada kode yang tertinggal.",
+   "semitone_vs_median": -0.51
+  }
+ ],
+ "raka_tempo_median_wps": 2.205,
+ "raka_tempo_range_wps": [
+  1.61,
+  2.79
+ ],
+ "raka_tempo_combined_wps": 2.2,
+ "raka_pitch_median_hz": 135.0,
+ "gaps_s": {
+  "all_joins_turn_change": 0.55,
+  "all_joins_same_role": 0.45,
+  "transition_place_time": {
+   "13": 3.0,
+   "23": 5.0,
+   "37": 4.0,
+   "49": 4.0,
+   "59": 3.0,
+   "61": 3.0,
+   "76": 3.0
+  }
+ }
+}
