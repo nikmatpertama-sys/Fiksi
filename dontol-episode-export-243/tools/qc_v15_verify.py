@@ -23,7 +23,7 @@ V14 = QC14 / "animatic-full.mp4"
 V15 = QC15 / "animatic-full.mp4"
 RELEASE_URL = (
     "https://github.com/nikmatpertama-sys/Fiksi/releases/download/"
-    "dontol2-animatic-v15-run2/dontol2-animatic.mp4"
+    "dontol2-animatic-v15-run3/dontol2-animatic.mp4"
 )
 
 
@@ -70,7 +70,8 @@ def frame_diffs() -> dict[int, tuple[float, int]]:
         log = pathlib.Path(tf.name)
     try:
         filt = (
-            "[0:v][1:v]blend=all_mode=difference,scale=160:90,"
+            "[0:v]scale=160:90[a];[1:v]scale=160:90[b];"
+            "[a][b]blend=all_mode=difference,"
             f"signalstats,metadata=print:file={log}"
         )
         subprocess.run(
@@ -188,9 +189,11 @@ def main() -> int:
         for aid, frames in targets.items():
             for fr in frames:
                 out = ev / f"{aid}-f{fr:05d}.jpg"
+                if out.is_file():
+                    continue
                 subprocess.run(
-                    ["ffmpeg", "-v", "error", "-y", "-i", str(V15), "-vf",
-                     f"select=eq(n\\,{fr})", "-vframes", "1", "-q:v", "2", str(out)],
+                    ["ffmpeg", "-v", "error", "-y", "-ss", f"{fr/30:.6f}",
+                     "-i", str(V15), "-frames:v", "1", "-q:v", "2", str(out)],
                     check=True,
                 )
         print("evidence frames:", sum(len(v) for v in targets.values()))

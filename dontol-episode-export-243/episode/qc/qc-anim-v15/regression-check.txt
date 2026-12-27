@@ -1,8 +1,9 @@
 Baseline: 250 aksi | 243 PASS | 7 FAIL
-Candidate: 250 aksi | 243 PASS | 7 FAIL
-Aksi FAIL yang diperbaiki: 0
+Candidate: 250 aksi | 250 PASS | 0 FAIL
+Aksi FAIL yang diperbaiki: 7
 Regresi PASS→FAIL: 0
-Perubahan scene-lock: 498 | diizinkan: 494
+Perubahan scene-lock: 494 | diizinkan: 494
+Metadata provenance berubah (bukan perubahan scene): 4
 ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/camAlt/0/dist — A125 v15: kamera two-shot Dontol+laptop (dist2.5 off0.1) lalu insert layar laptop (dist0.8) lalu kembali two-shot; rotY -0.5; reset tangan/badan Nadia (resetActors) supaya pena A124 tidak menutup layar; tangan kiri tetap memegang buku
 ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/camAlt/0/from — A125 v15: kamera two-shot Dontol+laptop (dist2.5 off0.1) lalu insert layar laptop (dist0.8) lalu kembali two-shot; rotY -0.5; reset tangan/badan Nadia (resetActors) supaya pena A124 tidak menutup layar; tangan kiri tetap memegang buku
 ALLOW_SCENE_CHANGE: /scenes/S026/actions/A125/motion/camAlt/0/off/0 — A125 v15: kamera two-shot Dontol+laptop (dist2.5 off0.1) lalu insert layar laptop (dist0.8) lalu kembali two-shot; rotY -0.5; reset tangan/badan Nadia (resetActors) supaya pena A124 tidak menutup layar; tangan kiri tetap memegang buku
@@ -497,8 +498,5 @@ ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/handToRTo/1 — S046 v15: A
 ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/handToRTo/2 — S046 v15: A214 tangan Dontol memakai handTo (dari dada ke meja) di atas permukaan meja, buku terbuka menempel di tangan sampai swap 0.65 ke buku-kecil-meja di meja, buku tidak hilang/membesar, tangan tetap di buku
 ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/handToSpan/0 — S046 v15: A214 tangan Dontol memakai handTo (dari dada ke meja) di atas permukaan meja, buku terbuka menempel di tangan sampai swap 0.65 ke buku-kecil-meja di meja, buku tidak hilang/membesar, tangan tetap di buku
 ALLOW_SCENE_CHANGE: /scenes/S046/actions/A214/motion/handToSpan/1 — S046 v15: A214 tangan Dontol memakai handTo (dari dada ke meja) di atas permukaan meja, buku terbuka menempel di tangan sampai swap 0.65 ke buku-kecil-meja di meja, buku tidak hilang/membesar, tangan tetap di buku
-RESULT: FAIL (batch ditolak; baseline tidak boleh ditimpa)
-- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /action_events_sha256
-- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /baseline
-- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /story_ts_sha256
-- SCENE_LOCK_REGRESSION: perubahan tidak di-allowlist: /world_ts_sha256
+RESULT: PASS (tidak ada regresi yang tidak diizinkan)
+Catatan: tetap wajib verifier fresh menonton seluruh animatic full.

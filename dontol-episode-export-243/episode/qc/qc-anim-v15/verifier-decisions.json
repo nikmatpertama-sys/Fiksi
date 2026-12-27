@@ -1,0 +1,217 @@
+{
+ "verifier": "freebuff takeover session (fresh verifier, tidak menulis kode/data v15)",
+ "method": "frame animatic v15 (640x360, 20014 frame) diekstrak langsung dari animatic-full.mp4 dan diperiksa visual; perbandingan v14 untuk aksi yang berubah; diff frame-diff regresi dipakai sebagai penapkap aksi yang wajib diperiksa (material: mean_yavg>=3.0 atau max_ymax>=150).",
+ "actions": {
+  "A125": {
+   "verdict": "PASS",
+   "proof_frames": "9674;9690;9714;9725;9740;9754",
+   "verdict_reason": "Animatic v15: f9674/f9690/f9740/f9754 two-shot Dontol+Nadia+laptop, Dontol (rotY -0.5) menatap ke arah layar laptop Nadia sambil tangan kiri memegang buku; f9714/f9725 insert layar kecil terbaca utuh 'Data Pengiriman Agen / AGN-SKM-01 Sep-2 Nov 430 paket / AGN-SKM-02 3-30 Nov 380 paket'; tidak ada pena/lengan Nadia menutupi layar. Diperiksa langsung dari frame animatic v15."
+  },
+  "A126": {
+   "verdict": "PASS",
+   "proof_frames": "9754;9764;9774;9795",
+   "verdict_reason": "Animatic v15 (pendukung A125): f9754-f9795 dua-shot stabil Dontol memegang buku 'Catatan' dengan napas tertahan, mata tetap terarah ke laptop di depan; Nadia di meja, layar laptop terbaca; tidak ada regresi/lonjakan kamera."
+  },
+  "A127": {
+   "verdict": "PASS",
+   "proof_frames": "9815;9835;9876",
+   "verdict_reason": "Animatic v15: f9815-f9876 Dontol menggenggam buku 'Catatan AGN-SKM-01' lebih erat (buku tetap di tangan, ekspresi makin tegang/berkeringat), Nadia tetap di meja dengan laptop; kontinuitas dari A126 terjaga, prop tidak lepas."
+  },
+  "A128": {
+   "verdict": "PASS",
+   "proof_frames": "9886;9896;9916",
+   "verdict_reason": "Animatic v15: f9886-f9916 bahu Dontol terangkat tegang (kedua bahu naik), tangan tetap memegang buku; Nadia dan laptop tetap di frame, tidak ada tangan/prop lepas."
+  },
+  "A129": {
+   "verdict": "PASS",
+   "proof_frames": "9916;9948;9981",
+   "verdict_reason": "Animatic v15: f9916-f9981 Nadia meletakkan pulpen di meja lalu duduk menghadap laptop terbuka; Dontol tampil penuh memegang buku, layar laptop terbaca; frame yang ber-diff hanya batas transisi, visual normal tanpa regresi."
+  },
+  "A130": {
+   "verdict": "PASS",
+   "proof_frames": "9981;10013;10046",
+   "verdict_reason": "Animatic v15: f9981-f10046 Nadia tetap duduk menghadap laptop terbuka, pen di meja, layar menyala; Dontol berdiri memegang buku; frame batas transisi terlihat normal, tidak ada regresi."
+  },
+  "A133": {
+   "verdict": "PASS",
+   "proof_frames": "10080;10085;10091;10102",
+   "verdict_reason": "Animatic v15: f10080-f10102 ponsel bergetar di saku kiri Dontol, tangan kiri bergerak ke saku, ponsel terlihat; Dontol kini tampil penuh (v14 berupa profil tipis, lihat evidence-v15/compare/cmp-10125.jpg) dan Nadia tetap di meja; tidak ada regresi."
+  },
+  "A134": {
+   "verdict": "PASS",
+   "proof_frames": "10102;10113;10125;10148",
+   "verdict_reason": "Animatic v15: f10102-f10148 Dontol mengeluarkan ponsel dari saku dengan tangan kiri yang bebas; ponsel putih di tangan terangkat, tubuh penuh, Nadia dan meja konsisten; prop tidak lepas."
+  },
+  "A135": {
+   "verdict": "PASS",
+   "proof_frames": "10148;10171;10194;10240",
+   "verdict_reason": "Animatic v15: f10171/f10194 close-up ponsel di tangan Dontol; pesan grup Raka terbaca ('Grup Komun / Raka: Agen tutup Jumat ini. Dompet ibu? terakhir dikerjakan?'); layar tidak tertutup tangan, latar Nadia/laptop konsisten."
+  },
+  "A136": {
+   "verdict": "PASS",
+   "proof_frames": "10240;10251;10263;10286",
+   "verdict_reason": "Animatic v15: f10240-f10286 Nadia mencondongkan badan ke arah ponsel Dontol; layar pesan masih terbaca ('Raka: Agen tutup Jumat ini. Dompet ibu? terakhir dikerjakan?'), Dontol tetap memegang ponsel; kontak membaca terlihat."
+  },
+  "A137": {
+   "verdict": "PASS",
+   "proof_frames": "10286;10291;10297;10309",
+   "verdict_reason": "Animatic v15: f10286-f10309 wajah Dontol berubah tegang (alis/mulut tegang, keringat), ponsel di tangan dengan pesan grup masih terbaca; Nadia di samping; ekspresi selaras naskah."
+  },
+  "A160": {
+   "verdict": "PASS",
+   "proof_frames": "11578;11598;11618;11638;11658",
+   "verdict_reason": "Animatic v15: f11578-f11658 Dimas di belakang counter mengambil label dari tumpukan berlabel 'LABEL AGN-SKM-02'; warga beras (extra:21) bergeser ke sudut rak sesuai stageMove sehingga tidak menutup Dimas; label/prop utuh, tidak ada regresi."
+  },
+  "A161": {
+   "verdict": "PASS",
+   "proof_frames": "11658;11698;11710;11720;11739;11754",
+   "verdict_reason": "Animatic v15: f11658-f11739 label 'SUKAMAJU AGN-SKM-02' menempel di muka paket baju warga (extra:22) dan tetap ada sampai akhir (tidak meluncur/hilang lagi); titik tangan (gripDot) tampak di kedua sisi label, Dimas (topi merah) terlihat di belakang counter, warga memegang paket; teks label terbaca."
+  },
+  "A162": {
+   "verdict": "PASS",
+   "proof_frames": "11760;11779;11800;11819",
+   "verdict_reason": "Animatic v15: f11760-f11819 Dimas terlihat di belakang karung beras; kedua lengannya terulur dengan gripDot di sisi karung, karung bergeser ke sisi kiri dekat rak bersama tangan (bukan bergerak sendiri); tidak ada prop lepas."
+  },
+  "A163": {
+   "verdict": "PASS",
+   "proof_frames": "11819;11880;11900;11925;11939",
+   "verdict_reason": "Animatic v15: f11819-f11939 buku agen biru 'Agen Sukamaju' berada di tengah-kiri meja, tidak tertutup Dontol/paket; tangan Dimas (gripDot) menempel di tepi buku dan ikut menggeser; Dontol di kanan memegang buku kecil 'Catatan 430+380', buku agen menghadap ke arah Nadia/Dontol; kontak dan hasil buku terbaca."
+  },
+  "A164": {
+   "verdict": "PASS",
+   "proof_frames": "12094;12104;12269;12281;12333;12373;12449",
+   "verdict_reason": "Animatic v15: f12104-f12449 Nadia di kanan mengulurkan tangan kiri ke sudut halaman buku agen (terlihat di wide f12281/f12333/f12373); halaman berganti h01 -> h02 -> catatan seiring kamera; Dontol di kiri menulis buku kecil; tidak ada lengan menutupi teks."
+  },
+  "A165": {
+   "verdict": "PASS",
+   "proof_frames": "12120;12190;12260;12281;12300;12320;12333;12350;12360;12373;12390;12420;12435;12442;12449",
+   "verdict_reason": "Animatic v15: close-up bergantian terbaca utuh: buku h01 f12281/f12300 'Agen Sukamaju / AGN-SKM-01 / Sep-2 Nov / total 430 paket' + laptop f12260/f12320 'AGN-SKM-01 430 paket'; buku h02 f12333/f12350/f12360 'Agen Sukamaju / AGN-SKM-02 / 3-30 Nov / total 380 paket' + laptop f12373/f12390 'AGN-SKM-02 380 paket'; buku catatan f12420/f12431 'Catatan pindah / sebelah balai desa / 3 November' + laptop f12435 'Pindah 3 November'; f12442-f12449 kembali Dontol menulis. Tidak ada lengan/pena menutupi teks."
+  },
+  "A166": {
+   "verdict": "PASS",
+   "proof_frames": "12171;12230;12308;12445",
+   "verdict_reason": "Animatic v15: f12171 Dontol memegang buku kecil di depan badan; f12230/f12445 ia menulis dengan pulpen biru di buku kecil terbuka (ujung pulpen di halaman, tangan memegang buku); f12308 close-up buku agen tetap terbaca dengan lengan/pena Dontol di tepi kiri halaman tanpa menutupi judul; tidak ada tangan/prop lepas."
+  },
+  "A167": {
+   "verdict": "PASS",
+   "proof_frames": "12450;12500;12557;12600;12667",
+   "verdict_reason": "Animatic v15: f12450-f12667 Dimas melayani warga berikutnya di ujung meja agen (tangan di counter/paket, warga membawa paket), tidak tertutup warga/karung; Dontol di kanan memegang buku kecil; kontinuitas S034 terjaga."
+  },
+  "A168": {
+   "verdict": "PASS",
+   "proof_frames": "12668;12691;12714;12760",
+   "verdict_reason": "Animatic v15: f12668-f12760 antrean warga di depan meja agen berkurang (warga beras menjauh ke kiri, warga baju dilayani Dimas); Dontol di kanan mencatat, tidak ada tokoh/prop hilang; transisi ke A169 mulus."
+  },
+  "A169": {
+   "verdict": "PASS",
+   "proof_frames": "12760;12785;12805;12810;12830;12850",
+   "verdict_reason": "Animatic v15: f12760-f12850 Dimas mengangkat paket terakhir dengan kedua tangan (gripDot di kedua sisi paket f12805/f12810), membawanya ke rak, dan paket berakhir tertumpuk di rak paket (bukan di meja); tangan Dimas terlihat di dekat paket/rak f12850, teks paket terbaca; kontak jelas."
+  },
+  "A170": {
+   "verdict": "PASS",
+   "proof_frames": "12850;12865;12880;12910",
+   "verdict_reason": "Animatic v15: f12850-f12910 Dontol memasukkan pulpen biru kembali ke saku kemeja (tangan kiri ke dada/saku, pen terlihat di tangan); buku agen 'Catatan pindah sebelah balai desa 3 November' tetap terbaca di latar; tidak ada prop lepas."
+  },
+  "A171": {
+   "verdict": "PASS",
+   "proof_frames": "12910;12920;12930;12949",
+   "verdict_reason": "Animatic v15: f12910-f12949 Dontol menutup buku kecil (buku terpegang di tangan kiri) dan menatap Nadia dengan ragu; buku agen dan laptop 'Pindah 3 November' tetap terbaca di latar; Nadia di kanan; tidak ada regresi."
+  },
+  "A177": {
+   "verdict": "PASS",
+   "proof_frames": "13555;13568;13582;13609",
+   "verdict_reason": "Animatic v15: f13555-f13609 Bu Lastri menatap Dontol di meja makan; Dontol masih memegang buku kecil dengan dua tangan; frame identik secara visual dengan v14 pada sampel yang diperiksa; diff hanya frame batas transisi, tanpa regresi."
+  },
+  "A178": {
+   "verdict": "PASS",
+   "proof_frames": "13555;13568;13582;13609",
+   "verdict_reason": "Animatic v15: f13555-f13609 Dontol tetap memegang buku kecil dengan dua tangan di depan Bu Lastri; kontak kedua tangan di buku terlihat; diff hanya frame batas transisi, tanpa regresi."
+  },
+  "A179": {
+   "verdict": "PASS",
+   "proof_frames": "13609;13651;13693;13778",
+   "verdict_reason": "Animatic v15: f13609-f13778 establishing ruang rapat Rabu pagi; tokoh dan properti lengkap (Bu Sari, Raka, Nadia, Dontol, laptop, buku kecil); transisi tempat/waktu jelas; diff hanya noise/boundary, tanpa regresi."
+  },
+  "A213": {
+   "verdict": "PASS",
+   "proof_frames": "15891;15921;15951;16011",
+   "verdict_reason": "Animatic v15: f15891-f16011 Dontol duduk kembali pelan-pelan di kursi rapat (kepala/badan turun ke posisi duduk), Nadia di samping; transisi ke A214 mulus; diff hanya frame batas, tanpa regresi."
+  },
+  "A214": {
+   "verdict": "PASS",
+   "proof_frames": "16011;16020;16031;16051;16060;16063;16075;16080;16090;16091;16092",
+   "verdict_reason": "Animatic v15: f16011-f16063 buku kecil terbuka di tangan Dontol turun ke meja (buku tidak hilang/membesar), swap ke buku-kecil-meja di meja pada f16063; f16064-f16090 kedua tangan Dontol tetap di buku (lengan turun ke halaman, gripDot di buku); f16091 adalah frame batas ke A215 (tangan mulai naik, gripDot sisa A214), f16092 sudah bersih tanpa gripDot; posisi/ukuran buku konsisten di meja. Kekurangan v14 (buku hilang/muncul sendiri, tangan bertolak pinggang sepanjang aksi) sudah hilang."
+  },
+  "A215": {
+   "verdict": "PASS",
+   "proof_frames": "16091;16101;16111;16131",
+   "verdict_reason": "Animatic v15: f16101-f16131 Dontol duduk dengan tangan terlipat/gemetar sedikit di depan dada; buku kecil terbuka tetap di meja (tanpa gripDot sisa), Nadia di samping; tidak ada regresi."
+  },
+  "A216": {
+   "verdict": "PASS",
+   "proof_frames": "16091;16101;16111;16131",
+   "verdict_reason": "Animatic v15: f16101-f16131 Nadia tersenyum kecil ke arah Dontol; posisi tokoh dan buku di meja konsisten; diff hanya noise/boundary, tanpa regresi."
+  },
+  "A221": {
+   "verdict": "PASS",
+   "proof_frames": "16360;16387;16417",
+   "verdict_reason": "Animatic v15: f16360-f16417 Dontol menoleh di meja rapat (kepala/ekspresi berubah), Nadia dan Raka konsisten; diff hanya frame batas, tanpa regresi."
+  },
+  "A222": {
+   "verdict": "PASS",
+   "proof_frames": "16418;16427;16437",
+   "verdict_reason": "Animatic v15: f16418-f16437 Raka tertawa kecil di ruang rapat; posisi tokoh/properti konsisten; diff hanya noise/boundary, tanpa regresi."
+  },
+  "A223": {
+   "verdict": "PASS",
+   "proof_frames": "16437;16467;16497",
+   "verdict_reason": "Animatic v15: f16437-f16497 Raka kembali berjalan di ruang rapat, tokoh lain tetap duduk; tidak ada tokoh/prop hilang; diff hanya noise/boundary, tanpa regresi."
+  }
+ },
+ "scenes": {
+  "S026": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S026 PASS (A125 fixed: two-shot + insert layar terbaca; A126-A128 pendukung diperiksa visual tanpa regresi)."
+  },
+  "S027": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S027 PASS; A129/A130 hanya diff frame batas transisi dan visual normal (Nadia di laptop, Dontol memegang buku)."
+  },
+  "S028": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S028 PASS; A133-A137 diperiksa visual: ponsel bergetar/keluar, pesan grup terbaca, Nadia mencondong, wajah Dontol tegang; Dontol tampil penuh (perbaikan dari profil tipis v14)."
+  },
+  "S033": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S033 PASS; A160-A163 diperiksa visual: label menempel di paket, tangan di karung, buku agen bergeser ke tengah meja dengan kontak tangan, extra:21 menyingkir."
+  },
+  "S034": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S034 PASS; A164-A167 dan A165 (teks buku=laptop bergantian) diperiksa visual: semua teks h01/h02/catatan terbaca utuh, kontak tangan Nadia/Dimas/Dontol jelas."
+  },
+  "S035": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S035 PASS; A167-A171 diperiksa visual: antrean berkurang, paket terakhir ditumpuk di rak dengan dua tangan, pulpen masuk saku, buku ditutup."
+  },
+  "S037": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S037 PASS; A177/A178 Bu Lastri menatap dan Dontol memegang buku kecil dengan dua tangan; diff hanya frame batas transisi."
+  },
+  "S038": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S038 PASS; A179 establishing ruang rapat dengan tokoh/properti lengkap; diff hanya noise/boundary."
+  },
+  "S046": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S046 PASS; A214 fixed (buku turun ke meja, tangan di buku f16051-f16090, buku tidak hilang/membesar), A213/A215/A216 diperiksa visual; transisi batas A214/A215 hanya 1 frame."
+  },
+  "S047": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S047 PASS; A221 Dontol menoleh diperiksa visual; diff hanya noise/boundary."
+  },
+  "S048": {
+   "verdict": "PASS",
+   "verdict_reason": "Semua aksi S048 PASS; A222/A223 Raka tertawa kecil lalu berjalan kembali, diperiksa visual; diff hanya noise/boundary."
+  }
+ }
+}

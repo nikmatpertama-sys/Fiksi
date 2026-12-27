@@ -47,7 +47,7 @@ Job matriks = `animatic job <n>` / `render job <n>`, job gabung =
 Hasil gabungan diunggah sebagai artifact GitHub (butuh login) dan release asset
 publik di tag `<release_tag>-run<run_number>` dengan nama
 `<episode>-<merge_mode>.mp4`, mis.
-`https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-v15-run2/dontol2-animatic.mp4`.
+`https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-v15-run3/dontol2-animatic.mp4`.
 
 ## Progres asli
 
