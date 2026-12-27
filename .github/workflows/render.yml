@@ -1,0 +1,334 @@
+name: Fiksi render (stills / animatic / full)
+
+# Workflow ini disalin dari template skill Fiksi
+# (fiksiGPT/references/github-render.yml) untuk proyek episodenya sendiri:
+# Remotion ada di dontol-episode-export-243/remotion-project.
+# Semua script render/verify/merge adalah salinan template skill di
+# dontol-episode-export-243/remotion-project/scripts/.
+#
+# Pemicu:
+# - workflow_dispatch (manual/API) dengan input yang sama seperti template.
+# - push ke main yang hanya mengubah
+#   dontol-episode-export-243/render-request.json. Ini jalur otomatis untuk
+#   agen yang tidak memegang token GitHub; nilai input diambil dari file
+#   request saat event push.
+#
+# Repo tidak menyimpan secret/API key apa pun di file.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "stills = still per frame; animatic = full episode 640x360 untuk QC internal; render = full quality"
+        type: choice
+        options: [stills, animatic, render]
+        default: render
+      merge_mode:
+        description: "animatic = QC internal low-res; animation = animasi full Tahap 5; final = file final Tahap 8"
+        type: choice
+        options: [animatic, animation, final]
+        default: animation
+      episode:
+        description: "Nama episode (folder episodes/<episode>/ di repo)"
+        type: string
+        required: true
+      composition:
+        description: "ID komposisi Remotion episode (mis. Dontol2Anim)"
+        type: string
+        required: true
+      total_frames:
+        description: "Total frame komposisi (mode animatic/render)"
+        type: number
+        default: 20014
+      chunk_frames:
+        description: "Frame per chunk (matrix dinamis sampai 256 chunk; dinaikkan otomatis hanya bila perlu supaya total chunk tidak melewati 256)"
+        type: number
+        default: 225
+      still_frames:
+        description: "Mode stills: daftar frame dipisah koma, mis. 0,150,300,450"
+        type: string
+        default: "0"
+      only_chunk:
+        description: "Retry satu chunk saja (mode animatic/render): indeks chunk 0-based, mis. 17. Kosong = semua chunk + merge; terisi = hanya chunk itu dirender, merge dilewati"
+        type: string
+        default: ""
+  push:
+    paths:
+      - dontol-episode-export-243/render-request.json
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    name: Prepare matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      chunk_frames: ${{ steps.plan.outputs.chunk_frames }}
+      total_chunks: ${{ steps.plan.outputs.total_chunks }}
+      mode: ${{ steps.plan.outputs.mode }}
+      merge_mode: ${{ steps.plan.outputs.merge_mode }}
+      episode: ${{ steps.plan.outputs.episode }}
+      composition: ${{ steps.plan.outputs.composition }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      still_frames: ${{ steps.plan.outputs.still_frames }}
+      only_chunk: ${{ steps.plan.outputs.only_chunk }}
+      release_tag: ${{ steps.plan.outputs.release_tag }}
+    env:
+      IN_MODE: ${{ inputs.mode }}
+      IN_MERGE_MODE: ${{ inputs.merge_mode }}
+      IN_EPISODE: ${{ inputs.episode }}
+      IN_COMPOSITION: ${{ inputs.composition }}
+      IN_TOTAL_FRAMES: ${{ inputs.total_frames }}
+      IN_CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+      IN_STILL_FRAMES: ${{ inputs.still_frames }}
+      IN_ONLY_CHUNK: ${{ inputs.only_chunk }}
+      REQUEST_FILE: dontol-episode-export-243/render-request.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODE="${IN_MODE:-}"
+          MERGE_MODE="${IN_MERGE_MODE:-}"
+          EPISODE="${IN_EPISODE:-}"
+          COMPOSITION="${IN_COMPOSITION:-}"
+          TOTAL_FRAMES="${IN_TOTAL_FRAMES:-}"
+          CHUNK_FRAMES="${IN_CHUNK_FRAMES:-}"
+          STILL_FRAMES="${IN_STILL_FRAMES:-0}"
+          ONLY_CHUNK="${IN_ONLY_CHUNK:-}"
+          RELEASE_TAG="fiksi-render"
+          if [ -z "$MODE" ]; then
+            [ -f "$REQUEST_FILE" ] || { echo "request file tidak ada: $REQUEST_FILE" >&2; exit 1; }
+            eval "$(python3 - "$REQUEST_FILE" <<'PY'
+          import json, shlex, sys
+          d = json.load(open(sys.argv[1], encoding="utf-8"))
+          for k in ("mode", "merge_mode", "episode", "composition", "total_frames",
+                    "chunk_frames", "still_frames", "only_chunk", "release_tag"):
+              v = d.get(k, "")
+              print(f"REQ_{k.upper()}={shlex.quote('' if v is None else str(v))}")
+          PY
+          )"
+            MODE="$REQ_MODE"
+            MERGE_MODE="$REQ_MERGE_MODE"
+            EPISODE="$REQ_EPISODE"
+            COMPOSITION="$REQ_COMPOSITION"
+            TOTAL_FRAMES="$REQ_TOTAL_FRAMES"
+            CHUNK_FRAMES="$REQ_CHUNK_FRAMES"
+            STILL_FRAMES="${REQ_STILL_FRAMES:-0}"
+            ONLY_CHUNK="${REQ_ONLY_CHUNK:-}"
+            RELEASE_TAG="${REQ_RELEASE_TAG:-$RELEASE_TAG}"
+          fi
+          for v in "$TOTAL_FRAMES" "$CHUNK_FRAMES"; do
+            case "$v" in
+              ''|*[!0-9]*) echo "total_frames/chunk_frames harus bilangan bulat positif: '$v'" >&2; exit 1 ;;
+            esac
+            [ "$v" -gt 0 ] || { echo "total_frames/chunk_frames harus > 0" >&2; exit 1; }
+          done
+          [ -n "$EPISODE" ] || { echo "episode wajib diisi" >&2; exit 1; }
+          [ -n "$COMPOSITION" ] || { echo "composition wajib diisi" >&2; exit 1; }
+          effective="$CHUNK_FRAMES"
+          if [ "$MODE" = "render" ] || [ "$MODE" = "animatic" ]; then
+            min_chunk=$(( (TOTAL_FRAMES + 255) / 256 ))
+            [ "$effective" -lt "$min_chunk" ] && effective="$min_chunk"
+            count=$(( (TOTAL_FRAMES + effective - 1) / effective ))
+          elif [ "$MODE" = "stills" ]; then
+            IFS=',' read -ra frames <<< "$STILL_FRAMES"
+            count="${#frames[@]}"
+            if [ "$count" -gt 256 ]; then
+              echo "still_frames $count melebihi batas matrix 256; pecah dispatch stills" >&2
+              exit 1
+            fi
+          else
+            echo "unknown mode: $MODE" >&2; exit 1
+          fi
+          if [ "$MODE" = "animatic" ] && [ "$MERGE_MODE" != "animatic" ]; then
+            echo "mode animatic wajib merge_mode=animatic" >&2; exit 1
+          fi
+          if [ "$MODE" = "render" ] && [ "$MERGE_MODE" != "animation" ] && [ "$MERGE_MODE" != "final" ]; then
+            echo "mode render wajib merge_mode=animation atau final" >&2; exit 1
+          fi
+          if [ "$MODE" = "stills" ]; then
+            MERGE_MODE="none"
+          fi
+          if [ -n "$ONLY_CHUNK" ]; then
+            { [ "$MODE" = "render" ] || [ "$MODE" = "animatic" ]; } || { echo "only_chunk hanya untuk mode render/animatic" >&2; exit 1; }
+            case "$ONLY_CHUNK" in
+              ''|*[!0-9]*) echo "only_chunk harus indeks chunk bilangan bulat >= 0: '$ONLY_CHUNK'" >&2; exit 1 ;;
+            esac
+            [ "$ONLY_CHUNK" -lt "$count" ] || { echo "only_chunk $ONLY_CHUNK di luar rentang 0..$((count - 1))" >&2; exit 1; }
+            jobs="[$ONLY_CHUNK]"
+          else
+            jobs="[$(seq -s, 0 $((count - 1)))]"
+          fi
+          echo "mode=$MODE merge_mode=$MERGE_MODE episode=$EPISODE composition=$COMPOSITION total_frames=$TOTAL_FRAMES chunk_frames_input=$CHUNK_FRAMES chunk_frames_effective=$effective total_chunks=$count only_chunk=${ONLY_CHUNK:-}"
+          {
+            echo "jobs=$jobs"
+            echo "chunk_frames=$effective"
+            echo "total_chunks=$count"
+            echo "mode=$MODE"
+            echo "merge_mode=$MERGE_MODE"
+            echo "episode=$EPISODE"
+            echo "composition=$COMPOSITION"
+            echo "total_frames=$TOTAL_FRAMES"
+            echo "still_frames=$STILL_FRAMES"
+            echo "only_chunk=$ONLY_CHUNK"
+            echo "release_tag=$RELEASE_TAG"
+          } >> "$GITHUB_OUTPUT"
+
+  work:
+    name: ${{ needs.prepare.outputs.mode }} job ${{ matrix.job }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: dontol-episode-export-243/remotion-project
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.jobs) }}
+    env:
+      MODE: ${{ needs.prepare.outputs.mode }}
+      EPISODE: ${{ needs.prepare.outputs.episode }}
+      COMPOSITION: ${{ needs.prepare.outputs.composition }}
+      TOTAL_FRAMES: ${{ needs.prepare.outputs.total_frames }}
+      CHUNK_FRAMES: ${{ needs.prepare.outputs.chunk_frames }}
+      STILL_FRAMES: ${{ needs.prepare.outputs.still_frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dontol-episode-export-243/remotion-project/package-lock.json
+
+      - name: Install ffmpeg, Xvfb and Mesa llvmpipe
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg xvfb \
+            libgl1-mesa-dri libegl1-mesa libglx-mesa0 libgbm1 \
+            libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libpango-1.0-0 libcairo2 libasound2t64
+
+      - run: npm ci
+
+      - name: Install Playwright headless shell (Remotion bundled shell fails WebGL)
+        run: npx -y playwright install chromium-headless-shell
+
+      - name: Decode binary assets (if packed as .b64)
+        run: bash scripts/decode-assets.sh "$EPISODE"
+
+      - name: Run ${{ needs.prepare.outputs.mode }} job ${{ matrix.job }}
+        run: |
+          case "$MODE" in
+            stills)   bash scripts/render-still.sh "${{ matrix.job }}" ;;
+            animatic) bash scripts/render-animatic-chunk.sh "${{ matrix.job }}" ;;
+            render)   bash scripts/render-chunk.sh "${{ matrix.job }}" chunk ;;
+            *) echo "unknown mode: $MODE" >&2; exit 1 ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.mode }}-${{ matrix.job }}
+          path: |
+            dontol-episode-export-243/remotion-project/out/chunk-*.mp4
+            dontol-episode-export-243/remotion-project/out/animatic-*.mp4
+            dontol-episode-export-243/remotion-project/out/still-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  merge:
+    name: Merge (${{ needs.prepare.outputs.merge_mode }})
+    if: (needs.prepare.outputs.mode == 'render' || needs.prepare.outputs.mode == 'animatic') && needs.prepare.outputs.only_chunk == ''
+    needs: [prepare, work]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: dontol-episode-export-243/remotion-project
+    env:
+      MODE: ${{ needs.prepare.outputs.mode }}
+      MERGE_MODE: ${{ needs.prepare.outputs.merge_mode }}
+      EPISODE: ${{ needs.prepare.outputs.episode }}
+      TOTAL_FRAMES: ${{ needs.prepare.outputs.total_frames }}
+      CHUNK_FRAMES: ${{ needs.prepare.outputs.chunk_frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        if: needs.prepare.outputs.merge_mode == 'animation' || needs.prepare.outputs.merge_mode == 'animatic'
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install ffmpeg and subtitle font
+        if: needs.prepare.outputs.merge_mode == 'final'
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ needs.prepare.outputs.mode }}-*
+          merge-multiple: true
+          path: dontol-episode-export-243/remotion-project/out/chunks
+
+      - name: Verify every chunk frame count before merging
+        run: bash scripts/verify-chunks.sh
+
+      - name: Decode binary assets for final merge (if packed as .b64)
+        if: needs.prepare.outputs.merge_mode == 'final'
+        run: bash scripts/decode-assets.sh "$EPISODE"
+
+      - name: Merge internal animatic (full episode, low resolution, silent)
+        if: needs.prepare.outputs.merge_mode == 'animatic'
+        run: bash scripts/merge-final.sh "$EPISODE" animatic
+
+      - name: Merge animation only (Tahap 5, concat chunks)
+        if: needs.prepare.outputs.merge_mode == 'animation'
+        run: bash scripts/merge-final.sh "$EPISODE" animation
+
+      - name: Merge final (Tahap 8, concat + subtitle + watermark + VO/SFX/ambience mux)
+        if: needs.prepare.outputs.merge_mode == 'final'
+        run: bash scripts/merge-final.sh "$EPISODE" final
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.episode }}-${{ needs.prepare.outputs.mode }}-${{ needs.prepare.outputs.merge_mode }}-merged
+          path: |
+            dontol-episode-export-243/remotion-project/out/${{ needs.prepare.outputs.episode }}-animatic.mp4
+            dontol-episode-export-243/remotion-project/out/${{ needs.prepare.outputs.episode }}-animation.mp4
+            dontol-episode-export-243/remotion-project/out/${{ needs.prepare.outputs.episode }}-final.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish merged output as public release asset
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.release_tag }}-run${{ github.run_number }}
+          MERGED_FILE: dontol-episode-export-243/remotion-project/out/${{ needs.prepare.outputs.episode }}-${{ needs.prepare.outputs.merge_mode }}.mp4
+          EPISODE: ${{ needs.prepare.outputs.episode }}
+          MERGE_MODE: ${{ needs.prepare.outputs.merge_mode }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          ls -la "$MERGED_FILE"
+          gh release create "$TAG" "$MERGED_FILE" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TAG" \
+            --notes "Render $EPISODE ($MERGE_MODE) dari $RUN_URL" \
+            --latest=false
+          echo "RELEASE_ASSET_URL=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG/$(basename "$MERGED_FILE")" >> "$GITHUB_STEP_SUMMARY"
