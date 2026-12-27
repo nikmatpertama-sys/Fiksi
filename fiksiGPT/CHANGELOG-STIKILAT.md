@@ -81,3 +81,5 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Menambahkan fallback path generik pada cek kesiapan supaya pipeline berjalan di workspace tanpa skill humanizer/CAS referensi lama: aturan anti-pola-AI dan angka look/gate di skill ini tetap mengikat; konektor VO dan akses GitHub hanya memblokir tahap yang membutuhkannya.
 - Menegaskan struktur folder generik: root episode mengikuti proyek yang ada; `films/cerita-fiksi-stikilat/` hanya default mesin lama; nama `<episode>` bukan nama episode contoh.
 - Tidak mengubah aturan VO, QC, gaya visual, naskah, atau template render.
+
+- Memperbaiki template workflow render: paket Ubuntu `libegl1-mesa` tidak tersedia di runner (ganti ke `libegl1` seperti workflow render yang terbukti jalan).
