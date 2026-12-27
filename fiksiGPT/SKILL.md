@@ -48,14 +48,29 @@ Aturan runbook:
 - "cf" berarti pipeline penuh, bukan satu tahap. Tahap yang PASS langsung
   dilanjutkan ke tahap berikutnya; jangan menunggu perintah tambahan untuk
   langkah teknis yang sudah jelas.
+- "cf" tanpa nama episode = cerita/episode baru atau episode aktif yang
+  naskahnya sudah ada; "cf <nama-episode>" = lanjutkan episode itu dari QC
+  terakhir. Keduanya menjalankan urutan Tahap 1–9 yang sama.
 - Berhenti hanya bila gate memang meminta input/diskusi user (input cerita
-  baru di Tahap 1, judul di Tahap 9) atau status BLOCKED sesuai aturan K.
+  baru di Tahap 1, judul di Tahap 9), kredensial layanan eksternal yang
+  belum tersedia di Tahap 4, atau status BLOCKED sesuai aturan K.
 - Pipeline generik untuk semua cerita baru: nama tokoh, lokasi, jumlah
   beat/scene/visual/aksi, nama episode, folder, dan nama komposisi diambil
   dari naskah episode itu; jangan menyalin data, nama file, atau struktur
   episode contoh (mis. Dontol) ke episode baru.
 - Episode berjalan: lanjutkan dari QC terakhir yang tersimpan; jangan
   menulis ulang naskah, scene, aset, atau aksi yang sudah PASS.
+- Setiap gate visual diverifikasi verifier fresh independen (bukan
+  implementer/pembuat kode), membaca ulang `SCRIPT.md`, dan menyimpan
+  verdict + bukti frame di `qc-v<N>/`. Implementer tidak mengisi verdict
+  PASS/FAIL.
+- Sebelum dispatch animatic/render di Tahap 5/8: repo render GitHub wajib
+  disinkronkan dulu dengan template terbaru skill ini
+  (`references/github-render.yml` + `references/github-render/scripts/`),
+  lalu urutannya: animatic internal full episode → verifier fresh seluruh
+  aksi/scene → Gate 5 PASS → render final → QC file full → Gate 8 PASS.
+  Render frame berat selalu di GitHub Actions (bukan di mesin agent/cloud),
+  dengan `merge_mode` yang benar (`animatic`/`animation`/`final`).
 - Semua aturan tahap, gate, QC, larangan, dan format lama tetap berlaku
   penuh; runbook ini hanya menegaskan urutan dan pemicunya.
 
@@ -998,11 +1013,39 @@ ada:
   `repo` + `workflow` lewat secure entry) terhubung. Token/API
   key tidak pernah diminta di chat.
 
-Satu saja tidak siap = **berhenti sebelum Tahap 1**, laporkan
-blocker spesifiknya ke user, dan jangan mulai menulis skrip,
-jangan mengarang file/alat pengganti, dan jangan melompati
-cek ini dengan alasan tahap awal cuma naskah. Semua siap =
-lanjut Tahap 1, tanyakan inputnya saja.
+Fallback path generik (wajib dipakai bila path default mesin lama tidak
+ada, supaya pipeline berjalan untuk semua cerita di workspace mana pun):
+- Skill humanizer tidak ada di `~/workspace/custom-skills/`: pakai aturan
+  anti-pola-AI yang sudah tertulis di Tahap 1 dan CHANGELOG skill ini;
+  jangan berhenti dan jangan mengarang file skill baru.
+- Skill CAS beserta `references/reports/`, `references/STYLE_BIBLE.md`,
+  atau `references/frames/` tidak ada: angka look/gate yang mengikat tetap
+  registry pixel landscape Prinsip 6, nilai art Tahap 3a, grammar kamera
+  Tahap 5a, dan kategori Gate 3/5/8 di skill ini; template Remotion episode
+  (`remotion-project/`) menjadi sumber template CAS. Jangan mengarang nilai
+  referensi baru dan jangan menurunkan gate.
+- Proyek Remotion CAS tidak ada tetapi proyek episode (`remotion-project/`)
+  ada: pakai proyek episode. Bila keduanya tidak ada, cek ini boleh lewat
+  untuk Tahap 1, lalu berhenti dengan blocker yang jelas di awal Tahap 2
+  (tidak ada proyek Remotion untuk menyalin template).
+- Logo transparan tidak ada di path default: pakai logo yang tersedia di
+  `brand-assets/` atau folder episode; bila tidak ada sama sekali, ini baru
+  menjadi blocker di Tahap 7/8 (watermark), bukan alasan menolak Tahap 1.
+- Konektor VO ElevenLabs/Gemini tidak terlihat atau kuotanya habis: lanjut
+  sampai Tahap 3; hentikan hanya di Tahap 4 dengan blocker nama konektor/
+  kuota yang kurang. Jangan meminta API key di chat dan jangan memakai
+  layanan berbayar; jangan mengganti dengan Speechma.
+- Akses GitHub render belum tersambung: lanjut sampai penyiapan kode/data
+  Tahap 5; hentikan hanya sebelum dispatch animatic/render dengan blocker
+  akses repo render (token `repo`+`workflow` lewat secure entry, tidak
+  pernah di chat/file/repo). Jangan merender episode penuh di mesin agent.
+
+Satu saja tidak siap **dan tidak punya fallback di atas** = berhenti
+sebelum tahap yang membutuhkannya, laporkan blocker spesifiknya ke user,
+jangan mulai menulis skrip bila alat naskah tidak siap, jangan mengarang
+file/alat pengganti, dan jangan melompati cek ini dengan alasan tahap awal
+cuma naskah. Semua siap atau punya fallback = lanjut Tahap 1, tanyakan
+inputnya saja.
 
 ---
 
@@ -6876,7 +6919,11 @@ sebelumnya.
 
 Satu peta folder untuk semua output nyata pipeline — output
 yang tidak punya tempat di peta ini berarti strukturnya belum
-lengkap, bukan outputnya disimpan bebas. **Bukti QC/gate hanya
+lengkap, bukan outputnya disimpan bebas. Path `films/cerita-fiksi-stikilat/`
+di bawah adalah root default mesin lama; di workspace lain root episode
+mengikuti proyek yang ada (mis. `<folder-episode>/`, dengan `script/`,
+`episode/`, `remotion-project/`), dan nama `<episode>` selalu nama episode
+itu sendiri, bukan nama episode contoh. **Bukti QC/gate hanya
 satu lokasi: `qc-v<N>/` di folder episode** (still bukti,
 laporan gerak/QC, skor, fix list, verdict, tabel bukti,
 `shots.json`, laporan `short_qa.py`, catatan kunci Prinsip 9,

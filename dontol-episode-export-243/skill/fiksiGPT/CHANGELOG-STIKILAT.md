@@ -72,3 +72,12 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Menegaskan pipeline generik untuk semua cerita baru: nama tokoh, lokasi, jumlah beat/scene/visual/aksi, nama episode, folder, dan komposisi mengikuti naskah episode; data episode contoh tidak disalin. Episode berjalan resumed dari QC terakhir.
 - Menambahkan fallback path generik: path default mesin lama (`~/workspace/films/...`, `~/workspace/custom-skills/...`) dipakai bila ada; bila tidak, dipakai proyek Remotion episode (`remotion-project/`), folder episode, dan template di `references/` skill.
 - Seluruh file referensi (validator, compare-visual-qc, github-render, perbaikan visual) dipertahankan.
+
+## Revisi Fiksi — runbook "cf" lengkap untuk semua cerita (fallback + verifier independen + GitHub Actions)
+
+- Menegaskan runbook "cf" untuk episode baru maupun lanjutan ("cf" / "cf <nama-episode>"): urutan Tahap 1–9 tetap, berhenti hanya di gate input/diskusi user, kredensial layanan yang belum ada, atau BLOCKED.
+- Menambahkan aturan runbook: setiap gate visual diverifikasi verifier fresh independen yang membaca ulang `SCRIPT.md` dan menyimpan verdict + bukti di `qc-v<N>/`; implementer tidak mengisi verdict PASS/FAIL.
+- Menambahkan urutan wajib di runbook sebelum render: sinkronkan repo render GitHub dengan template terbaru skill, lalu animatic full → verifier fresh → Gate 5 PASS → render final → QC file full → Gate 8 PASS. Render frame berat selalu di GitHub Actions dengan `merge_mode` yang benar.
+- Menambahkan fallback path generik pada cek kesiapan supaya pipeline berjalan di workspace tanpa skill humanizer/CAS referensi lama: aturan anti-pola-AI dan angka look/gate di skill ini tetap mengikat; konektor VO dan akses GitHub hanya memblokir tahap yang membutuhkannya.
+- Menegaskan struktur folder generik: root episode mengikuti proyek yang ada; `films/cerita-fiksi-stikilat/` hanya default mesin lama; nama `<episode>` bukan nama episode contoh.
+- Tidak mengubah aturan VO, QC, gaya visual, naskah, atau template render.
