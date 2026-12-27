@@ -87,3 +87,45 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Memperbaiki script template render agar tahan output ffprobe CSV berakhiran koma (`-of csv=p=0` di ffmpeg baru): `sed 's/,$//'` pada hitung frame/FPS/audio dan `sed 's/[,x]$//'` pada dimensi di `render-animatic-chunk.sh`, `render-chunk.sh`, `verify-chunks.sh`, `merge-final.sh` (disamakan dengan script yang terbukti jalan di repo render).
 
 - Memperbaiki `compare-visual-qc.py`: metadata provenance di akar scene-lock (`baseline`, `*_sha256`, `version`, dll.) tidak lagi dihitung sebagai perubahan scene-lock yang wajib di-allowlist; perubahan non-scene lain tetap dilaporkan. Ini membuat regression-check PASS bersih untuk perubahan kode/data yang memang di-allowlist di semua episode.
+
+
+## Revisi Fiksi — perombakan arah cerita Stikilat + visual Rick Clips, Protokol Muse A–E, QC berlapis (27 Desember 2026)
+
+Revisi ini memakai laporan `laporan-lengkap-rick-clips-stikilat-protokol-v2.md` sebagai bahan riset. Label laporan dipertahankan: `[PENGAMATAN]` = fakta terukur/terlihat, `[INTERPRETASI]` = analisis/usulan, `[BELUM DIKETAHUI]`/`[UNVERIFIED]` = belum terbukti, `[FAIL]` = kegagalan. Usulan laporan tidak otomatis dijadikan gate.
+
+### Arah kreatif
+- **Cerita (Stikilat):** narator orang pertama yang punya hubungan personal diutamakan bila cocok (POV lain tetap boleh), bahasa percakapan, kalimat pendek jelas dengan variasi ritme, karakter lewat perilaku, benda/kalimat jangkar, eskalasi bertahap, titik terendah sunyi, perubahan dibuktikan tindakan, humor alami, penutup membayar pembukaan.
+- **Visual/animasi/kamera/subtitle (Rick Clips):** karakter 2D/semi-2D sederhana di dunia 3D painted bertekstur (sudah sesuai arsitektur billboard CAS + dunia 3D Fiksi), aksi harus menyampaikan apa yang dilakukan/ke objek mana/arah/hadap/kontak/awal-aksi-hasil, komposisi satu ide per scene, kamera sinematik termotivasi, subtitle sinkron + terbaca. Panduan lengkap di `references/arah-kreatif-stikilat-rick-clips.md` dan ringkasannya di `SKILL.md` + Tahap 5g.
+
+### Konflik yang diputuskan (prioritas: kebutuhan user > kontrak Fiksi terverifikasi > bukti laporan)
+- **Pepatah wajib -> opsional.** Aturan lama Tahap 1 memaksa pepatah sebagai kontrak dan input wajib. Laporan menyatakan pepatah opsional dan tidak boleh dipaksakan; aturan lama direvisi agar pepatah hanya dipakai bila cocok (diperkenalkan di awal, diuji, lalu diulang dengan payoff).
+- **Penutup hidup wajib + CTA Stikilat -> penutup membayar pembukaan wajib; CTA ke penonton opsional.** Aturan lama mewajibkan penjelasan pepatah + CTA gaya Stikilat di setiap cerita. Direvisi: penutup wajib memantulkan pembukaan; pepatah dan sambungan ke penonton opsional; CTA generik subscribe/like/share tetap dilarang. Label `NARASI`/`VISUAL` untuk penutup tetap berlaku bila sambungan itu dipakai.
+- **Durasi/format/vertikal tidak diubah.** Usulan laporan 8–12 menit / 1.200–1.700 kata / vertikal / 145–160 kata/menit tidak diadopsi; tetap landscape 1280×720 dan 1.000–1.500 kata terucap.
+- **Musik tidak ditambah.** Usulan musik latar dari laporan ditolak; aturan tanpa musik tetap. Klaim musik/SFX referensi berstatus `[UNVERIFIED]` dan tidak dijadikan dasar perubahan loudness/mastering.
+- **Gerbang angka baru tidak dibuat.** Rasio kepala 40–50%, framing 2–4 detik, shot emosi 6–12 detik, dan jumlah kata subtitle tetap bukan gate. Angka itu panduan awal, bukan syarat lulus.
+- **Preview klip pendek tidak ditambahkan.** Usulan preview kompres untuk persetujuan ditolak karena bertabrakan dengan larangan preview klip pendek dan gate animatic internal full-episode; gate persetujuan user tetap.
+- **Arsitektur CAS tidak diganti.** Laporan menyarankan evaluasi, bukan rewrite 3D penuh; pipeline CAS/billboard + dunia 3D painted dipertahankan, dengan kewajiban memahami rig yang ada dan menguji perbaikan terkecil sebelum mengganti arsitektur.
+
+### Protokol eksekusi dan QC
+- Menambahkan **Protokol Eksekusi Muse A–E** ke `SKILL.md` dan `references/muse-protocol.md`: pemahaman sumber sebelum bertindak, orkestrasi + ledger status, verifikasi berbasis bukti dengan kosakata `PASS`/`FAIL`/`BLOCKED`/`UNVERIFIED`, laporan penyelesaian akurat, perlindungan proyek + cek mirror/diff. Berlaku untuk semua tugas Fiksi, termasuk perubahan skill/pipeline.
+- Menambahkan **QC berlapis** di `SKILL.md` dan `references/qc-berlapis.md`: lapisan A struktural/teknis, B semantik/naratif, C perseptual visual, D audio; aksi kritis wajib diinspeksi pada interval rekaman (aksi pendukung boleh sampling beralasan); validator/`250/250` tidak boleh ditulis sebagai lulus visual; template tabel inspeksi aksi kritis, log cacat/perbaikan, dan ringkasan status; batas 2 batch perbaikan tetap.
+- Menambahkan catatan pelaporan QC berlapis di Tahap 8b. Alat yang ada (`validate-animation-contract.py`, `compare-visual-qc.py`, `short_qa.py`) tetap dipakai dan sudah menyatakan batasnya sebagai bukti struktural.
+- Menambahkan pedoman jumlah kata subtitle bukan gate tetap dan larangan menutupi wajah/tangan/prop/aksi kritis di Tahap 7.
+
+### File ditambah / diubah
+- Diubah: `fiksiGPT/SKILL.md` (frontmatter, runbook `cf`, bagian Protokol Muse A–E + Arah kreatif gabungan, profil Stikilat, input 1a, prompt Tahap 1, QC 1d/checklist, Tahap 5g baru, Tahap 6, Tahap 7, QC berlapis, Tahap 8b).
+- Ditambah: `fiksiGPT/references/muse-protocol.md`, `fiksiGPT/references/qc-berlapis.md`, `fiksiGPT/references/arah-kreatif-stikilat-rick-clips.md`, `fiksiGPT/README.md`, `fiksiGPT/references/check-skill-integrity.py`.
+- Diubah: `fiksiGPT/CHANGELOG-STIKILAT.md`.
+- Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan paket `fiksi1.zip`.
+- Tidak diubah: naskah, narasi, aset, source animasi, render v15, dan artefak rilis Dontol (`dontol-episode-export-243/episode/`, `script/`, `remotion-project/`, `dontol-episode-export-243-upload.zip`). Tidak ada workflow render yang dijalankan.
+
+### Pemeriksaan
+- Cek integritas `references/check-skill-integrity.py`: frontmatter, tautan referensi lokal, kesamaan mirror byte-per-byte, isi ZIP, dan pemindaian pola secret.
+- Cek sintaks Python (`py_compile`) untuk validator dan helper yang diubah/ditambah.
+- Cek struktur Markdown (heading, tautan referensi baru) dan review diff akhir.
+- Tidak dijalankan: render/animatic episode apa pun (di luar cakupan dan dilarang untuk tugas ini); inspeksi visual video referensi tidak diulang di sini — temuan visual berasal dari laporan yang sudah menyatakan metode dan batasnya.
+
+### Batasan dan item tertunda
+- Panduan Rick Clips belum diuji pada episode baru; efeknya ke kualitas visual baru bisa dinilai pada produksi berikutnya.
+- Klaim tentang musik/SFX, model suara, kontak prop per frame, dan gerak kamera persis video referensi tetap `[UNVERIFIED]` di laporan dan tidak dijadikan gate.
+- Bobot relatif penilaian selera naskah terhadap arah Stikilat baru tetap penilaian verifier fresh berbatas 2 putaran selera; tidak ada skor otomatis baru.

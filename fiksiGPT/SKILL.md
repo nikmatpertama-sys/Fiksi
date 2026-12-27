@@ -1,6 +1,6 @@
 ---
 name: Fiksi
-description: "Pipeline produksi video Cerita Fiksi landscape 1280x720: script lock, peta aksi, scene-sequence dan action-events runtime, animatic internal full-episode 640x360 sebelum render final; skrip 1.000–1.500 kata terucap, char/art style/camera movement/QC sama persis CAS (claude-animated-shorts), VO ElevenLabs dan/atau Gemini TTS per kelompok pembicara digenerate asisten (ElevenLabs mesin eleven_v4 setting hidup stability 0,3 style 0,5 similarity 0,85, dilarang mesin multilingual; Gemini model gemini-3.8-flash-tts dengan style direction hidup natural tidak robot, tempo normal terkendali tidak kecepetan; bahasa VO dan voice wajib mengikuti bahasa naskah, tes suara maksimal 50 karakter per model/voice dan bahasanya mengikuti bahasa naskah, jeda antar dialog/narasi wajar tidak terlalu dekat, pengucapan tidak dinilai hanya dari transkrip, cek limit/kuota sebelum generate; Speechma ditolak user karena robot, jangan diulang), SFX aksi + ambience tempat wajib tanpa musik, subtitle word-aligned dari audio VO dengan prioritas sinkron suara menang atas frasa 5-8 kata/durasi tampil minimum/hilang saat jeda dan bahasa subtitle mengikuti bahasa terpilih + watermark logo transparan, komputasi berat (still/animatic/render full chunk) paralel di GitHub Actions repo render public via template references/github-render.yml, render + QC gabung, urutan akhir judul tahap diskusi dengan user sampai final lalu thumbnail lalu caption tanpa bocoran. Use when the user says \"cf\" — jalankan pipeline ini persis tahap dan gate-nya, jangan improvisasi di luar aturan tertulis."
+description: "Pipeline produksi video Cerita Fiksi landscape 1280x720: script lock, peta aksi, scene-sequence dan action-events runtime, animatic internal full-episode 640x360 sebelum render final; skrip 1.000–1.500 kata terucap, char/art style/camera movement/QC sama persis CAS (claude-animated-shorts), VO ElevenLabs dan/atau Gemini TTS per kelompok pembicara digenerate asisten (ElevenLabs mesin eleven_v4 setting hidup stability 0,3 style 0,5 similarity 0,85, dilarang mesin multilingual; Gemini model gemini-3.8-flash-tts dengan style direction hidup natural tidak robot, tempo normal terkendali tidak kecepetan; bahasa VO dan voice wajib mengikuti bahasa naskah, tes suara maksimal 50 karakter per model/voice dan bahasanya mengikuti bahasa naskah, jeda antar dialog/narasi wajar tidak terlalu dekat, pengucapan tidak dinilai hanya dari transkrip, cek limit/kuota sebelum generate; Speechma ditolak user karena robot, jangan diulang), SFX aksi + ambience tempat wajib tanpa musik, subtitle word-aligned dari audio VO dengan prioritas sinkron suara menang atas frasa 5-8 kata/durasi tampil minimum/hilang saat jeda dan bahasa subtitle mengikuti bahasa terpilih + watermark logo transparan, komputasi berat (still/animatic/render full chunk) paralel di GitHub Actions repo render public via template references/github-render.yml, render + QC gabung, urutan akhir judul tahap diskusi dengan user sampai final lalu thumbnail lalu caption tanpa bocoran. Protokol eksekusi Muse A–E dan QC berlapis berlaku untuk semua tugas Fiksi. Use when the user says \"cf\" — jalankan pipeline ini persis tahap dan gate-nya, jangan improvisasi di luar aturan tertulis."
 ---
 
 # Fiksi
@@ -71,8 +71,85 @@ Aturan runbook:
   aksi/scene → Gate 5 PASS → render final → QC file full → Gate 8 PASS.
   Render frame berat selalu di GitHub Actions (bukan di mesin agent/cloud),
   dengan `merge_mode` yang benar (`animatic`/`animation`/`final`).
+- Semua tugas Fiksi (produksi episode maupun perubahan skill/pipeline)
+  mengikuti Protokol Eksekusi Muse A–E dan QC berlapis di bawah.
 - Semua aturan tahap, gate, QC, larangan, dan format lama tetap berlaku
   penuh; runbook ini hanya menegaskan urutan dan pemicunya.
+
+## Protokol eksekusi Muse A–E (wajib untuk semua tugas Fiksi)
+
+Berlaku untuk produksi episode (`cf`) dan juga untuk perubahan skill,
+referensi, validator, mirror, paket, dan dokumentasi. Rincian + template
+laporan: `references/muse-protocol.md`.
+
+- **A. Pemahaman sumber sebelum bertindak.** Sebelum perubahan berarti:
+  sebut hasil yang diminta dan cakupan; periksa file sumber dan dependensi;
+  bedakan bukti langsung dari asumsi dan hal belum diketahui; sebut file yang
+  tidak boleh disentuh; petakan perubahan ke file terdampak dan efek hilir
+  (mirror, ZIP, validator, referensi); nyatakan ambiguitas/akses yang memblokir
+  sebelum lanjut. Jangan mengklaim sudah membaca file, mengakses URL,
+  memeriksa gambar, atau menjalankan alat lain bila belum benar-benar
+  dilakukan; hal yang tidak bisa dibuktikan ditulis `UNVERIFIED`.
+- **B. Orkestrasi dan eksekusi terkendali.** Pecah tugas besar menjadi tahap
+  berurutan yang bisa diverifikasi; hindari edit paralel yang saling menimpa;
+  simpan ledger status (`pending`, `in_progress`, `PASS`, `FAIL`, `BLOCKED`,
+  `UNVERIFIED`); ambil perubahan terkecil yang koheren; verifikasi tiap tahap
+  sebelum dipakai tahap berikutnya; jangan ulangi kerja yang sudah lolos tanpa
+  alasan; jangan refactor di luar cakupan.
+- **C. Verifikasi berbasis bukti.** `PASS` = cek yang disebut benar-benar
+  dijalankan dan lolos; `FAIL` = dijalankan dan gagal; `BLOCKED` = prasyarat/
+  kemampuan tidak tersedia; `UNVERIFIED` = bukti tidak cukup. Catat sumber
+  bukti (path + lokasi, perintah + output nyata, SHA, atau inspeksi media).
+  Cek yang tidak ada bukan cek lolos; validator struktural bukan bukti kualitas
+  visual; file ada bukan bukti terpakai; run GitHub hijau bukan bukti videonya
+  bagus.
+- **D. Laporan penyelesaian akurat.** Laporkan: yang diminta vs diubah, file
+  utama + alasan, cek dijalankan + hasil, cek tidak dijalankan + alasan, sisa
+  `FAIL`/`BLOCKED`/`UNVERIFIED`, SHA + branch bila commit benar-benar dibuat,
+  lokasi paket + instruksi setup. Dilarang melaporkan selesai penuh bila
+  deliverable kritis masih `BLOCKED`/`UNVERIFIED`; dilarang menutupi batasan
+  dengan "semua beres".
+- **E. Perlindungan proyek dan keamanan perubahan.** Konfirmasi file target
+  dan perannya; pertahankan versi lama atau pakai diff Git yang aman; cek
+  mirror (`fiksiGPT/` dan `dontol-episode-export-243/skill/fiksiGPT/`) dan
+  referensi hilir; jangan menimpa kerja user; tinjau diff akhir untuk hapus
+  tak sengaja, secret, media hasil generate, dan edit di luar cakupan.
+
+## Arah kreatif gabungan — cerita Stikilat, visual Rick Clips
+
+**Panduan arah, bukan gate angka baru.** Rincian dan label buktinya ada di
+`references/arah-kreatif-stikilat-rick-clips.md`. Kontrak lama tetap berlaku:
+landscape 1280×720, 1.000–1.500 kata terucap, tanpa musik, subtitle
+word-aligned, animatic internal full-episode, gate persetujuan user, CAS look.
+
+- **Cerita (Stikilat):** pembukaan kuat, narator orang pertama yang punya
+  hubungan personal dengan tokoh (POV lain tetap boleh bila paling alami),
+  bahasa percakapan, kalimat pendek jelas dengan variasi ritme, karakter lewat
+  perilaku/keputusan/kebiasaan, benda atau kalimat berulang sebagai jangkar,
+  eskalasi bertahap, titik terendah sunyi bila cocok, perubahan tokoh
+  dibuktikan tindakan, humor alami, penutup membayar pembukaan. Pepatah
+  opsional — jangan dipaksakan. Sambungan ke penonton gaya Stikilat opsional;
+  CTA generik subscribe/like/share tetap dilarang.
+- **Visual (Rick Clips):** karakter bergaya 2D/semi-2D sederhana yang langsung
+  terbaca ditempatkan di dunia 3D painted bertekstur (sudah sesuai arsitektur
+  billboard CAS + dunia 3D Fiksi); gestur, arah hadap, dan postur ekspresif;
+  foreground/middle/background dan bayangan kontak; prop cerita besar terbaca;
+  cahaya sinematik dan kontras terkontrol. Jangan mengganti arsitektur render
+  tanpa bukti penyebab.
+- **Animasi:** aksi penting harus jelas apa yang dilakukan, ke objek mana,
+  arah, hadap, tumpuan berat, kontak, serta awal-aksi-hasil. Hindari kaki
+  meluncur, teleport pose, tembus badan/prop, tangan meleset, prop bergerak
+  tanpa sebab, hadap salah, skala/bayangan tidak cocok, dan pose statis
+  berulang pengganti aksi.
+- **Kamera & pacing:** shot establishing/medium/close-up dan gerak yang
+  termotivasi oleh aksi/beat emosi; momen emosi boleh ditahan lebih lama;
+  jangan potong tiap jumlah detik tetap. Angka framing referensi hanya panduan
+  awal, bukan ambang lulus/gagal. Grammar kamera CAS Tahap 5a tetap berlaku.
+- **Subtitle:** prioritas tetap sinkron kata dan keterbacaan; jumlah kata per
+  kartu bukan gate tetap; jangan menutupi wajah/tangan/prop penting; gaya
+  terkunci Tahap 7 tetap dipakai.
+- **Audio:** tanpa musik tetap berlaku; loudness/true peak Tahap 6/8 tidak
+  diubah berdasarkan asumsi tentang video referensi.
 
 # PIPELINE PRODUKSI CERITA FIKSI
 
@@ -981,6 +1058,53 @@ terbaca, rim golden offset copy jadi bingkai foto, hold kamera yang sama sekali 
 
 ---
 
+## QC berlapis — struktural, semantik, perseptual, audio (wajib)
+
+QC Fiksi memisahkan **kebenaran teknis/struktural** dari **kualitas yang
+dilihat dan didengar penonton**. Keduanya wajib; yang satu tidak menggantikan
+yang lain. Rincian, template tabel aksi kritis, log cacat, dan ringkasan
+status ada di `references/qc-berlapis.md`.
+
+- **Lapis A — struktural/teknis:** file/metadata ada, kontrak scene/aksi
+  valid, semua aksi naskah terpetakan, timing/aset/dimensi/fps/menit output
+  sesuai spesifikasi, workflow tersambung, aset subtitle/narasi selaras, uji
+  teknis `short_qa.py` jalan. Status mesin ini `PASS`/`FAIL` struktural dan
+  **bukan** bukti kualitas visual.
+- **Lapis B — semantik/naratif:** beat penting terwakili, tidak ada aksi/plot
+  wajib yang hilang diam-diam, visual sesuai narasi, identitas/motivasi/
+  kesinambungan koheren, jangkar kembali dengan payoff.
+- **Lapis C — perseptual visual:** gerakan terbaca wajar, aksi kritis dan
+  kontak objek terlihat bekerja, framing/kamera mendukung, lingkungan/
+  bayangan/skala/cahaya/komposisi koheren, tidak ada clipping/tembus/
+  teleport/meluncur/lompat pose, subtitle terbaca. `PASS` visual hanya boleh
+  dari inspeksi rekaman hasil render di timestamp relevan; klaim gerak butuh
+  frame berurutan/pemutaran. Bila hanya still yang diperiksa, tulis batasnya.
+- **Lapis D — audio:** narasi jelas, tidak ada hening/clipping/kerusakan/
+  selisih timing tak disengaja, ambience/SFX diverifikasi sejauh diperiksa,
+  tanpa musik.
+
+**Aksi kritis vs pendukung.** Aksi kritis (mengambil/meletakkan/membuka/
+mendorong/membawa prop penting, masuk/keluar/jatuh/berkendara/pindah posisi
+yang memajukan cerita, interaksi sebab-akibat, gestur kunci emosi/reveal,
+atau aksi yang kegagalannya membuat narasi salah) wajib diinspeksi langsung
+pada interval rekaman terkait, bukan hanya validator atau still terpisah.
+Aksi pendukung boleh sampling beralasan selama kesinambungan dan cakupan
+scene diperiksa. Semua aksi naskah tetap wajib terwakili.
+
+**Jangan mencampur bukti otomatis dengan bukti visual.** Validator hanya
+membuktikan record/kontrak/durasi; ia tidak membuktikan penonton melihat jalan
+meyakinkan, kontak benar, kamera natural, atau performa emosional. Laporkan
+cakupan struktural dan kualitas perseptual terpisah; jangan menyebut `250/250`
+bukti validator sebagai `250/250 lulus visual` kecuali tiap aksi visualnya
+benar-benar diinspeksi.
+
+**Batas perbaikan** tetap seperti subbagian K dan Tahap 8: maksimal dua batch
+perbaikan terfokus per siklus QC; sesudah itu bila kegagalan kritis masih ada,
+tandai `BLOCKED`/`FAIL` dan jelaskan kebutuhan berikutnya. Aturan fail-hard
+dan larangan mengirim hasil gagal tetap berlaku.
+
+---
+
 ## Cek kesiapan sebelum Tahap 1 (wajib, sebelum menanyakan input)
 
 Sebelum input Tahap 1 ditanyakan dan sebelum skrip apa pun
@@ -1071,7 +1195,7 @@ nadanya jelas sekali dengar tapi bunyinya dinilai kaku/pola AI
 adalah keberatan selera berbatas 2 putaran (1d), bukan looping
 tanpa akhir.
 
-### Profil gaya narasi acuan Stikilat (wajib dipakai untuk penulisan cerita)
+### Profil gaya narasi acuan Stikilat (acuan utama penulisan cerita; rincian di `references/arah-kreatif-stikilat-rick-clips.md`)
 Lima transkrip referensi yang user lampirkan menjadi acuan ritme dan cara bercerita, bukan sumber untuk menyalin cerita, nama, dialog, atau detail khasnya. Transkrip tersebut adalah caption otomatis YouTube; gunakan pola narasi dan struktur ceritanya, jangan meniru salah dengar, ejaan nama yang keliru, atau tanda baca hasil caption otomatis.
 
 Pola yang harus ditiru pada level teknik:
@@ -1079,12 +1203,12 @@ Pola yang harus ditiru pada level teknik:
 - **Narasi seperti orang sedang bercerita.** Bahasa percakapan Indonesia yang alami dan tidak dibuat-buat. Pilih kata sehari-hari yang cocok dengan tokoh dan situasi. Jangan menjejalkan slang/partikel ke setiap kalimat, jangan membuatnya seperti esai, berita, laporan, atau prosa sastra.
 - **Ritme lisan yang hidup.** Campur kalimat pendek, kalimat sedang, kalimat panjang yang mengalir, dan fragmen pendek. Fragmen boleh berdiri sendiri bila konteks sebelumnya membuat maksud dan nadanya langsung terbaca; jangan otomatis mengubah semua fragmen menjadi kalimat lengkap. Sebaliknya, jangan memotong kalimat sampai rujukan atau maksudnya hilang.
 - **Narasi dan dialog saling mengisi.** Narasi membawa konteks, urutan kejadian, detail konkret, dan isi batin yang memang tidak terucap. Dialog memperlihatkan hubungan, reaksi, konflik, humor, dan karakter suara. Jangan memaksa dialog untuk memenuhi kuota kata atau membuat tokoh menjelaskan hal yang sudah jelas bagi lawan bicaranya.
-- **Adegan bergerak bertahap.** Setiap adegan menambah informasi, mengubah hubungan, memperbesar risiko, atau memberi jeda yang bermakna. Gunakan penanda waktu/tempat secara lisan saat diperlukan (mis. besok pagi, Rabu siang, dua hari kemudian), bukan penanda waktu di setiap paragraf.
+- **Adegan bergerak bertahap.** Setiap adegan menambah informasi, mengubah hubungan, memperbesar risiko, atau memberi jeda yang bermakna. Eskalasi konsekuensi atau taruhan emosi naik bertahap; titik terendah yang sunyi/emosional boleh dipakai bila cerita membutuhkannya. Perubahan tokoh dibuktikan lewat tindakan atau perilaku berulang, bukan pidato penjelasan. Gunakan penanda waktu/tempat secara lisan saat diperlukan (mis. besok pagi, Rabu siang, dua hari kemudian), bukan penanda waktu di setiap paragraf.
 - **Detail kecil punya fungsi.** Pilih beberapa benda, kebiasaan, ucapan, tempat, atau pekerjaan yang spesifik. Tanam lebih awal dan kembalikan saat payoff bila memang cocok. Jangan memaksakan alat hitung, angka, benda simbolis, atau pengulangan hanya demi memenuhi formula.
 - **Humor dan ironi secukupnya.** Boleh ada komentar narator yang singkat, observasi lucu, kontras, atau kalimat punchline, tetapi jangan jadikan setiap beat lelucon dan jangan mengorbankan emosi cerita.
 - **Payoff harus terasa earned.** Akhir membayar pertanyaan/ketegangan yang dibuka di awal melalui kejadian, pilihan, perubahan sikap, atau detail yang kembali. Tidak wajib berupa bukti fisik, saksi, konfrontasi publik, atau twist besar jika cerita tidak membutuhkannya.
-- **Penutup hidup kayak Stikilat, wajib.** ending wajib hidup kayak Stikilat: sesudah payoff, pepatah diucapkan utuh lalu langsung dijelaskan nempel ke tokoh (kenapa pepatah itu menggambarkan tokoh/antagonis/keadaan yang baru terbukti kejadian), lalu nyambung ke penonton gaya CTA Stikilat — kenali orang begini/begitu di sekeliling penonton, mungkin kondisinya begini, labelnya keliru atau dia begitu karena keadaan, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal + tulis di komentar dan kirim ke orang spesifik bila relevan. Dilarang CTA generik subscribe/like/share. Selama penutup/CTA tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Pepatah dilarang ditempel lepas satu baris tanpa penjelasan nempel tokoh dan sambungan ke penonton; penutup yang berhenti di payoff/pepatah saja = gagal. Penjelasan pepatah dan CTA ditulis menyatu dengan cerita, bukan ceramah template; kata-katanya ikut hitungan 1.000–1.500.
-- **POV fleksibel tetapi konsisten.** Pilih sudut pandang yang paling alami untuk cerita: orang pertama (tokoh bercerita sebagai “aku”), orang kedua (penonton mengikuti tokoh sebagai “kamu”), atau orang ketiga (narator dari luar). Jangan mewajibkan satu POV untuk semua cerita dan jangan berganti POV tanpa alasan yang jelas.
+- **Penutup membayar pembukaan, wajib.** ending wajib membayar pembukaan: penutup menggemakan kembali ide, gambar, pertanyaan, benda, atau kalimat dari pembukaan dengan makna yang berubah, dibuktikan lewat tindakan/perubahan tokoh, bukan pidato moral. Pepatah opsional — pakai hanya bila memang cocok dengan cerita: diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu bila dipakai diulang dengan makna yang terbukti; dilarang memaksakan pepatah ke setiap cerita dan dilarang menempelkannya lepas tanpa payoff. Sambungan ke penonton gaya Stikilat (kenali orang seperti tokoh di sekeliling penonton, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal) opsional dan hanya bila mengalir alami dari cerita; CTA generik subscribe/like/share tetap dilarang. Selama penutup tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Penutup yang berhenti di payoff tanpa CTA tetap sah.. Penjelasan pepatah dan CTA ditulis menyatu dengan cerita, bukan ceramah template; kata-katanya ikut hitungan 1.000–1.500.
+- **POV fleksibel tetapi konsisten.** Utamakan narator orang pertama yang punya hubungan personal dengan tokoh utama (saudara, teman, tetangga, rekan) bila cocok dengan cerita; narator luar yang netral bukan pilihan utama. Orang kedua (penonton mengikuti tokoh sebagai “kamu”) dan orang ketiga tetap boleh bila paling alami untuk cerita itu. Jangan mewajibkan satu POV untuk semua cerita dan jangan berganti POV tanpa alasan yang jelas.
 
 **Batas adaptasi:** gaya Stikilat berarti meniru teknik penceritaan di atas, bukan menyalin plot/kalimat. Batas 1.000–1.500 kata, jumlah karakter penting 4–7, format teknis VISUAL/NARASI/DIALOG, dan pipeline animasi/CAS tetap merupakan batas proyek Cerita Fiksi yang berlaku. Lima referensi memang lebih panjang (sekitar 2.178–2.601 kata caption per video); jangan diam-diam mengubah batas panjang proyek hanya karena referensinya lebih panjang. Kalau user secara eksplisit meminta durasi/ukuran setara referensi, konfirmasi target itu sebagai perubahan terpisah sebelum mengganti batas kata.
 
@@ -1095,7 +1219,7 @@ Saat tahap ini di-running, asisten **hanya menanyakan bagian yang perlu
 diisi user**, tidak menanyakan formula/beat/output (sudah terkunci
 di prompt; bahasa naskah adalah pilihan input di bawah):
 - Nama tokoh utama.
-- Pepatah (bukan tema bebas) — bisa dari user atau bebas dipilihkan; yang dipakai wajib pepatah.
+- Pepatah/saying — **opsional**: bisa dari user, dipilihkan bila cocok, atau tanpa pepatah. Dilarang memaksakan pepatah ke cerita yang tidak cocok.
 - Pikiran orang/konflik awal (cap, prasangka, salah paham, atau
   keadaan yang tampak dari luar).
 - Dunia: mengikuti input/catatan user, tanpa dibatasi daftar dunia tertentu.
@@ -1104,9 +1228,11 @@ di prompt; bahasa naskah adalah pilihan input di bawah):
   eksplisit user, termasuk tokoh utama, minimum 4 maksimum 7.
   Belum dipilih atau di luar 4-7 = berhenti dan tanya; **tidak ada
   default**, jangan mengarang jumlah karakter untuk user.
-- Ending penutup Stikilat — **wajib, bukan input pilihan**: pepatah
-  diucapkan lalu dijelaskan nempel ke tokoh, nyambung ke penonton
-  gaya CTA Stikilat. Tidak ditanyakan ke user sebagai opsi.
+- Ending — **wajib membayar pembukaan, bukan input pilihan**: penutup
+  menggemakan ide/gambar/pertanyaan/benda/kalimat pembukaan dengan makna
+  berubah. Pepatah dan sambungan ke penonton gaya Stikilat opsional
+  (tidak dipaksakan); CTA generik subscribe/like/share tetap dilarang.
+  Tidak ditanyakan ke user sebagai opsi.
 - **Versi bahasa naskah: Indo / Inggris** — pilihan eksplisit user.
   Belum dipilih = tanya; **tidak ada default**, jangan mengarang
   pilihan bahasa untuk user.
@@ -1127,10 +1253,10 @@ QC naskah 1d (termasuk pemeriksa fresh membaca dalam bahasa itu),
 dan subtitle Tahap 7. Subtitle mengikuti bahasa terpilih yang sama
 dengan dialog/narasi yang diucapkan.
 Nama tokoh tetap nama aslinya di versi bahasa mana pun — dilarang
-diterjemahkan atau diganti nama bahasa lain. Pepatah diucapkan
-wajar dalam bahasa terpilih (pepatah Inggris = padanan alami yang
-maknanya sama, bukan terjemahan kata-per-kata yang janggal, dan
-tetap pepatah, bukan tema bebas). Dilarang campur bahasa tanpa
+diterjemahkan atau diganti nama bahasa lain. Bila pepatah dipakai,
+diucapkan wajar dalam bahasa terpilih (pepatah Inggris = padanan
+alami yang maknanya sama, bukan terjemahan kata-per-kata yang
+janggal). Dilarang campur bahasa tanpa
 alasan cerita yang ditunjukkan di VISUAL.
 
 **Flashback asal-usul adalah opsi pilihan user, bukan kewajiban
@@ -1263,7 +1389,7 @@ atau benda dari video mana pun yang pernah kamu lihat.
 
 INPUT:
 - Nama tokoh utama: [isi nama tokoh utama]
-- Pepatah: [isi pepatah dari input, bukan tema bebas]
+- Pepatah (opsional): [isi pepatah dari input bila ada; tulis "tanpa pepatah" bila tidak dipakai — jangan dipaksakan]
 - Pikiran orang/konflik awal: [isi cap, salah paham, prasangka,
   atau keadaan yang ingin diangkat]. Bila ada rahasia di baliknya,
   penonton boleh diberi petunjuk sejak awal; jangan menciptakan
@@ -1277,7 +1403,7 @@ INPUT:
   (orang-orang, murid-murid, dsb) tanpa nama/perkenalan boleh untuk
   situasi, dialognya sangat-sangat ringkas saja, tidak dihitung
   karakter penting dan tidak menggerakkan cerita]
-- Ending penutup: ending wajib hidup kayak Stikilat: sesudah payoff, pepatah diucapkan utuh lalu langsung dijelaskan nempel ke tokoh (kenapa pepatah itu menggambarkan tokoh/antagonis/keadaan yang baru terbukti kejadian), lalu nyambung ke penonton gaya CTA Stikilat — kenali orang begini/begitu di sekeliling penonton, mungkin kondisinya begini, labelnya keliru atau dia begitu karena keadaan, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal + tulis di komentar dan kirim ke orang spesifik bila relevan. Dilarang CTA generik subscribe/like/share. Selama penutup/CTA tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Pepatah dilarang ditempel lepas satu baris tanpa penjelasan nempel tokoh dan sambungan ke penonton; penutup yang berhenti di payoff/pepatah saja = gagal.
+- Ending penutup: ending wajib membayar pembukaan: penutup menggemakan kembali ide, gambar, pertanyaan, benda, atau kalimat dari pembukaan dengan makna yang berubah, dibuktikan lewat tindakan/perubahan tokoh, bukan pidato moral. Pepatah opsional — pakai hanya bila memang cocok dengan cerita: diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu bila dipakai diulang dengan makna yang terbukti; dilarang memaksakan pepatah ke setiap cerita dan dilarang menempelkannya lepas tanpa payoff. Sambungan ke penonton gaya Stikilat (kenali orang seperti tokoh di sekeliling penonton, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal) opsional dan hanya bila mengalir alami dari cerita; CTA generik subscribe/like/share tetap dilarang. Selama penutup tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Penutup yang berhenti di payoff tanpa CTA tetap sah..
 - Versi bahasa naskah: [Indo / Inggris — pilihan eksplisit user,
   tanpa default; belum dipilih = tanya dulu, jangan menulis]
 - Flashback asal-usul: [ada / tidak ada — pilihan eksplisit user,
@@ -1307,9 +1433,8 @@ FORMULA WAJIB:
    ditunjukkan, bukan cuma disebut. Chat, voice note, hitung
    mundur, dan nilai boleh jadi alat hitung hanya bila
    ditampilkan terbaca/terdengar di visual.
-3. Pepatah adalah kontrak: ditease di awal, dibuktikan kejadian,
-   lalu di penutup diucapkan utuh dan dijelaskan. ending wajib hidup kayak Stikilat: sesudah payoff, pepatah diucapkan utuh lalu langsung dijelaskan nempel ke tokoh (kenapa pepatah itu menggambarkan tokoh/antagonis/keadaan yang baru terbukti kejadian), lalu nyambung ke penonton gaya CTA Stikilat — kenali orang begini/begitu di sekeliling penonton, mungkin kondisinya begini, labelnya keliru atau dia begitu karena keadaan, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal + tulis di komentar dan kirim ke orang spesifik bila relevan. Dilarang CTA generik subscribe/like/share. Selama penutup/CTA tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Pepatah dilarang ditempel lepas satu baris tanpa penjelasan nempel tokoh dan sambungan ke penonton; penutup yang berhenti di payoff/pepatah saja = gagal.
-   Penjelasan pepatah nempel ke kejadian/tokoh yang baru terbukti,
+3. Pepatah opsional, bukan kontrak wajib: bila dipakai, diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu diulang dan dijelaskan di penutup. ending wajib membayar pembukaan: penutup menggemakan kembali ide, gambar, pertanyaan, benda, atau kalimat dari pembukaan dengan makna yang berubah, dibuktikan lewat tindakan/perubahan tokoh, bukan pidato moral. Pepatah opsional — pakai hanya bila memang cocok dengan cerita: diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu bila dipakai diulang dengan makna yang terbukti; dilarang memaksakan pepatah ke setiap cerita dan dilarang menempelkannya lepas tanpa payoff. Sambungan ke penonton gaya Stikilat (kenali orang seperti tokoh di sekeliling penonton, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal) opsional dan hanya bila mengalir alami dari cerita; CTA generik subscribe/like/share tetap dilarang. Selama penutup tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Penutup yang berhenti di payoff tanpa CTA tetap sah..
+   Bila pepatah dipakai, penjelasannya nempel ke kejadian/tokoh yang baru terbukti,
    bukan definisi kamus dan bukan ceramah moral lepas. Pepatah boleh diliteralkan jadi benda/alat hitung hanya
    bila cocok dengan ceritanya, tidak wajib.
 4. Emosi cerita dibangun lewat gabungan NARASI, DIALOG, dan
@@ -1412,11 +1537,10 @@ STRUKTUR BEAT (1.000–1.500 kata terucap):
   akhirnya terlihat dapat menjadi resolusi. Tidak harus berakhir
   bahagia; bila ada biaya yang belum pulih, biarkan tetap terasa.
   Hindari balas dendam sebagai jalan pintas bila tidak sesuai tema.
-- PENUTUP HIDUP STIKILAT (WAJIB): sesudah payoff/resolusi, ending wajib hidup kayak Stikilat: sesudah payoff, pepatah diucapkan utuh lalu langsung dijelaskan nempel ke tokoh (kenapa pepatah itu menggambarkan tokoh/antagonis/keadaan yang baru terbukti kejadian), lalu nyambung ke penonton gaya CTA Stikilat — kenali orang begini/begitu di sekeliling penonton, mungkin kondisinya begini, labelnya keliru atau dia begitu karena keadaan, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal + tulis di komentar dan kirim ke orang spesifik bila relevan. Dilarang CTA generik subscribe/like/share. Selama penutup/CTA tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Pepatah dilarang ditempel lepas satu baris tanpa penjelasan nempel tokoh dan sambungan ke penonton; penutup yang berhenti di payoff/pepatah saja = gagal.
-  Urutannya: pepatah diucapkan utuh → dijelaskan nempel ke tokoh →
-  nyambung ke penonton (kenali orang begini, mungkin kondisinya,
-  label keliru/karena keadaan, ajakan care spesifik, pertanyaan
-  personal + komentar/kirim ke orang spesifik).
+- PENUTUP MEMBAYAR PEMBUKAAN (WAJIB): sesudah payoff/resolusi, ending wajib membayar pembukaan: penutup menggemakan kembali ide, gambar, pertanyaan, benda, atau kalimat dari pembukaan dengan makna yang berubah, dibuktikan lewat tindakan/perubahan tokoh, bukan pidato moral. Pepatah opsional — pakai hanya bila memang cocok dengan cerita: diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu bila dipakai diulang dengan makna yang terbukti; dilarang memaksakan pepatah ke setiap cerita dan dilarang menempelkannya lepas tanpa payoff. Sambungan ke penonton gaya Stikilat (kenali orang seperti tokoh di sekeliling penonton, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal) opsional dan hanya bila mengalir alami dari cerita; CTA generik subscribe/like/share tetap dilarang. Selama penutup tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Penutup yang berhenti di payoff tanpa CTA tetap sah..
+  Urutannya: payoff yang membayar pembukaan; bila pepatah dipakai,
+  diulang dengan makna yang terbukti; sambungan ke penonton opsional
+  hanya bila mengalir alami. CTA generik tetap dilarang.
 
 POV NARASI (wajib konsisten): pilih salah satu sesuai kekuatan cerita:
 - Orang pertama: narator adalah tokoh yang mengalami cerita dan boleh
@@ -1437,8 +1561,7 @@ BAHASA DAN RITME:
   dalam bahasa terpilih (Indo/Inggris), tanpa campur bahasa tanpa
   alasan cerita yang ditunjukkan. Nama tokoh tetap nama aslinya
   di versi bahasa mana pun, dilarang diterjemahkan/diganti;
-  pepatah diucapkan wajar dalam bahasa terpilih dan tetap
-  pepatah, bukan tema bebas.
+  bila pepatah dipakai, diucapkan wajar dalam bahasa terpilih.
 - Versi Indo: Bahasa Indonesia percakapan. Bukan baku,
   bukan slang berlebihan.
 - Versi Inggris: English percakapan alami setara register itu
@@ -1618,7 +1741,7 @@ BAHASA DAN RITME:
   kalimat motif boleh ada, tapi bukan pengganti dialog manusia.
 - Setiap klausa cerita harus bisa divisualkan: siapa di mana,
   megang apa, benda apa berubah. Dilarang narasi abstrak tanpa
-  gambar. Pengecualian: klausa reflektif/penjelasan pepatah/CTA penutup wajib tidak perlu
+  gambar. Pengecualian: klausa reflektif/penjelasan pepatah/sambungan penutup opsional tidak perlu
   menjadi gambar baru per klausa; visual dapat melanjutkan aksi
   atau suasana yang sudah berjalan.
 - Konflik tidak harus punya penjahat murni: gengsi, hierarki,
@@ -1645,7 +1768,7 @@ VISUAL beat itu:
   pengirimnya (dihitung dialog); baris VISUAL sebelumnya
   menunjukkan chat/voice note itu di-zoom terbaca/terdengar
   dulu sebelum tokoh bereaksi.
-- Penjelasan pepatah + CTA penutup wajib: label tetap NARASI;
+- Penjelasan pepatah/sambungan penutup (bila ada): label tetap NARASI;
   baris VISUAL menunjukkan tokoh tetap beraksi kontinu selama
   penutup dibacakan, tidak diam di gambar terakhir.
 - Bacaan/doa/ingatan: label tetap NARASI/DIALOG sesuai siapa
@@ -1990,8 +2113,8 @@ Periksa tiap klaim/properti/aksi terhadap logika cerita sebelum visual:
   lompat. Perkenalan yang membocorkan jasa/nasib akhir tokoh =
   cacat.
 - Versi bahasa: naskah seluruhnya dalam bahasa pilihan user
-  (Indo/Inggris), nama tokoh tetap nama aslinya, pepatah wajar
-  dalam bahasa itu dan tetap pepatah bukan tema bebas, tidak
+  (Indo/Inggris), nama tokoh tetap nama aslinya, bila pepatah dipakai
+  diucapkan wajar dalam bahasa itu, tidak
   campur bahasa tanpa alasan cerita yang ditunjukkan.
 - Catatan user: tiap detail catatan (adegan, nama tokoh lain, sifat
   tokoh, dll.) benar-benar terpakai apa adanya; catatan yang hilang,
@@ -2007,7 +2130,7 @@ Periksa tiap klaim/properti/aksi terhadap logika cerita sebelum visual:
   sebagai "kamu"; orang ketiga memakai narator luar. Jaga POV
   konsisten dan jangan berpindah tanpa penanda/alasan adegan.
   Informasi yang diketahui tokoh tetap harus punya jalur yang masuk
-  akal. Di CTA penutup wajib, sapaan "kamu", pastikan jelas bahwa yang
+  akal. Di sambungan penutup ke penonton (bila ada), sapaan "kamu", pastikan jelas bahwa yang
   disapa adalah penonton, bukan tokoh cerita.
 - Sistem/prosedur world, bukti, dan motivasi rahasia: periksa hanya
   jika elemen tersebut memang menjadi bagian konflik. Bila dipakai,
@@ -2030,8 +2153,8 @@ humanizer dipakai di penulisan naskah, gate sekali dengar
 (maksud, rujukan, dan nada tidak ambigu), pemetaan kata/tanda
 baca buat ekspresi TTS, serta kecocokan visual dengan kata terucap).
 Proporsi dialog/narasi dan jumlah eskalasi bukan kuota wajib;
-ending penutup Stikilat (pepatah diucapkan + dijelaskan nempel
-tokoh + CTA ke penonton) wajib dan fail-hard. Naskah gagal **ditahan**: tidak dikirim ke user sebagai
+penutup yang membayar pembukaan wajib dan fail-hard; pepatah dan
+sambungan ke penonton opsional, tidak dipaksakan. Naskah gagal **ditahan**: tidak dikirim ke user sebagai
 draft/cuplikan/minta pendapat, tidak dilanjutkan ke tahap berikut,
 dan skor/status/fix list gagal tidak dilaporkan. Penulis merevisi
 sendiri, lalu QC diulang **dari awal seluruh naskah** (bukan hanya
@@ -2299,8 +2422,8 @@ Checklist QC naskah (kriteria terukur wajib nol cacat; kriteria selera tunduk ba
       (Indo/Inggris, tanpa default karangan): dialog, narasi,
       perkenalan, premis, dan QC seluruhnya dalam bahasa
       terpilih; nama tokoh tetap nama aslinya (tidak
-      diterjemahkan/diganti), pepatah diterjemahkan wajar dan
-      tetap pepatah bukan tema bebas; tidak campur bahasa tanpa
+      diterjemahkan/diganti), pepatah (bila dipakai) diterjemahkan
+      wajar; tidak campur bahasa tanpa
       alasan cerita yang ditunjukkan di VISUAL.
 - [ ] Catatan user (bila ada) terpakai seluruhnya apa adanya —
       adegan, nama tokoh lain, sifat tokoh, detail kecil lain tidak
@@ -2453,8 +2576,8 @@ Checklist QC naskah (kriteria terukur wajib nol cacat; kriteria selera tunduk ba
       dialog + narasi, tidak ada kategori ketiga; angka dihitung
       sesuai bunyi ucapannya dalam bahasa terpilih, bukan satu
       angka = satu kata; chat/WA dan voice note yang dibacakan
-      dihitung dialog; pepatah yang diucapkan utuh dan CTA
-      dihitung narasi), angka yang dilaporkan sama persis
+      dihitung dialog; pepatah yang diucapkan utuh dan sambungan
+      penutup (bila ada) dihitung narasi), angka yang dilaporkan sama persis
       dengan hasil hitungan, total masuk rentang 1.000–1.500 kata terucap (di bawah 1.000 atau di atas 1.500 = gagal),
       tidak ada target rasio dialog/narasi. Pastikan tiap kata terucap
       tercatat dalam file final dan hitungan totalnya benar.
@@ -2468,7 +2591,7 @@ Checklist QC naskah (kriteria terukur wajib nol cacat; kriteria selera tunduk ba
       menjembatani waktu/tempat tanpa konteks atau detail yang
       dibutuhkan untuk memahami adegan. Seberapa kuat rasa
       terwakilkannya adalah penilaian selera berbatas 2 putaran.
-- [ ] Penutup hidup Stikilat wajib: ending wajib hidup kayak Stikilat: sesudah payoff, pepatah diucapkan utuh lalu langsung dijelaskan nempel ke tokoh (kenapa pepatah itu menggambarkan tokoh/antagonis/keadaan yang baru terbukti kejadian), lalu nyambung ke penonton gaya CTA Stikilat — kenali orang begini/begitu di sekeliling penonton, mungkin kondisinya begini, labelnya keliru atau dia begitu karena keadaan, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal + tulis di komentar dan kirim ke orang spesifik bila relevan. Dilarang CTA generik subscribe/like/share. Selama penutup/CTA tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Pepatah dilarang ditempel lepas satu baris tanpa penjelasan nempel tokoh dan sambungan ke penonton; penutup yang berhenti di payoff/pepatah saja = gagal.
+- [ ] Penutup membayar pembukaan wajib: ending wajib membayar pembukaan: penutup menggemakan kembali ide, gambar, pertanyaan, benda, atau kalimat dari pembukaan dengan makna yang berubah, dibuktikan lewat tindakan/perubahan tokoh, bukan pidato moral. Pepatah opsional — pakai hanya bila memang cocok dengan cerita: diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu bila dipakai diulang dengan makna yang terbukti; dilarang memaksakan pepatah ke setiap cerita dan dilarang menempelkannya lepas tanpa payoff. Sambungan ke penonton gaya Stikilat (kenali orang seperti tokoh di sekeliling penonton, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal) opsional dan hanya bila mengalir alami dari cerita; CTA generik subscribe/like/share tetap dilarang. Selama penutup tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Penutup yang berhenti di payoff tanpa CTA tetap sah..
 - [ ] FORMULA WAJIB TERPENUHI SEMUA (satu saja hilang = gagal,
       naskah tidak lolos walau format/logika/bahasa bersih):
   - [ ] OPENING MASALAH DULU: HOOK tanpa salam/intro membuka
@@ -2495,8 +2618,9 @@ Checklist QC naskah (kriteria terukur wajib nol cacat; kriteria selera tunduk ba
         memang paling masuk akal untuk cerita. Jangan memaksa
         permintaan maaf, pembagian beban, atau perubahan perilaku
         bila itu tidak sesuai dengan karakter dan konflik.
-  - [ ] PEPATAH + PENUTUP STIKILAT: pepatah ditease di awal,
-        dibuktikan kejadian sepanjang cerita, lalu ending wajib hidup kayak Stikilat: sesudah payoff, pepatah diucapkan utuh lalu langsung dijelaskan nempel ke tokoh (kenapa pepatah itu menggambarkan tokoh/antagonis/keadaan yang baru terbukti kejadian), lalu nyambung ke penonton gaya CTA Stikilat — kenali orang begini/begitu di sekeliling penonton, mungkin kondisinya begini, labelnya keliru atau dia begitu karena keadaan, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal + tulis di komentar dan kirim ke orang spesifik bila relevan. Dilarang CTA generik subscribe/like/share. Selama penutup/CTA tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Pepatah dilarang ditempel lepas satu baris tanpa penjelasan nempel tokoh dan sambungan ke penonton; penutup yang berhenti di payoff/pepatah saja = gagal
+  - [ ] PENUTUP MEMBAYAR PEMBUKAAN: pepatah opsional (bila dipakai: di awal,
+        dibuktikan kejadian sepanjang cerita, lalu diulang dan dijelaskan),
+        lalu ending wajib membayar pembukaan: penutup menggemakan kembali ide, gambar, pertanyaan, benda, atau kalimat dari pembukaan dengan makna yang berubah, dibuktikan lewat tindakan/perubahan tokoh, bukan pidato moral. Pepatah opsional — pakai hanya bila memang cocok dengan cerita: diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu bila dipakai diulang dengan makna yang terbukti; dilarang memaksakan pepatah ke setiap cerita dan dilarang menempelkannya lepas tanpa payoff. Sambungan ke penonton gaya Stikilat (kenali orang seperti tokoh di sekeliling penonton, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal) opsional dan hanya bila mengalir alami dari cerita; CTA generik subscribe/like/share tetap dilarang. Selama penutup tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Penutup yang berhenti di payoff tanpa CTA tetap sah.
         (pepatah utuh dihitung narasi bila diucapkan narator).
   - [ ] ESKALASI: tekanan berkembang secara alami. Kejadian
         berikutnya menambah konsekuensi, informasi, atau tekanan;
@@ -2629,7 +2753,7 @@ yang jadi QC:
       adalah penilaian
       selera berbatas 2 putaran (1d), bukan fail-hard tanpa
       akhir; pasif natural boleh.
-- [ ] Penutup hidup Stikilat wajib: ending wajib hidup kayak Stikilat: sesudah payoff, pepatah diucapkan utuh lalu langsung dijelaskan nempel ke tokoh (kenapa pepatah itu menggambarkan tokoh/antagonis/keadaan yang baru terbukti kejadian), lalu nyambung ke penonton gaya CTA Stikilat — kenali orang begini/begitu di sekeliling penonton, mungkin kondisinya begini, labelnya keliru atau dia begitu karena keadaan, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal + tulis di komentar dan kirim ke orang spesifik bila relevan. Dilarang CTA generik subscribe/like/share. Selama penutup/CTA tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Pepatah dilarang ditempel lepas satu baris tanpa penjelasan nempel tokoh dan sambungan ke penonton; penutup yang berhenti di payoff/pepatah saja = gagal.
+- [ ] Penutup membayar pembukaan wajib: ending wajib membayar pembukaan: penutup menggemakan kembali ide, gambar, pertanyaan, benda, atau kalimat dari pembukaan dengan makna yang berubah, dibuktikan lewat tindakan/perubahan tokoh, bukan pidato moral. Pepatah opsional — pakai hanya bila memang cocok dengan cerita: diperkenalkan di awal (mis. seperlima pertama), diuji kejadian sepanjang cerita, lalu bila dipakai diulang dengan makna yang terbukti; dilarang memaksakan pepatah ke setiap cerita dan dilarang menempelkannya lepas tanpa payoff. Sambungan ke penonton gaya Stikilat (kenali orang seperti tokoh di sekeliling penonton, ajakan care spesifik yang siap diucapkan/dilakukan, pertanyaan personal) opsional dan hanya bila mengalir alami dari cerita; CTA generik subscribe/like/share tetap dilarang. Selama penutup tokoh tetap beraksi kontinu di VISUAL, tidak diam di gambar terakhir. Penutup yang berhenti di payoff tanpa CTA tetap sah..
 - [ ] Narasi tidak lompat maju-mundur membingungkan, dengan
       pengecualian janji premis (penonton akan tahu kenapa tokoh
       jadi begitu / janji krisis-reveal) dan tease perkenalan
@@ -5788,12 +5912,53 @@ dan thumbnail yang bergantung padanya.
 
 ---
 
+### 5g. Arah visual, animasi, kamera, subtitle, dan audio (Rick Clips + Stikilat)
+
+Panduan arah; rincian di `references/arah-kreatif-stikilat-rick-clips.md`.
+Semua gate CAS/angka Tahap 5a–5f tetap berlaku; bagian ini mengatur kualitas
+yang dilihat penonton dan tidak menambah ambang angka baru.
+
+- **Karakter sederhana di dunia dimensional.** Karakter 2D/semi-2D bergaya
+  CAS (kepala besar kontras, wajah garis sederhana, badan ringkas, anggota
+  tipis, identitas lewat pakaian/aksesori) ditempatkan meyakinkan di dunia 3D
+  painted: foreground/middle/background terpisah, bayangan kontak, kaki
+  menapak, skala dan perspektif benar, prop cerita besar dan terbaca. Rasio
+  kepala referensi bukan gate. Jangan mengganti arsitektur render tanpa bukti
+  penyebab (pahami rig/billboard/pose yang ada dan uji perbaikan terkecil
+  dulu).
+- **Animasi menyampaikan aksi.** Untuk setiap aksi penting: apa yang
+  dilakukan, objek yang disentuh, arah dan maksud gerakan, arah hadap, tumpuan
+  berat, kontak, serta awal-aksi-hasil. Jalan, lari, merangkak, duduk,
+  menjangkau, mengambil, membawa, mendorong, membuka, berbalik, jatuh, dan
+  berkendara tidak boleh diwakili gerakan generik yang sama. Hindari kaki
+  meluncur, teleport pose, tembus badan/prop, tangan meleset, prop bergerak
+  tanpa sebab, hadap salah, skala/bayangan tidak cocok, dan pose statis
+  berulang pengganti aksi.
+- **Komposisi.** Satu ide/aksi visual jelas per scene; foreground dan
+  kedalaman mengarahkan perhatian tanpa mengacak-acak frame; utamakan perilaku
+  dan bukti visual dibanding reaksi generik saat narasi menyebut aksi
+  spesifik; cutaway/detail lingkungan hanya bila memperjelas cerita atau
+  transisi.
+- **Kamera sinematik termotivasi.** Establishing/wide, medium, close-up,
+  push-in, pan, tilt, tracking, orbit, aerial dipakai sesuai kebutuhan;
+  gerak kamera mengikuti aksi dan beat emosi, bukan dekorasi. Durasi shot dan
+  frekuensi perubahan framing mengikuti kebutuhan pemahaman dan emosi — bukan
+  gate "cut tiap N detik".
+- **Subtitle dan audio.** Prioritas sinkron kata + keterbacaan; jumlah kata
+  per kartu bukan gate tetap; gaya terkunci Tahap 7 tetap. Tanpa musik tetap
+  berlaku dan target loudness tidak diubah karena asumsi tentang referensi.
+
+---
+
 ## Tahap 6 — SFX + ambience tempat, tanpa musik
 
 - **Musik dihapus, tidak perlu.** Tidak ada lagu latar, tidak ada
   musik ambient, tidak ada kredit musik. Yang ada VO + SFX aksi +
   ambience suara latar tempat. Musik march dan template audio CAS
   **tidak diambil**.
+- **Arah referensi bukan dasar perubahan mastering.** Klaim musik/SFX
+  video referensi belum terverifikasi; target loudness/true peak Tahap 6/8
+  tetap berlaku tanpa bukti baru.
 - **Ambience mengikuti tempat adegan, wajib ada.** Tiap lokasi/
   adegan punya suara latar tempatnya sendiri yang hidup di bawah
   VO: keramaian pasar di pasar, hujan bila adegannya hujan,
@@ -5958,6 +6123,12 @@ menggugurkan file final yang sudah menggabung mix sebelumnya.
   sinkron suara, menyeberang pembicara, atau memotong klausa
   secara tidak alami; pengecualian itu tercatat di laporan QC
   subtitle dan bukan kegagalan bila sinkronnya terjaga.
+- **Jumlah kata per kartu bukan gate tetap.** Frasa 5–8 kata adalah
+  target yang menyesuaikan sinkron dan keterbacaan; referensi berbeda-beda
+  (1–3 kata di vertikal, frasa lebih panjang di landscape), jadi jangan
+  memaksa satu jumlah kata persis untuk setiap kartu. Pecah di satuan tutur
+  alami, jangan menutupi wajah/tangan/prop penting/aksi kritis, jaga margin
+  aman, dan verifikasi timing dari audio nyata.
 - **Durasi tampil target minimum 1,4 detik** per frasa, hanya
   sejauh kata terucapnya sendiri memang selama itu. Frasa yang
   kata terucapnya lebih singkat **tidak ditahan** sampai 1,4
@@ -6392,6 +6563,18 @@ Satu temuan saja di audit ini = Gate 8 gagal: file final
 DITAHAN, diperbaiki, render ulang versi baru nama baru, lalu
 audit 0,1 detik diulang atas seluruh file final baru dari awal,
 looping sampai nol temuan.
+
+#### Pelaporan QC berlapis (wajib)
+Selain checklist di bawah, laporan QC file full wajib memisahkan hasil
+lapisan A (struktural/teknis), B (semantik/naratif), C (perseptual visual),
+dan D (audio) memakai template `references/qc-berlapis.md`. Cantumkan
+tabel inspeksi aksi kritis (ID aksi, scene, timecode, harapan, yang
+terlihat, bukti klip/frame berurutan, status) dan log cacat/perbaikan.
+Verdict validator `250/250` atau cakupan struktural lain tidak boleh
+ditulis sebagai lulus visual; aksi kritis tanpa inspeksi rekaman =
+`UNVERIFIED`, bukan `PASS`. Bila seluruh video tidak ditinjau, tulis
+batasnya. Penggabungan status akhir memakai kosakata
+`PASS`/`FAIL`/`BLOCKED`/`UNVERIFIED` yang sama dengan Protokol Muse A–E.
 
 #### Checklist gate tertulis
 
@@ -6996,7 +7179,7 @@ films/cerita-fiksi-stikilat/
                                   watermark + frame subtitle terbakar
                                   dari file final + bukti uji thumbnail
                                   320x180, laporan gerak/diam (termasuk
-                                  rentang CTA penutup wajib + extra), laporan QC
+                                  rentang penutup (sambungan penonton/CTA bila ada) + extra), laporan QC
                                   VO/subtitle, tabel preflight +
                                   catatan request + tabel konsistensi
                                   suara, tabel sinkron+level SFX/
