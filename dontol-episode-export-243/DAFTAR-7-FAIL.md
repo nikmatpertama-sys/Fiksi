@@ -1,5 +1,10 @@
 # 7 Aksi FAIL — Animatic v14 (243/250 PASS)
 
+Status v15: **ketujuh aksi di bawah sudah PASS di animatic v15** (250/250 aksi,
+52/52 scene). Lihat `episode/qc/qc-anim-v15/VERIFIER-ANIMATIC.md` dan
+`episode/qc/qc-anim-v15/action-proof.csv`. Daftar ini dipertahankan sebagai
+catatan historis baseline v14.
+
 Sumber: episode/qc/qc-anim-v14/VERIFIER-ANIMATIC.md (verifier fresh, batch 2/terakhir, status BLOCKED)
 
 1. A125 (S026) Dontol menatap dua baris laptop Nadia — frontal menatap kamera f9674-f9754, tatapan ke layar tidak terbaca.
