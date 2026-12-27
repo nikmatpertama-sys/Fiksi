@@ -2,13 +2,18 @@
 
 Status: **Gate Animatic v15 PASS (250/250 aksi PASS, 52/52 scene PASS).**
 Render penuh 1280x720 Tahap 5 (`mode=render`, `merge_mode=animation`) sudah
-dipicu lewat GitHub Actions Fiksi run **52057081159** (push
+**selesai** lewat GitHub Actions Fiksi run **52057081159** (push
 `render-request.json` trigger 4, `release_tag=dontol2-animation-v15`,
-20014 frame, 89 chunk @225, halaman rilis publik:
-`https://github.com/nikmatpertama-sys/Fiksi/releases/tag/dontol2-animation-v15-run4`).
+20014 frame, 89/89 chunk + merge + verify-chunks sukses). Release asset publik:
+`https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animation-v15-run4/dontol2-animation.mp4`
+(538.371.483 byte; 1280x720, 30 fps, 20.014 frame, 667,133 dtk, silent).
+Disimpan lokal sebagai `episode/anim-v15.mp4` (514 MB, di-ignore git).
+QC full PASS: `episode/qc/qc-anim-v15/full/QC-full-v15.md` (ffprobe,
+audit 0,1 dtk: 0 bin hitam, 1 hold teks A027; diff vs animatic v15 =
+noise, 0 frame >10; 15 frame bukti 1280x720).
 File final Tahap 8 (`merge_mode=final`) belum dibuat karena export ini tidak
-berisi aset Tahap 6/7 (SFX, ambience, subtitle/word-alignment); hanya VO
-`episode/vo-final/vo-dontol-rakitan-v3.mp3`.
+berisi aset Tahap 6/7 (SFX, ambience, subtitle/word-alignment, logo .b64);
+hanya VO `episode/vo-final/vo-dontol-rakitan-v3.mp3`.
 
 ## Provenance kode v15
 - Kode di `remotion-project/` adalah source v15 (perbaikan 7 FAIL tanpa
@@ -47,7 +52,9 @@ berisi aset Tahap 6/7 (SFX, ambience, subtitle/word-alignment); hanya VO
 - `.github/workflows/render.yml` — workflow GitHub Actions dari template skill Fiksi
   (prepare + matrix chunk + verify + merge + release asset publik; dipicu
   `workflow_dispatch` atau push `dontol-episode-export-243/render-request.json`)
-- `GITHUB-ACTIONS-RENDER.md` — dokumentasi alur render/pemicu/progress
+- `GITHUB-ACTIONS-RENDER.md` — dokumentasi alur render/pemicu/progress + riwayat run v15
+- `tools/qc_v15_verify.py`, `tools/fill-proof-v15.py`, `tools/qc_full_v15.py` — tool QC/verifikasi v15
+- `episode/anim-v15.mp4` (514 MB, di-ignore git) — file animasi penuh 1280x720 Tahap 5
 - `skill/fiksiGPT/` — skill versi terakhir yang dipakai (aturan gate, validator,
   regression checker, template GitHub render, runbook `cf`)
 - `brand-assets/` — logo Cerita Fiksi transparan asli

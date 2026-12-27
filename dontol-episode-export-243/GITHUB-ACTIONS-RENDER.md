@@ -47,7 +47,25 @@ Job matriks = `animatic job <n>` / `render job <n>`, job gabung =
 Hasil gabungan diunggah sebagai artifact GitHub (butuh login) dan release asset
 publik di tag `<release_tag>-run<run_number>` dengan nama
 `<episode>-<merge_mode>.mp4`, mis.
-`https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-v15-run3/dontol2-animatic.mp4`.
+`https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-v15-run3/dontol2-animatic.mp4`
+(animatic) dan release asset render penuh: lihat riwayat run di bawah.
+
+## Riwayat run v15
+
+- Run 1 `52048666477`: gagal (paket Ubuntu `libegl1-mesa` tidak ada) → fix
+  template ke `libegl1`.
+- Run 2 `52048834718`: gagal (parsing CSV ffprobe kena trailing comma) → fix
+  `sed 's/,$//'` di script template + proyek.
+- Run 3 `52050270327` (animatic): **sukses**, 89/89 chunk, merge animatic,
+  release `dontol2-animatic-v15-run3` → diverifikasi PASS (250/250 aksi,
+  52/52 scene) oleh verifier fresh.
+- Run 4 `52057081159` (render penuh 1280x720 Tahap 5): **sukses**, 89/89
+  chunk + merge animation + verify-chunks, release asset publik
+  `https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animation-v15-run4/dontol2-animation.mp4`
+  (538.371.483 byte, 1280x720, 30 fps, 20.014 frame, silent). QC:
+  `episode/qc/qc-anim-v15/full/QC-full-v15.md`.
+- Tahap 8 final (`merge_mode=final`) BELUM bisa dijalankan: export tidak
+  berisi aset Tahap 6/7 (SFX, ambience, subtitle word-aligned, logo `.b64`).
 
 ## Progres asli
 

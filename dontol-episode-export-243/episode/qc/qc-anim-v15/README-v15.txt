@@ -41,12 +41,21 @@ resetActors + window, stageHands, handToL/RFrom/To, handToL/RProp/Off,
 propRotX+span, camAlt) dan story.ts (tipe medan). Tidak ada perubahan global
 kamera/layout untuk 243 aksi PASS v14.
 
+Render penuh 1280x720 Tahap 5:
+- SUDAH selesai lewat GitHub Actions Fiksi run 52057081159 (mode=render,
+  merge_mode=animation, 89/89 chunk + merge + verify-chunks sukses).
+- Release asset publik:
+  https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animation-v15-run4/dontol2-animation.mp4
+  (538.371.483 byte; ffprobe: h264 1280x720, 30/1 fps, 20.014 frame,
+  667,133333 dtk, tanpa audio). Disimpan lokal di episode/anim-v15.mp4
+  (di-ignore git karena 514 MB).
+- QC full PASS: ffprobe-full.json, full-qc-0.1s.json (0 bin hitam; diff
+  median 4.17; satu hold statis 64.6-66.1 dtk = close-up teks A027, teks
+  terbaca), full-vs-animatic-diff.json (20.014 frame; mean_yavg 1.7912,
+  max_ymax 39, 0 frame >10 = isi identik animatic v15), 15 frame bukti
+  1280x720 di full/frames/ + frame hold A027. Laporan: full/QC-full-v15.md.
+
 Langkah berikut:
-- Render penuh 1280x720 Tahap 5 (mode=render, merge_mode=animation,
-  composition Dontol2Anim, total_frames 20014, chunk_frames 225) lewat
-  .github/workflows/render.yml (ubah render-request.json lalu push), atau
-  dispatch manual. Hasil release asset publik -> simpan sebagai
-  episode/anim-v15.mp4 (atau nama kanonis proyek) + QC teknis/visual.
 - Tahap 8 final (merge_mode=final) BELUM bisa: export ini tidak berisi SFX,
-  ambience, subtitle/word-alignment (Tahap 6/7); hanya VO
+  ambience, subtitle/word-alignment (Tahap 6/7) atau logo .b64; hanya VO
   episode/vo-final/vo-dontol-rakitan-v3.mp3. Jangan buat final tanpa aset itu.

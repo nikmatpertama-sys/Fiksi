@@ -1,0 +1,27 @@
+{
+ "file": "episode/anim-v15.mp4",
+ "size_bytes": 538371483,
+ "sha256": "9235720a3cf7474de6d366bd78bb376088f3be87a56704a958b766b4509e4ddc",
+ "ffprobe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 1280,
+    "height": 720,
+    "avg_frame_rate": "30/1",
+    "nb_read_frames": "20014",
+    "side_data_list": [
+     {}
+    ]
+   }
+  ],
+  "format": {
+   "duration": "667.133333",
+   "size": "538371483"
+  }
+ },
+ "release_url": "https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animation-v15-run4/dontol2-animation.mp4"
+}
