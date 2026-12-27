@@ -2,6 +2,8 @@
 
 Perubahan difokuskan pada penulisan naskah Tahap 1 dan pemeriksaan yang langsung memengaruhi naskah.
 
+> **Status riwayat (27 Desember 2026):** Bagian atau butir berlabel **SUPERSEDED** di bawah adalah riwayat dan bukan aturan aktif. Acuan aktif ada di `fiksiGPT/SKILL.md`, `references/arah-kreatif-stikilat-rick-clips.md`, `references/qc-berlapis.md`, dan `references/muse-protocol.md`: storytelling Stikilat, visual Rick Clips, CAS sebagai arsip/default teknis opsional.
+
 ## Yang disesuaikan
 - Menambahkan profil gaya berdasarkan lima transkrip referensi: pembukaan langsung ke kejadian, bahasa percakapan, ritme kalimat bervariasi, dialog yang terasa hidup, adegan yang bergerak bertahap, detail kecil yang kembali sebagai payoff, dan penutup yang mengikuti cerita.
 - Mengizinkan POV orang pertama, kedua, atau ketiga selama konsisten dengan informasi yang diketahui narator.
@@ -62,7 +64,7 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Menambahkan format action-proof terstandar dan helper `references/compare-visual-qc.py` untuk mendeteksi aksi PASS yang berubah menjadi FAIL, aksi hilang/duplikat, perubahan sumber/aktor/target/urutan, serta perubahan scene-lock tanpa allowlist beralasan.
 - Menetapkan maksimal 2 batch per baseline untuk perbaikan visual Tahap 5/Animatic dan QC file animasi full. Jika masih gagal, Muse AI wajib berhenti dengan status `BLOCKED`, menyimpan bukti/log, dan tidak merender atau mengirim hasil yang belum lolos.
 - Menambahkan mekanisme resume dari QC terakhir agar episode aktif tidak mengulang naskah, aset, atau aksi yang sudah berhasil.
-- Tidak mengubah aturan VO, naskah Tahap 1, look/style CAS, tahapan suara, subtitle, atau tahap lain yang tidak terkait dengan perbaikan visual/animasi ini.
+- Tidak mengubah aturan VO, naskah Tahap 1, look/style CAS, tahapan suara, subtitle, atau tahap lain yang tidak terkait dengan perbaikan visual/animasi ini. **SUPERSEDED** untuk status look/style CAS: sejak 27 Desember 2026 CAS bukan target estetika aktif; lihat `SKILL.md` Prioritas aturan dan Tahap 5g.
 - Menambahkan `references/compare-visual-qc.py` dan `references/visual-qc-repair-templates.md` sebagai alat/format standar untuk pemeriksaan regresi dan dokumentasi perubahan scene.
 
 ## Revisi Fiksi — nama skill Fiksi, runbook "cf" end-to-end, path generik
@@ -78,7 +80,7 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Menegaskan runbook "cf" untuk episode baru maupun lanjutan ("cf" / "cf <nama-episode>"): urutan Tahap 1–9 tetap, berhenti hanya di gate input/diskusi user, kredensial layanan yang belum ada, atau BLOCKED.
 - Menambahkan aturan runbook: setiap gate visual diverifikasi verifier fresh independen yang membaca ulang `SCRIPT.md` dan menyimpan verdict + bukti di `qc-v<N>/`; implementer tidak mengisi verdict PASS/FAIL.
 - Menambahkan urutan wajib di runbook sebelum render: sinkronkan repo render GitHub dengan template terbaru skill, lalu animatic full → verifier fresh → Gate 5 PASS → render final → QC file full → Gate 8 PASS. Render frame berat selalu di GitHub Actions dengan `merge_mode` yang benar.
-- Menambahkan fallback path generik pada cek kesiapan supaya pipeline berjalan di workspace tanpa skill humanizer/CAS referensi lama: aturan anti-pola-AI dan angka look/gate di skill ini tetap mengikat; konektor VO dan akses GitHub hanya memblokir tahap yang membutuhkannya.
+- Menambahkan fallback path generik pada cek kesiapan supaya pipeline berjalan di workspace tanpa skill humanizer/CAS referensi lama: aturan anti-pola-AI dan angka look/gate di skill ini tetap mengikat; konektor VO dan akses GitHub hanya memblokir tahap yang membutuhkannya. **SUPERSEDED** untuk "angka look/gate ... tetap mengikat": angka visual CAS adalah default opsional, bukan gate; acuan aktif adalah rubrik Rick Clips.
 - Menegaskan struktur folder generik: root episode mengikuti proyek yang ada; `films/cerita-fiksi-stikilat/` hanya default mesin lama; nama `<episode>` bukan nama episode contoh.
 - Tidak mengubah aturan VO, QC, gaya visual, naskah, atau template render.
 
@@ -98,6 +100,8 @@ Revisi ini memakai laporan `laporan-lengkap-rick-clips-stikilat-protokol-v2.md` 
 - **Visual/animasi/kamera/subtitle (Rick Clips):** karakter 2D/semi-2D sederhana di dunia 3D painted bertekstur (sudah sesuai arsitektur billboard CAS + dunia 3D Fiksi), aksi harus menyampaikan apa yang dilakukan/ke objek mana/arah/hadap/kontak/awal-aksi-hasil, komposisi satu ide per scene, kamera sinematik termotivasi, subtitle sinkron + terbaca. Panduan lengkap di `references/arah-kreatif-stikilat-rick-clips.md` dan ringkasannya di `SKILL.md` + Tahap 5g.
 
 ### Konflik yang diputuskan (prioritas: kebutuhan user > kontrak Fiksi terverifikasi > bukti laporan)
+
+> **SUPERSEDED** untuk urutan prioritas: urutan aktif adalah kebutuhan user > cerita Stikilat + visual Rick Clips > kontrak teknis pipeline > nilai CAS sebagai arsip (lihat `SKILL.md` Prioritas aturan).
 - **Pepatah wajib -> opsional.** Aturan lama Tahap 1 memaksa pepatah sebagai kontrak dan input wajib. Laporan menyatakan pepatah opsional dan tidak boleh dipaksakan; aturan lama direvisi agar pepatah hanya dipakai bila cocok (diperkenalkan di awal, diuji, lalu diulang dengan payoff).
 - **Penutup hidup wajib + CTA Stikilat -> penutup membayar pembukaan wajib; CTA ke penonton opsional.** Aturan lama mewajibkan penjelasan pepatah + CTA gaya Stikilat di setiap cerita. Direvisi: penutup wajib memantulkan pembukaan; pepatah dan sambungan ke penonton opsional; CTA generik subscribe/like/share tetap dilarang. Label `NARASI`/`VISUAL` untuk penutup tetap berlaku bila sambungan itu dipakai.
 - **Durasi/format/vertikal tidak diubah.** Usulan laporan 8–12 menit / 1.200–1.700 kata / vertikal / 145–160 kata/menit tidak diadopsi; tetap landscape 1280×720 dan 1.000–1.500 kata terucap.
@@ -133,6 +137,8 @@ Revisi ini memakai laporan `laporan-lengkap-rick-clips-stikilat-protokol-v2.md` 
 
 ## Follow-up fix — satu arah kreatif (Stikilat + Rick Clips), CAS diturunkan ke arsip, checker ketat (27 Desember 2026)
 
+> **SUPERSEDED sebagian:** butir yang menyebut registry pixel landscape sebagai kontrak teknis mengikat dan lock/default visual CAS sebagai default teknis sudah dilonggarkan di bagian Pembersihan dan Review ulang di bawah. Status CAS sebagai arsip, checker ketat, dan riwayat ini tetap berlaku.
+
 Perbaikan terfokus atas revisi sebelumnya; commit awal `de01c12`, dikerjakan langsung di `main`. Bagian ini menggantikan butir revisi sebelumnya yang bertentangan (mis. yang masih menyebut CAS look sebagai target aktif atau gate tampilan).
 
 ### Prioritas dan status CAS
@@ -156,3 +162,35 @@ Perbaikan terfokus atas revisi sebelumnya; commit awal `de01c12`, dikerjakan lan
 - `fiksiGPT/SKILL.md`, `fiksiGPT/CHANGELOG-STIKILAT.md`, `fiksiGPT/README.md`, `fiksiGPT/references/arah-kreatif-stikilat-rick-clips.md`, `fiksiGPT/references/qc-berlapis.md`, `fiksiGPT/references/check-skill-integrity.py`.
 - Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan `fiksi1.zip`.
 - Tidak diubah: naskah, narasi, scene data, aset, source animasi, render/animatic Dontol, `dontol-episode-export-243-upload.zip`, workflow GitHub Actions (tidak dijalankan).
+
+
+## Pembersihan sisa lock gaya CAS di SKILL.md (27 Desember 2026)
+
+> **SUPERSEDED sebagian oleh bagian Review ulang di bawah:** syarat cardShade/median luma, preset golden, registry pixel "mengikat", dan angka kamera wajib sudah dihapus/dilonggarkan di Review ulang. Riwayat dipertahankan.
+
+- Menghapus penilaian side-by-side lawan report/frame referensi CAS (Prinsip 6, Tahap 3a, look check Gate 3, komposisi Gate 5/8).
+- Mengubah registry pixel landscape, nilai art Tahap 3a (preset, turunan interior/malam, cardShade, panduan luma, target warna), post chain, rubrik komposisi Tahap 5a, gerak kamera/hold, dan gaya animasi (on ones, line boil/squash/smear, ink kartu) menjadi default opsional, bukan syarat lulus.
+- Mempertahankan kontrak teknis pipeline (skema data, facing sync, timing, animatic full, subtitle word-aligned, ambience tanpa musik) dan arah kreatif Stikilat + Rick Clips.
+- Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan `fiksi1.zip`; checker integritas dijalankan ulang.
+- Tidak diubah: naskah, narasi, scene data, aset, source/animatic/render Dontol, `dontol-episode-export-243-upload.zip`, workflow GitHub Actions (tidak dijalankan).
+
+## Review ulang sisa lock CAS di SKILL.md (27 Desember 2026)
+
+- Menghapus syarat lulus bergaya CAS yang tersisa: nilai cardShade/median luma dan preset golden senja sebagai syarat Gate 3, registry pixel sebagai kontrak "mengikat" (Prioritas aturan, fallback, Tahap 8a), dan angka kamera 5a sebagai angka wajib.
+- Menyelaraskan kontradiksi: hold kamera statis disengaja tidak lagi disebut freeze; glide/hold/cut di luar default boleh bila termotivasi dan tercatat; zoom item yang mulai tepat di kata item tidak otomatis dilarang (selaras Tahap 5a); rubrik komposisi 5a di Gate 8 menjadi panduan default opsional.
+- Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan `fiksi1.zip`; checker integritas dijalankan ulang.
+- Tidak diubah: naskah, narasi, scene data, aset, source/animatic/render Dontol, `dontol-episode-export-243-upload.zip`, workflow GitHub Actions (tidak dijalankan).
+
+## Eksekusi pembersihan final lock estetika CAS (27 Desember 2026)
+
+- Menjadikan tabel rubrik komposisi landscape 5a dalam px_L sebagai default opsional di daftar bukti Gate/QC; bukan lagi tabel wajib untuk lolos.
+- Melonggarkan creep/punch/roll/XFADE/FLASH/foreground dan angka kamera 5a menjadi default teknis opsional. Penyimpangan yang termotivasi dan tercatat lolos; angka di luar default tanpa catatan = sinyal untuk dicek, bukan otomatis gagal.
+- Menegaskan on ones, line boil, squash/stretch, smear, dan teknik animasi lain sebagai pilihan opsional, bukan kewajiban atau larangan CAS.
+- Menyelaraskan opsi tercatat mulai zoom/punch item tepat di kata item dengan gate sinkron 5e, Gate 5, dan Gate 8.
+- Menghapus sisa palet/ink/preset keras di Tahap 3a (larangan lemon/lavender, garis ink tetap, campur golden-malam, key hangat + bayangan biru/ungu) menjadi default opsional atau sinyal untuk dicek.
+- Memperbaiki definisi span beku: hold kamera statis yang disengaja tidak dihitung beku; hapus kalimat bahwa parameter kamera tidak berubah = span beku.
+- Menjadikan paket prop Kenney + colormap opsional di `references/github-render.md` dan kebutuhan teknis; recolour hanya dilakukan bila prop itu dipakai sebagai latar.
+- Menandai bagian/butir CHANGELOG lama sebagai SUPERSEDED tanpa menghapus riwayat; menambah status arah (Stikilat + Rick Clips) di README.
+- Kontrak teknis dipertahankan: skema data, action-events, scene-sequence, facing sync, timing/frame, registry pixel default opsional, animatic full, subtitle word-aligned, ambience tanpa musik, geometri interior, efek bersumber terlihat, dan QC teknis.
+- Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan `fiksi1.zip`; checker integritas + uji negatif dijalankan.
+- Tidak diubah: naskah, narasi, scene data, aset, source/animatic/render Dontol, `dontol-episode-export-243-upload.zip`, workflow GitHub Actions (tidak dijalankan).

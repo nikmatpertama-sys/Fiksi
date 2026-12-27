@@ -88,8 +88,9 @@ Bila dua aturan tampak bertabrakan, urutan prioritasnya:
    ringkasan di "Arah kreatif gabungan" dan Tahap 5g).
 3. **Kontrak teknis pipeline yang kompatibel dengan target itu:** skema
    data, action-events, facing sync yang dibutuhkan renderer, integritas
-   frame/timing, registry pixel landscape, kompatibilitas render, dan
-   aturan keamanan/verifikasi. Kontrak ini menjaga pipeline tetap jalan.
+   frame/timing, registry pixel landscape (default opsional, Prinsip 6),
+   kompatibilitas render, dan aturan keamanan/verifikasi. Kontrak ini
+   menjaga pipeline tetap jalan.
 4. **Nilai tampilan CAS lama hanya catatan implementasi arsip.** Proporsi
    kepala/body, palet, ink, lighting, DOF, pose, view, grammar kamera, dan
    skor "samakan dengan contoh Bridge CAS" **bukan** default aktif dan
@@ -220,7 +221,8 @@ catatan implementasi arsip, bukan default aktif dan bukan gate penerimaan
 untuk cerita Fiksi baru. Aktifkan "CAS look" hanya bila user memintanya
 eksplisit. Kontrak teknis yang tetap berlaku adalah yang dibutuhkan
 renderer/pipeline: skema data, action-events, facing sync, integritas
-timing/frame, registry pixel landscape, dan kompatibilitas render.
+timing/frame, registry pixel landscape (default opsional), dan
+kompatibilitas render.
 
 Yang **tidak dipakai dari template CAS**: topik cerita nyata,
 VO satu tone Inggris, musik march,
@@ -369,19 +371,22 @@ Prinsip yang mengikat semua tahap:
    final hasil diskusi + thumbnail + caption; kredit hanya bila
    ada aset berlisensi yang mewajibkan kredit. Tidak
    upload/posting tanpa perintah eksplisit.
-6. **Format fiksi tetap landscape 1280×720, dengan registry
-   pixel landscape yang lengkap dan terkunci.** CAS portrait
-   punya dua basis pixel yang berbeda dan keduanya wajib
-   dinyatakan basisnya — istilah "720p" saja dilarang karena
-   ambigu (720×1280 portrait bukan 1280×720 landscape):
-   (a) parameter post CAS dispesifikasikan di **1080×1920**,
-   diskalakan **output height / 1920 = 720/1920 = 0,375**;
-   (b) angka gerak kamera CAS diukur di **720×1280**,
-   diskalakan **720/1280 = 0,5625** supaya proporsinya lawan
-   tinggi frame sama. Semua angka gate di skill ini sesudah
-   prinsip ini adalah **px landscape (px_L) di frame
-   1280×720**, bukan px portrait yang belum dikonversi.
-   Registry skala teknis (nilai basis template → nilai landscape wajib):
+6. **Format fiksi tetap landscape 1280×720; registry pixel
+   landscape di bawah adalah default opsional, bukan syarat
+   lulus.** CAS portrait punya dua basis pixel yang berbeda;
+   istilah "720p" saja ambigu (720×1280 portrait bukan
+   1280×720 landscape). Bila angka template dipakai, konversi
+   basis teknisnya: (a) parameter post template dispesifikasikan
+   di **1080×1920**, diskalakan **output height / 1920 =
+   720/1920 = 0,375**; (b) angka gerak kamera template diukur
+   di **720×1280**, diskalakan **720/1280 = 0,5625** supaya
+   proporsinya lawan tinggi frame sama. Angka **px landscape
+   (px_L) di frame 1280×720** di bawah adalah default teknis
+   yang boleh diadaptasi mengikuti arah Rick Clips (Tahap 5g)
+   dan kebutuhan shot; penyimpangan yang termotivasi dan
+   tercatat di tabel shot/QC lolos.
+   Registry skala teknis (nilai basis template → nilai landscape
+   default):
    - **Ink dunia:** siluet 5,1 px dekat (6 m) → **1,91 px_L**,
      3,3 px jauh (90 m) → **1,24 px_L**; crease ×0,8 =
      **1,53 → 0,99 px_L**.
@@ -394,16 +399,16 @@ Prinsip yang mengikat semua tahap:
      **±0,75 px_L** (`uPx = 720/1920 = 0,375`).
    - **Bloom:** e-fold ±30 px di tinggi 1920 →
      **±11,3 px_L** (±1,56% tinggi frame); mip chain mulai
-     **640×360** (setengah frame landscape). Rumus mip
-     portrait template CAS yang memaksa tinggi 1920 dilarang
-     dipakai apa adanya di landscape karena mengubah ukuran
-     glow lawan frame.
+     **640×360** (setengah frame landscape). Bila memakai bloom
+     landscape, mip chain dihitung dari frame landscape, bukan
+     rumus mip portrait template yang memaksa tinggi 1920
+     (mengubah ukuran glow lawan frame).
    - **Kamera:** peak glide 14–25 px/frame di 720×1280 →
      **7,9–14,1 px_L/frame** (durasi glide ≥ **0,133 × jarak
      px_L**); satu glide 18–40 frame karena itu hanya sanggup
      menempuh **maksimum 300,8 px_L** (14,1 × 40 / 1,875) —
      reframe di dalam lokasi yang jarak layar totalnya di atas
-     itu wajib dipecah glide bertahap atau kamera mengikuti
+     itu disarankan dipecah glide bertahap atau kamera mengikuti
      subjek (Tahap 5a), bukan satu glide panjang dan bukan cut;
      kick ±3 px di 720×1280 → **±1,7 px_L per
      unit** (offset gambar, bukan px/frame). Creep/punch
@@ -412,28 +417,28 @@ Prinsip yang mengikat semua tahap:
    - **Foreground framing:** menutup 10–25% satu tepi frame =
      **128–320 px_L** bila tepinya sisi kiri/kanan (dari
      lebar 1280) atau **72–180 px_L** bila tepinya atas/
-     bawah (dari tinggi 720); tepi yang dipakai wajib
+     bawah (dari tinggi 720); tepi yang dipakai dianjurkan
      dinyatakan, tidak cukup menulis persen saja.
    - **Watermark:** lebar 120 ±6 px_L, opacity 65 ±5%,
      margin kanan dan atas masing-masing 18 ±3 px_L
-     (sudah angka landscape, digate terukur Tahap 7).
-   - **FOV kamera 34–46° adalah FOV vertikal** dan tidak
-     dikonversi: tinggi subjek/headroom lawan tinggi frame
-     sama seperti CAS, lebar landscape memberi ruang
+     (angka landscape default, diukur Tahap 7).
+   - **FOV kamera 34–46° adalah FOV vertikal** sebagai default
+     dan tidak dikonversi: tinggi subjek/headroom lawan tinggi
+     frame sama seperti CAS, lebar landscape memberi ruang
      horizontal tambahan yang dinilai rubrik komposisi
-     landscape Tahap 5a — dilarang meng-crop frame portrait
-     CAS atau menyempitkan FOV horizontal sampai komposisinya
+     landscape Tahap 5a. FOV lain boleh bila termotivasi dan
+     tercatat; tidak disarankan meng-crop frame portrait CAS
+     atau menyempitkan FOV horizontal sampai komposisinya
      kembali portrait.
    Angka pixel tekstur painted (px/m, seam 12+3 px di ruang
    tekstur) dan satuan desain kartu karakter bukan pixel
    output dan tidak diskalakan registry ini. Film grain
-   **OFF** (lihat Gotchas QC teknis template) — tidak ada grain cell yang
-   diskalakan atau dipakai di resolusi mana pun. Still dan
-   final memakai registry yang sama supaya look-nya tidak
-   berubah antar resolusi render; parameter pixel di luar
-   registry ini yang belum dinyatakan basis dan nilai
-   landscape-nya tidak boleh dipakai/digate sebelum
-   ditambahkan ke registry ini.
+   default **OFF** (lihat Gotchas QC teknis template); boleh
+   diubah bila termotivasi dan tercatat. Registry ini default
+   opsional: bila dipakai, still dan final memakai angka yang
+   sama supaya look-nya tidak berubah antar resolusi render.
+   Parameter pixel di luar registry yang dipakai dinyatakan
+   basis dan nilai landscape-nya di tabel shot/QC.
 7. **Save after every step + verifier memverifikasi setiap check
    (verifier fresh).** Setiap tahap/putaran disimpan sebelum lanjut.
    Setiap look check/QC char/art/camera diverifikasi verifier
@@ -553,7 +558,8 @@ Remotion/template yang ada (mis. `remotion-project/` episode, atau
   `world.ts` (sky/fog/pose per frame + loadKit),
   `ink.ts` (outline dunia, layer NOINK), `lensblur.ts` (DOF),
   `grade.ts` (grade day/golden), `Bridge.tsx` (post chain;
-  diganti nama komposisi episode, isinya dipertahankan),
+  diganti nama komposisi episode; rantai pass-nya default teknis
+  yang boleh disesuaikan),
   `story.ts` (shot/camera/DOF/foreground — strukturnya diambil,
   isi shot-nya ditulis ulang per skrip fiksi).
   Yang **tidak** disalin: `templates/audio/` (musik/SFX CAS tidak
@@ -567,8 +573,9 @@ Remotion/template yang ada (mis. `remotion-project/` episode, atau
   grass, lily_large, canoe. Fantasy Town Kit: tree-high-round,
   tree, hedge, lantern, cart, stall-red, stall-green,
   stall-bench, banner-red, banner-green, windmill. Lisensi CC0,
-  aman monet, tidak wajib kredit. Material nature-kit aslinya
-  teal: **wajib recolour per nama material** di `build.ts`.
+  aman monet, tidak wajib kredit. Bila prop Kenney dipakai
+  sebagai latar, material nature-kit aslinya teal di-recolour
+  per nama material di `build.ts` agar cocok dengan dunia episode.
   **Batas code-drawn vs model eksternal (terkunci):** set
   lokasi (layout, bangunan/ruang, dinding, lantai, atap,
   pintu, jendela, pagar, dan struktur penentu lokasi lain)
@@ -647,8 +654,9 @@ Remotion/template yang ada (mis. `remotion-project/` episode, atau
   itu berarti beda absolut rata-rata RGB antarframe <0,02
   (skala 0–255) pada minimal 3 beda berurutan sehingga
   mencakup minimal 4 frame, dilaporkan dengan frame awal
-  dan akhirnya; untuk hold kamera, itu berarti parameter
-  kamera tidak berubah selama minimal 4 frame. Ambang
+  dan akhirnya. Hold kamera statis yang disengaja tidak
+  dihitung span beku selama karakter/item/efek di frame itu
+  bergerak; span beku hanya frame utuh yang beku. Ambang
   durasi yang sama itu berlaku di readability traps, Gate 5,
   Gate 8, checklist teknis, dan `short_qa.py` — tidak ada
   ambang span beku lain; versi script yang masih memakai
@@ -663,19 +671,19 @@ Remotion/template yang ada (mis. `remotion-project/` episode, atau
   agent per topik (motion, depth, textures, characters,
   lighting, outlines, grade), masing-masing menulis **angka,
   bukan kata sifat**, ke `references/reports/<topic>.md`.
-  Reports adalah source of truth untuk setiap agent sesudahnya;
-  look episode fiksi dinilai lawan angka reports + frame
-  referensi `references/frames/`, bukan lawan ingatan/selera.
-  Rujukan catatan template lain (opsional) dipakai bersama reports:
-  `references/STYLE_BIBLE.md` (formula visual terukur CAS).
+  Reports dan frame referensi `references/frames/` adalah
+  catatan arsip opsional — bukan source of truth dan bukan
+  pembanding penilaian look episode fiksi. Look fiksi mengikuti
+  arah Rick Clips (Tahap 5g). `references/STYLE_BIBLE.md` juga
+  catatan opsional, bukan gate.
 - **Gotchas QC teknis template (wajib dipakai untuk mencegah regresi render):** ink harus pass sendiri sebelum
   blur (ink di merged effect pass yang sama dengan DOF akan
-  tertimpa); parameter post bersatuan pixel diskalakan dengan
-  resolusi (di fiksi registry pixel landscape Prinsip 6:
-  post faktor 0,375, kamera faktor 0,5625, bloom mip
+  tertimpa); bila memakai angka template, parameter post
+  bersatuan pixel diskalakan dengan resolusi (default opsional
+  Prinsip 6: post faktor 0,375, kamera faktor 0,5625, bloom mip
   640×360 — bukan satu rumus untuk semua basis CAS);
-  film grain OFF (referensi terukur tidak ada grain, grain
-  melipatgandakan ukuran file); scratch `.ts` di dalam `out/`
+  film grain default OFF (boleh diubah bila termotivasi);
+  scratch `.ts` di dalam `out/`
   merusak `tsc`, namai `.txt`.
 - **Render tanpa estimasi durasi, wajib laporan progres asli:**
   jangan memberi estimasi/ETA durasi render ke user dan jangan
@@ -728,9 +736,9 @@ Remotion/template yang ada (mis. `remotion-project/` episode, atau
   file yang dipakai render: `src/` (termasuk `src/index.ts`,
   `src/Root.tsx`, dan `src/videos/<episode>/` template episode),
   `package.json` + `package-lock.json`, `remotion.config.ts`,
-  `tsconfig.json`, **prop dan warna: 26 GLB Kenney CC0 +
-  `Textures/colormap.png`** (dirujuk 11 file Fantasy Town) yang
-  dimuat render dari `public/bridge/kenney/` — dikemas
+  `tsconfig.json`, **bila episode memakai prop latar Kenney:
+  26 GLB Kenney CC0 + `Textures/colormap.png`** (dirujuk 11 file
+  Fantasy Town) yang dimuat render dari `public/bridge/kenney/` — dikemas
   `episodes/<episode>/assets/kenney.tar.gz.b64` dan di-decode
   `scripts/decode-assets.sh` ke `public/bridge/kenney/` di
   runner sebelum render, plus prop latar eksternal tambahan
@@ -888,9 +896,8 @@ Gate 4, Gate 9) tanpa skor lolos.
   identitas berpasangan tiap pasangan karakter penting lawan still/frame
   buktinya (Gate 3), tabel cek skala tiap karakter penting lawan
   pintu/pagar (Gate 3), tabel cek wajah interior/malam bila ada shot
-  interior/malam (kondisi cahaya, nilai turunan cardShade yang dipakai,
-  median luma kulit wajah sisi kena cahaya dan sisi crescent/bayangan
-  lawan rentang terbaca Tahap 3a, still/frame bukti, verdict; Gate 3),
+  interior/malam (kondisi cahaya, sumber cahaya terlihat, wajah terbaca,
+  still/frame bukti, verdict; Gate 3),
   tabel kelengkapan properti skrip satu-satu lawan dunia (tiap item
   daftar properti `SCRIPT.md`, lokasi/adegan tempatnya wajib ada,
   still/frame buktinya di dunia, objek terpisah/state-nya dan asal
@@ -898,11 +905,13 @@ Gate 4, Gate 9) tanpa skor lolos.
   parkirnya — atau still terbaca penuh untuk item hanya-dibaca — verdict;
   Gate 3), tabel rubrik kualitas per kategori yang tampil (Gate 3/5/8),
   tabel angka kamera per move/cut (frame mulai, durasi, jarak, %/frame,
-  derajat, alasan motivasi; Gate 5/8), tabel rubrik komposisi landscape
-  Tahap 5a per scene kunci (jenis shot, head-top/horizon dalam px_L,
-  pusat subjek lawan x=427/853, lead room, tepi+lebar foreground dalam
-  px_L, margin aman wajah/item kunci, verdict; Gate 5/8), numbered fix
-  list, dan verdict verifier fresh putaran itu. Skor/fix list putaran
+  derajat, alasan motivasi; Gate 5/8), numbered fix
+  list, dan verdict verifier fresh putaran itu. Tabel rubrik komposisi
+  landscape Tahap 5a dalam px_L (head-top/horizon, garis x=427/853, lead
+  room, foreground, margin) bersifat **default opsional**: boleh disimpan
+  di `qc-v<N>/` bila dipakai untuk konsistensi, tetapi tidak wajib untuk
+  lolos gate; yang digate adalah rubrik kualitas Rick Clips (satu ide per
+  shot, keterbacaan, lead room, kedalaman, tidak tertutup). Skor/fix list putaran
   gagal disimpan internal dan tetap tidak dilaporkan ke user. Bukti
   tersimpan yang tidak lengkap = gate belum lolos.
 - **Checklist sebelum kirim (wajib, internal, dari bukti):** tabel-tabel
@@ -952,9 +961,9 @@ Gate 4, Gate 9) tanpa skor lolos.
 Readability traps yang wajib dicek tiap prop/shot baru (daftar lengkap di
 Tahap 3): prop <2 m dari lensa jadi blob terpotong, semak foreground
 terpotong terbaca bola hijau, papan bertuliskan kena sun samping jadi
-tidak terbaca, rim golden offset copy jadi bingkai foto, hold kamera yang
-sama sekali beku (span beku ≥4 frame menurut ambang beku tunggal di
-definisi `short_qa.py`); hold karakter yang disengaja tetap sah bila
+tidak terbaca, rim/cahaya tepi offset copy jadi bingkai foto, freeze teknis
+seluruh frame ≥4 frame (ambang beku tunggal di definisi `short_qa.py`);
+hold kamera statis dan hold karakter yang disengaja tetap sah bila
 sesuai naskah.
 
 ---
@@ -1046,9 +1055,10 @@ ada, supaya pipeline berjalan untuk semua cerita di workspace mana pun):
   jangan berhenti dan jangan mengarang file skill baru.
 - Skill CAS beserta `references/reports/`, `references/STYLE_BIBLE.md`,
   atau `references/frames/` tidak ada: tidak masalah. Kontrak teknis yang
-  tetap mengikat adalah registry pixel landscape Prinsip 6, nilai art
-  default renderer Tahap 3a (teknis, bukan lock tampilan), kontrak kamera
-  Tahap 5a, dan rubrik Gate 3/5/8 di skill ini; template Remotion episode
+  tetap berlaku adalah registry pixel landscape Prinsip 6 (default
+  opsional), nilai art default renderer Tahap 3a (teknis, bukan lock
+  tampilan), kontrak kamera Tahap 5a, dan rubrik Gate 3/5/8 di skill ini;
+  template Remotion episode
   (`remotion-project/`) menjadi sumber template render. Jangan mengarang
   nilai referensi baru dan jangan menurunkan gate kualitas.
 - Proyek Remotion CAS tidak ada tetapi proyek episode (`remotion-project/`)
@@ -2738,8 +2748,9 @@ Rick Clips tercapai tanpa render yang diinspeksi.
 fiksi — muka, mata, mulut, warna kulit, baju, aksesori berbeda dan
 orisinal, tidak sama antar-karakter, tidak ditiru dari contoh, tidak
 diwariskan dari episode lain. Konstruksi bersama rig (billboard, card
-shading, gaya ink kartu) tetap seragam supaya pipeline berjalan; detail
-tampilan mengikuti target Rick Clips.
+shading) tetap seragam supaya pipeline berjalan; gaya ink kartu dan
+detail tampilan mengikuti target Rick Clips dan boleh bervariasi selama
+terbaca dan identitas orisinal.
 
 ### 2a. Konstruksi kartu karakter — kontrak teknis + default rig
 
@@ -2778,13 +2789,17 @@ tampilan mengikuti target Rick Clips.
   utuh (mirror/yaw) saat berbalik — tanda satu sisi berpindah sisi dan
   identitas terbaca berubah.
 - **Billboard & cahaya:** semua kartu di layer NOINK, material
-  `cardShade()` tanpa emissive, mengikuti tint cahaya scene, rim inner di
-  sisi matahari, bayangan kontak blob di bawah kaki saat siang dan
-  bayangan siluet saat golden; tidak ada karakter melayang tanpa bayangan
-  kontak. Nilai preset warna (day/golden/interior/malam) di Tahap 3a
-  adalah default teknis yang menjaga konsistensi render, bukan warna yang
-  wajib dikejar demi "sama persis CAS".
-- **Gerak:** animasi on ones, tanpa line boil/squash/stretch/smear.
+  `cardShade()` tanpa emissive, mengikuti tint cahaya scene. Rim inner di
+  sisi matahari dan bayangan kontak blob/siluet di bawah kaki adalah
+  default opsional; gaya rim/bayangan mengikuti target Rick Clips selama
+  karakter tetap ter-ground dan tidak melayang tanpa bayangan kontak.
+  Nilai preset warna (day/golden/interior/malam) di Tahap 3a adalah default
+  teknis, bukan syarat tampilan.
+- **Gerak:** on ones, line boil, squash/stretch, smear, dan teknik
+  animasi lain adalah **pilihan opsional**; tidak ada larangan teknik
+  atau kewajiban on ones dari CAS. Gaya animasi mengikuti target Rick
+  Clips selama karakter hidup kontinu (Tahap 5c), kaki menapak, kontak
+  benar, dan mulut/reaksi sinkron ≤2 frame (Tahap 5e).
   Karakter hidup kontinu (Tahap 5c), bukan membeku menunggu giliran.
   Default gerak (walk bob 3–7%, lean 1–7° sefase bob, langkah 9–12 frame,
   stride planted 0,8 m, kedip 0,5–2,3 detik/4 frame) adalah panduan teknis
@@ -2896,8 +2911,9 @@ karakter penting penuh (Tahap 1) dan wajib dibangun modelnya
 di Tahap 2 ini, bukan diperlakukan sebagai properti latar dan
 bukan extra. Modelnya memakai konstruksi kartu rig yang sama
 — kartu billboard menghadap kamera di dunia 3D, layer NOINK,
-material `cardShade()` kena tint cahaya scene, plum ink
-thick-thin, bayangan kontak di permukaan kontaknya, kedip dan
+material `cardShade()` kena tint cahaya scene, gaya ink
+mengikuti arah Rick Clips (default plum ink thick-thin),
+bayangan kontak di permukaan kontaknya, kedip dan
 swap ekspresi instan 1 frame ditutup kedip, mulut bergerak
 sinkron dialognya dalam toleransi ≤2 frame (5e) — tetapi bentuk badannya
 adalah benda/hewan itu sendiri, terbaca jelas sebagai benda/
@@ -2975,8 +2991,9 @@ cahaya sinematik, kontras terkontrol, bayangan kontak, prop cerita besar
 terbaca; rincian di Tahap 5g + referensi). Pipeline yang ada (kartu
 billboard, dunia 3D painted, ink outline tipis di geometri, tekstur
 hand-painted, DOF lembut, key hangat + bayangan biru/ungu) dipakai
-sebagai mesin render; nilai day/golden/interior/malam di Tahap 3a adalah
-default teknis, bukan lock "sama persis CAS". Dunia digambar kode
+sebagai mesin render; seluruh nilai tampilannya (termasuk key hangat +
+bayangan biru/ungu dan nilai day/golden/interior/malam Tahap 3a) adalah
+default teknis opsional, bukan lock "sama persis CAS". Dunia digambar kode
 three.js, bukan background AI. **Batasnya tegas:** set
 lokasi dan item skrip code-drawn seluruhnya; prop Kenney
 dan model eksternal lain cuma latar di luar daftar properti
@@ -3043,10 +3060,10 @@ dunia, bukan "proporsional" menurut kesan:** tinggi dunia
 karakter terkunci Tahap 2a (adult ±1,68 m dan stout ±1,66 m
 pada scale 1, kid ±0,96 m pada scale 0,72; diukur sole sampai
 mahkota kepala, bukan topi/penutup kepala). Referensi ukurnya
-tetap: **pintu orang tinggi bukaan/daunnya 2,1 m** (persis
-`facadeHD` CAS; hood di atasnya bukan tinggi pintu) dan
+tetap: **pintu orang tinggi bukaan/daunnya 2,1 m** (referensi
+desain template; hood di atasnya bukan tinggi pintu) dan
 **pagar/railing pembatas orang rel atasnya 1,08 m, tiangnya
-1,12 m** (persis railing CAS). Rasio tinggi karakter lawan
+1,12 m** (referensi railing template). Rasio tinggi karakter lawan
 referensi yang wajib terbaca di still bukti skala: lawan
 pintu adult 0,76–0,84, stout 0,75–0,83, kid 0,43–0,48; lawan
 rel atas pagar adult 1,47–1,63, stout 1,46–1,62, kid
@@ -3103,13 +3120,17 @@ hanya-dibaca); satu langkah hilang, kontak tangan putus, jalur
 gerak tidak masuk akal, urutan salah, atau parkir tidak grounded =
 Gate 3 gagal. Bukti ini bagian Gate 3 di bawah.
 
-### 3a. Nilai art default renderer (catatan implementasi; bukan gate tampilan)
+### 3a. Nilai art default renderer (default opsional; bukan syarat lulus)
 
-*Semua nilai di 3a adalah default teknis template yang menjaga hasil render
-konsisten dan kompatibel. Mereka bukan target kreatif dan bukan gate
-tampilan; target kreatif ada di Tahap 5g. Frasa "persis CAS"/"exact CAS"
-di bagian ini berarti "nilai default template", bukan kewajiban gaya; user
-dapat meminta "CAS look" secara eksplisit.*
+*Semua nilai di 3a adalah default opsional template yang menjaga hasil
+render konsisten dan kompatibel. Mereka bukan target kreatif, bukan gate
+tampilan, dan bukan syarat lulus; target kreatif ada di Tahap 5g. Frasa
+"persis CAS"/"exact CAS" di bagian ini berarti "nilai default template",
+bukan kewajiban gaya; angka preset, turunan, cardShade, dan panduan luma di
+bawah boleh disesuaikan mengikuti arah Rick Clips asalkan termotivasi dan
+tercatat di tabel shot/QC. Kontrak geometri interior dan efek bersumber
+terlihat di bagian ini adalah syarat kualitas, bukan angka gaya CAS, dan
+tetap berlaku. User dapat meminta "CAS look" secara eksplisit.*
 
 - **Light preset day:** matahari camera-relative dan frozen per
   shot, az 75 / el 48, lit [1.58, 1.5, 1.33], shade
@@ -3120,34 +3141,37 @@ dapat meminta "CAS look" secara eksplisit.*
   di elevasi 0/3/8/16/40°.
 - **Light preset golden:** az 6 / el 7 (backlit matahari rendah),
   key ke #FFB36B ×1.5 (lit [1.5, 0.68, 0.24]), shade violet-blue
-  [0.15, 0.15, 0.30] (fasad ±#444380, tidak pernah cokelat),
+  [0.15, 0.15, 0.30] (fasad ±#444380; default-nya tidak cokelat datar),
   sky #ffc47c → #8a6f8a, fog peach hanya lewat 50 m
   (fogFar 380), sun disc #ffcf9e + bloom, contact blob +
   bayangan kartu asli. Sky stops golden:
   #ffc47c/#f7ae78/#e8967c/#c4848e/#8a6f8a di 0/4/10/20/40°.
-  **Senja memakai preset golden ini persis, bukan turunan
-  interior/malam dan bukan preset karangan baru:** selama
-  matahari rendah/langitnya masih golden (sky stops, key
-  `#FFB36B`, shade violet-blue, dan cardShade golden di atas),
-  shot senja outdoor dinilai sebagai golden (target ≥6,
-  side-by-side lawan frame referensi CAS). Begitu langitnya
+  **Senja default memakai preset golden ini, bukan turunan
+  interior/malam:** selama matahari rendah/langitnya masih
+  golden (sky stops, key `#FFB36B`, shade violet-blue, dan
+  cardShade golden di atas), shot senja outdoor dinilai dengan
+  rubrik kualitas Rick Clips (keterbacaan, kontak, suasana),
+  bukan skor atau side-by-side lawan frame referensi CAS.
+  Begitu langitnya
   sudah gelap dan key golden tidak lagi jadi sumber dominan,
   shot itu bukan senja lagi: outdoor memakai turunan malam
   outdoor, interior memakai turunan interior lampu/malam di
-  bawah. Satu shot hanya satu kondisi dominan yang dinyatakan
-  di daftar scene kunci; dilarang mencampur nilai golden dan
-  turunan malam dalam satu shot demi meloloskan dua kategori.
+  bawah. Default-nya satu shot memakai satu kondisi dominan yang
+  dinyatakan di daftar scene kunci; mencampur nilai golden dan
+  turunan malam dalam satu shot = sinyal untuk dicek, bukan
+  otomatis gagal bila sumber cahaya termotivasi dan tercatat.
   Malam dan interior lampu mengikuti aturan turunan
   interior/malam di bawah.
-- **Turunan interior & malam (dinyatakan terang-terangan):**
-  nilai exact CAS di atas hanya preset outdoor day dan golden;
-  CAS tidak memberi preset interior/malam final yang sama
-  terkuncinya. Interior dan malam di fiksi **bukan gaya baru
-  dan bukan palet karangan terpisah** — diturunkan dari nilai
-  CAS outdoor siang yang sama. Yang tidak diganti: albedo/
+- **Turunan interior & malam (default opsional, dinyatakan
+  terang-terangan):** nilai exact CAS di atas hanya preset
+  outdoor day dan golden. Interior dan malam di fiksi memakai
+  turunan default berikut dari nilai day/golden; ini palet
+  default, bukan palet wajib dan bukan syarat lulus. Albedo/
   paint, two-tone `shade.ts`, ink, DOF, post chain, dan grade
-  dasar. Yang disesuaikan hanya sumber cahaya scene serta
-  intensitas/warna lit/shade/lift/fog mengikuti sumber itu.
+  dasar adalah default teknis yang boleh disesuaikan mengikuti
+  arah Rick Clips; yang disesuaikan default hanya sumber cahaya
+  scene serta intensitas/warna lit/shade/lift/fog mengikuti
+  sumber itu.
   - **Interior siang:** key datang dari jendela/pintu terbuka
     yang terlihat di scene, arah dan tint dinginnya turunan
     preset day; shade dingin day jadi basis area tak kena key.
@@ -3177,17 +3201,16 @@ dapat meminta "CAS look" secara eksplisit.*
     digelapkan ke biru malam — bukan hitam crushed. Aksen
     hangat hanya dari lampu/jendela/sumber lain yang terlihat,
     turunan golden.
-  - **Turunan cardShade wajah/kulit (wajib, nilai tertulis):**
+  - **Turunan cardShade wajah/kulit (default opsional, nilai usulan):**
     karakter menerima pola cahaya turunan itu lewat cardShade
     yang sama, bukan emissive tempelan, dengan uniform kartu
-    turunan berikut — diturunkan dari nilai day/golden exact
-    Tahap 2a, bukan palet karangan terpisah. Warna kulit
-    (albedo) dan crescent terlukis ×[0,96,0,86,0,84] di kartu
-    tidak diganti/dicat ulang per kondisi; yang berubah hanya
-    uniform ini. `charGain` adalah pengali gain kartu CAS:
-    uGain efektif = 1,03 × charGain, disinkronkan world.ts
-    dari preset seperti uniform CHAR lain; day/golden
-    charGain = 1 (CAS exact, tidak berubah).
+    turunan berikut — default yang diturunkan dari nilai
+    day/golden Tahap 2a. Warna kulit (albedo) dan crescent
+    terlukis ×[0,96,0,86,0,84] di kartu adalah default; yang
+    berubah default-nya hanya uniform ini. `charGain` adalah
+    pengali gain kartu default: uGain efektif = 1,03 × charGain,
+    disinkronkan world.ts dari preset seperti uniform CHAR lain;
+    day/golden charGain = 1 (nilai default).
     - **Interior siang** (turunan day, key jendela/pintu):
       charTint [0,96, 0,98, 1,00] (lebih dingin dari day),
       charShade 0,84, charGrad 0,08, bodyGrad 0,22, sideTint
@@ -3204,37 +3227,39 @@ dapat meminta "CAS look" secara eksplisit.*
       0,82, charGrad 0,06, bodyGrad 0,18, sideTint [0,84,
       0,86, 0,98], charGain 0,80. Tokoh yang berada di kolam
       cahaya lampu/jendela hangat yang terlihat memakai nilai
-      interior lampu untuk shot itu; dilarang mencampur dua
-      set nilai kartu dalam satu shot dan dilarang aksen
-      hangat tanpa sumber terlihat. Senja memakai nilai
-      golden persis selama langitnya masih golden (lihat
-      preset golden di atas); sesudah langit gelap, nilai
-      malam ini yang berlaku.
-    - **Wajah tetap terbaca (terukur di still Gate 3):** median
-      luma area kulit wajah sisi kena cahaya, diukur di frame
-      still (tanpa ink, rambut/penutup kepala, dan fitur),
-      wajib dalam rentang terhadap median luma wajah karakter
-      yang sama pada preset day: interior siang 0,90–0,97×,
-      interior lampu (termasuk interior malam berlampu)
-      0,85–0,94×, malam outdoor dan interior malam tanpa
-      lampu 0,72–0,85×.
-      Di atas rentang = wajah menyala seperti siang; di bawah
-      rentang = wajah terlalu gelap/crushed; dua-duanya temuan
-      Gate 3. Median sisi crescent/bayangan wajah ≥0,70×
+      interior lampu untuk shot itu; sebaiknya tidak mencampur dua
+      set nilai kartu dalam satu shot, dan aksen hangat default-nya
+      hanya dari sumber terlihat. Senja default memakai nilai
+      golden selama langitnya masih golden (lihat preset golden di
+      atas); sesudah langit gelap, nilai malam ini yang berlaku.
+    - **Wajah tetap terbaca (panduan terukur, default opsional):**
+      median luma area kulit wajah sisi kena cahaya, diukur di
+      frame still (tanpa ink, rambut/penutup kepala, dan fitur),
+      disarankan dalam rentang terhadap median luma wajah
+      karakter yang sama pada preset day: interior siang
+      0,90–0,97×, interior lampu (termasuk interior malam
+      berlampu) 0,85–0,94×, malam outdoor dan interior malam
+      tanpa lampu 0,72–0,85×. Angka ini panduan, bukan ambang
+      lulus: di atas rentang wajah cenderung menyala seperti
+      siang, di bawah rentang wajah cenderung terlalu gelap/
+      crushed — cek ulang dan perbaiki bila terlihat. Panduan
+      pendukung: median sisi crescent/bayangan wajah ≥0,70×
       median sisi kena cahaya (interior) dan ≥0,65× (malam),
       fitur ink mata/alis/mulut tetap kontras terbaca lawan
       kulitnya, dan piksel kulit wajah yang clipped (≥0,99
       atau ≤0,05 luma) <2% area kulit wajah. Warna kulit
-      tidak boleh bergeser jadi abu/cokelat datar: tint di
-      atas hanya menggeser hue mengikuti sumber cahaya,
+      sebaiknya tidak bergeser jadi abu/cokelat datar dan
       identitas warna kulit antar-karakter tetap beda terbaca
-      di interior/malam sama seperti di day.
-    Dilarang: filter gelap merata di atas preset day sebagai
-    pengganti turunan ini, hitam crushed, cokelat datar,
-    sumber cahaya tak terlihat, emissive wajah, dan mencat
-    ulang warna kulit per kondisi cahaya.
-  - **Penilaian interior/malam memakai tabel turunan ini, bukan
-    frame outdoor:** pembandingnya tabel berikut ditambah rubrik kualitas
+      di interior/malam sama seperti di day. Yang dinilai gate
+      tetap rubrik kualitas Rick Clips (wajah terbaca, kontak,
+      suasana).
+    Hindari (default, bukan syarat lulus): filter gelap merata di
+    atas preset day sebagai pengganti turunan ini, hitam crushed,
+    cokelat datar, sumber cahaya tak terlihat, emissive wajah, dan
+    mencat ulang warna kulit per kondisi cahaya.
+  - **Penilaian interior/malam memakai tabel turunan ini sebagai
+    default opsional, bukan pembanding frame outdoor:** acuannya tabel
+    berikut ditambah rubrik kualitas
     Rick Clips (keterbacaan, kontak, suasana). Angka skor di tabel lama
     (colour day ≥7, golden ≥6, lighting ≥6, dsb.) adalah catatan arsip,
     bukan ambang lulus; yang digate adalah nol temuan nyata + semua butir
@@ -3251,18 +3276,16 @@ dapat meminta "CAS look" secara eksplisit.*
 
     Lighting, ink, dan textures dinilai lewat rubrik kualitas per kategori
     yang tampil; composition adalah komposisi final Gate 5/8 saja (tidak
-    dinilai di still dunia Gate 3). Shot interior/malam tidak dipaksa
-    sama terang/sama warna dengan frame outdoor; ia lolos hanya bila
-    sumber cahayanya terlihat dan masuk akal, nilai turunan + cardShade
-    tabel ini dipakai, tidak crushed dan tidak cokelat datar, geometri
-    interior di bawah terbukti, dan wajah/kulit tiap karakter penting yang
-    tampil median luma-nya dalam rentang terbaca kondisinya — wajah
-    menyala seperti siang atau terlalu gelap/crushed adalah temuan, bukan
-    selera. Kondisi cahaya tiap scene kunci wajib dinyatakan di daftar
-    scene kunci dan tabel cek wajah `qc-v<N>/`; kondisi tidak dinyatakan,
-    dua set nilai dicampur dalam satu shot, atau shot dinilai lawan
-    pembanding yang salah (interior/malam lawan warna frame outdoor, senja
-    lawan turunan malam) = gate belum lolos.
+    dinilai di still dunia Gate 3).     Shot interior/malam tidak dipaksa
+    sama terang/sama warna dengan frame outdoor; ia lolos bila sumber
+    cahayanya terlihat dan masuk akal, tidak crushed dan tidak cokelat
+    datar, geometri interior di bawah terbukti, dan wajah tiap karakter
+    penting yang tampil terbaca (tidak menyala seperti siang, tidak
+    terlalu gelap/crushed). Nilai turunan/cardShade tabel ini default
+    opsional dan bukan ambang lulus; yang digate rubrik kualitas Rick
+    Clips. Kondisi tiap scene kunci dicatat di daftar scene kunci dan tabel
+    cek wajah `qc-v<N>/`; kondisi tidak dicatat atau dua kondisi dicampur
+    dalam satu shot = sinyal untuk dicek.
 - **Geometri interior (wajib, interior bukan cuma cahaya):**
   ruangan interior dibangun sebagai ruang 3D beneran, bukan
   backdrop datar satu bidang di belakang karakter dan bukan
@@ -3307,12 +3330,12 @@ dapat meminta "CAS look" secara eksplisit.*
     di lantai/perabotnya — bukan menempel di dinding latar.
     Dinding tidak nempel tepat di belakang karakter sampai
     bayangan/kontak dan ruang geraknya hilang.
-  - **Material:** dinding/lantai/plafon memakai paint/albedo
-    dan two-tone CAS yang sama (tekstur painted, seam/jitter
-    anti-tiling 3a), bukan bidang warna polos karangan dan
-    bukan palet interior terpisah; yang membedakan interior
-    dari outdoor adalah geometri ruang + sumber cahaya
-    turunannya, bukan gaya gambar baru.
+  - **Material (default opsional):** dinding/lantai/plafon
+    default memakai paint/albedo dan two-tone yang sama
+    (tekstur painted, seam/jitter anti-tiling 3a); gaya material
+    boleh disesuaikan mengikuti arah Rick Clips. Yang
+    membedakan interior dari outdoor adalah geometri ruang +
+    sumber cahaya turunannya, bukan lock gaya gambar.
   Interior yang cuma backdrop datar, tanpa dinding samping/
   sudut, tanpa lantai kontak, tanpa bukaan/sumber cahaya
   terlihat, skala pintu/plafonnya salah lawan karakter, atau
@@ -3359,7 +3382,7 @@ dapat meminta "CAS look" secara eksplisit.*
   lambert 0.35, sideK day 0.84 / golden 0.82, term day 0.2 /
   golden 0.07, bounce hangat golden [0.04, 0.02, 0]. Warna
   target on-screen (sky/fog/air) ditulis lewat `untone()`
-  supaya lolos PBR-Neutral tone map persis.
+  supaya cocok dengan tone map PBR-Neutral default.
 - **Albedo/paint** `paint.ts`: tekstur Canvas2D HD painted
   (planksHD/beamHD/stoneHD/cobbleHD/grassHD/roofHD/facade 48 px/m)
   dengan seam dilukis sebagai tint gelap (seam papan: inti
@@ -3368,44 +3391,49 @@ dapat meminta "CAS look" secara eksplisit.*
   + clinker/pale. Rumah muted brick/cream/ochre/terracotta,
   tinggi 7 / 8,4 / 9,8 m; stone warm grey/beige (saturasi
   −35% dari storybook); kayu ochre C* ±51–58 seam near-black;
-  besi gelap desaturated. Tidak pernah lemon, tidak pernah
-  lavender di muka lit. Fasad bukan kotak bertekstur jendela
+  besi gelap desaturated. Default-nya tidak lemon dan tidak
+  lavender di muka lit; palet lain boleh bila termotivasi dan
+  tercatat. Fasad default-nya bukan kotak bertekstur jendela
   flat: relief 3D plinth/cornice/sill/hood/step/chimney+pot.
 - **Ink outline dunia** `ink.ts`: #030303, lebar siluet
   **5,1 px dekat (6 m) → 3,3 px jauh (90 m)** di 1080×1920,
   crease ×0,8 dari sudut 35° (penuh 50°), depth jump dari 1%
   (penuh 3%), concave gain 0,7, far opacity 0,95, fog tint ink
-  0,3 hanya jauh, fade 150→450 m. Hanya siluet/depth-jump/
-  crease; tidak ada garis di sambungan dinding-lantai atau
-  horizon. Kartu karakter di layer NOINK, tidak pernah kena
+  0,3 hanya jauh, fade 150→450 m. Default-nya hanya siluet/depth-jump/
+  crease dan tanpa garis di sambungan dinding-lantai atau
+  horizon; gaya ink lain boleh bila termotivasi dan tercatat.
+  Kartu karakter di layer NOINK, tidak pernah kena
   ink dunia. Di frame fiksi 1280×720 lebarnya **1,91 px_L
   dekat → 1,24 px_L jauh, crease 1,53 → 0,99 px_L**
-  (registry Prinsip 6, faktor 0,375).
+  (default opsional registry Prinsip 6, faktor 0,375).
 - **DOF lens** `lensblur.ts` + tabel DOF Tahap 5: cInf CAS
   di 1080×1920 — close-up ekstrem 15–16, close-up 12–14,
   MS 10–12, shot menengah-jauh 7, golden 5, wide/aerial 0 —
-  dan nilai landscape wajibnya **close-up ekstrem 5,6–6,0
+  dan nilai landscape defaultnya **close-up ekstrem 5,6–6,0
   px_L, close-up 4,5–5,3 px_L, MS 3,8–4,5 px_L, shot
   menengah-jauh 2,6 px_L, golden 1,9 px_L, wide/aerial 0,
-  maxCoC 9,0 px_L, disc foreground 5,6–9,0 px_L** (registry
-  Prinsip 6). DOF aktif ±1/3 durasi (CU/MS/insert),
-  establishing/wide tetap tajam, fokus di mata baris depan.
-- **Post chain persis** (`Bridge.tsx` template): **ink → lens
-  pre → lens main → bloom → NEUTRAL tone map → grade**, MSAA 4.
-  Ink pass sendiri sebelum DOF (ink di pass gabungan DOF akan
-  tertimpa), bloom hanya emissive HDR (threshold 1.0, intensity
-  0.5, 6 level, radius 0.6, ADD blend; mip chain landscape
-  mulai 640×360 dan e-fold glow ±11,3 px_L — registry
-  Prinsip 6, bukan rumus mip portrait template), grade day/golden
-  `grade.ts` (kurva/saturasi/tint/vignette fitted, bukan
-  contrast-saturation karangan). **Film grain OFF** (referensi
-  tidak ada grain; grain melipatgandakan ukuran file).
-- **Target warna terukur:** day median luma ±0,57, non-ink p5
-  ±0,23 (hitam tidak crushed), chroma lit C* p90 ±55, sky top
-  ±#5e93d9 horizon 1,28× lebih terang; golden horizon peach
-  #ffd08a, bayangan violet-blue.
-- **Prop Kenney CC0** daftar lengkap di Kebutuhan teknis,
-  recolour material teal per nama material, dipasang sebagai
+  maxCoC 9,0 px_L, disc foreground 5,6–9,0 px_L** (default
+  opsional registry Prinsip 6). Default DOF aktif ±1/3 durasi
+  (CU/MS/insert), establishing/wide tetap tajam, fokus di mata
+  baris depan; nilai lain boleh bila termotivasi dan tercatat.
+- **Post chain default** (`Bridge.tsx` template; default opsional):
+  **ink → lens pre → lens main → bloom → NEUTRAL tone map →
+  grade**, MSAA 4. Urutan pass ini default teknis dan boleh
+  disesuaikan mengikuti arah Rick Clips. Bila dipakai: ink pass
+  sendiri sebelum DOF (ink di pass gabungan DOF akan tertimpa),
+  bloom hanya emissive HDR (threshold 1.0, intensity 0.5, 6
+  level, radius 0.6, ADD blend; mip chain landscape mulai
+  640×360 dan e-fold glow ±11,3 px_L — default registry Prinsip
+  6), grade day/golden `grade.ts` (kurva/saturasi/tint/vignette
+  default). **Film grain default OFF**; boleh diubah bila
+  termotivasi dan tercatat.
+- **Target warna (panduan default, bukan ambang lulus):** day
+  median luma ±0,57, non-ink p5 ±0,23 (hitam tidak crushed),
+  chroma lit C* p90 ±55, sky top ±#5e93d9 horizon 1,28× lebih
+  terang; golden horizon peach #ffd08a, bayangan violet-blue.
+- **Prop Kenney CC0** daftar lengkap di Kebutuhan teknis;
+  bila dipakai sebagai latar, recolour material teal per nama
+  material, dipasang sebagai
   objek sendiri (`prop()` build.ts, base di y=0, skala tinggi
   meter). GLB Kenney itu model eksternal statis utuh:
   **cuma untuk latar** — item latar di luar daftar properti
@@ -3435,8 +3463,9 @@ dapat meminta "CAS look" secara eksplisit.*
   salinan template — set tidak diambil dari Kenney/model
   eksternal; model eksternal cuma latar di luar daftar
   properti yang tidak dipakai tokoh dan tidak menentukan
-  set/lokasi. Look values 3a tidak diubah per lokasi. Ganti
-  lokasi = ganti layout + light preset, bukan ganti style.
+  set/lokasi. Look values 3a adalah default opsional; tiap
+  lokasi boleh menyesuaikan nilai cahaya mengikuti sumber dan
+  arah Rick Clips selama konsisten dan tercatat.
   Lokasi interior wajib dibangun dengan geometri interior
   Tahap 3a (kulit ruang lantai/dinding belakang+dinding
   samping/sudut/batas atas, skala pintu 2,1 m dan plafon
@@ -3481,8 +3510,10 @@ dapat meminta "CAS look" secara eksplisit.*
   <2 m dari lensa jadi blob terpotong (cek ulang tiap kamera
   pindah), semak foreground terpotong terbaca bola hijau
   (prop foreground harus terbaca atau dibuang), papan
-  bertuliskan wajah unlit supaya terbaca, rim golden inner
-  saja (offset copy = bingkai foto), hold kamera yang sama sekali beku (span beku ≥4 frame menurut ambang beku tunggal); stillness karakter yang disengaja tetap sah bila sesuai naskah.
+  bertuliskan wajah unlit supaya terbaca, rim/cahaya tepi offset
+  copy jadi bingkai foto, freeze teknis seluruh frame ≥4 frame
+  (ambang beku tunggal); stillness karakter yang disengaja dan hold
+  kamera statis yang disengaja tetap sah bila sesuai naskah.
 
 ### 3c. Perjalanan (kendaraan/jalan) di dunia 3D
 
@@ -3492,14 +3523,16 @@ dapat meminta "CAS look" secara eksplisit.*
   besar, reframe besar, atau perjalanan jauh di dalam satu lokasi
   diselesaikan smootherstep glide bertahap (default: reframe total di atas
   300,8 px_L dipecah glide bertahap) atau kamera mengikuti
-  subjek/kendaraan. Tiap hold creep push-in
+  subjek/kendaraan. Tiap hold default-nya creep push-in
   0,15–0,35 %/frame, total zoom kumulatif per segmen creep
   kontinu maksimum 20% (faktor ≤1,20, Tahap 5a)
   (0,6 %/frame di kata pukulan), roll
-  4–4,6° selama ≥18 frame hanya di beat penekanan lalu
-  kembali lewat level (bukan roll konstan/permanen selama
-  perjalanan atau shot), foreground prop ±1/3 shot, tanpa
-  hand-held float. Adegan perjalanan memakai kontrak kamera Tahap 5a
+  4–4,6° selama ≥18 frame default-nya di beat penekanan lalu
+  kembali lewat level (default 5a; penyimpangan termotivasi dan
+  tercatat lolos, termasuk roll di luar beat penekanan), foreground
+  prop ±1/3 shot (default),
+  hand-held float boleh bila termotivasi dan tercatat. Adegan
+  perjalanan memakai kontrak kamera Tahap 5a
   yang sama mengikuti gerak tokoh/kendaraan; dunia 3D lewat
   dengan parallax asli.
 - Kecepatan tanah sinkron putaran roda dan gerak penggerak kendaraan;
@@ -3611,19 +3644,13 @@ terbaca setinggi pintu, dewasa terbaca lebih pendek dari
 pagar pembatas, atau scale pasang tidak terkunci Tahap 2a),
 karakter tanpa still bukti skala sebidang kedalaman dengan
 referensinya, tabel cek skala tidak lengkap/tanpa bukti
-frame, wajah/kulit di shot interior/malam tidak memakai
-nilai turunan cardShade Tahap 3a atau median luma wajahnya
-di luar rentang terbaca (menyala seperti siang, terlalu
-gelap/crushed, sisi crescent/bayangan di bawah batas, fitur
-ink tidak kontras terbaca, atau kulit clipped ≥2%), tabel
-cek wajah interior/malam tidak lengkap/tanpa bukti frame
-padahal ada shot interior/malam, geometri interior kosong
+frame, wajah/kulit di shot interior/malam tidak terbaca
+(menyala seperti siang atau terlalu gelap/crushed) atau fitur
+wajah tidak terbaca, geometri interior kosong
 (ruangan cuma backdrop datar satu bidang, tanpa dinding
 samping/sudut, lantai kontak, bukaan/sumber cahaya terlihat,
 atau skala pintu/plafon salah lawan karakter Tahap 3a),
-shot senja tidak memakai preset golden Tahap 3a atau shot
-interior/malam dinilai lawan frame outdoor alih-alih
-tabel turunan Tahap 3a, view/
+view/
 ekspresi/pose wajib hilang, tidak terbaca di frame, atau
 merusak facing/mirror/kontrak rig kartu, satu item saja dari daftar
 properti skrip hilang dari dunia/lokasi pemakaiannya,
@@ -3662,10 +3689,10 @@ kode terkunci itu, dan mengubah karakter/world/item sesudah
 disetujui berarti batch still versi baru + Gate 3 + persetujuan
 ulang, serta menggugurkan animasi, mix, cek framing
 subtitle/watermark, final, dan thumbnail yang bergantung
-padanya. Still day dan golden/
-senja dinilai lawan rubrik kualitas Rick Clips (keterbacaan, kontak,
-suasana/cahaya, komposisi); still interior/malam dinilai lawan tabel
-turunan + geometri interior Tahap 3a (konsistensi teknis cahaya); yang
+padanya. Still day, golden/
+senja, dan interior/malam dinilai dengan rubrik kualitas Rick Clips
+(keterbacaan, kontak, suasana/cahaya) plus pemeriksaan geometri interior
+dan sumber cahaya terlihat Tahap 3a (tabel turunan 3a default opsional); yang
 menyimpang diperbaiki per pemilik file (char = toon/cast/
 cardshade, world = world/lights/shade/grade, mat = paint/build,
 post = ink/lensblur/Bridge)
@@ -5015,10 +5042,11 @@ kembali menjadi syarat persis.
   besar tetap lebih dulu diselesaikan dengan glide bertahap/follow; cut
   reframe besar di dalam lokasi sah bila termotivasi dan tercatat.
 - **CAMS keys** `{f, dur?, cut?, s: f => {pos, look, fov, roll}}`
-  per shot. Tiap move **smootherstep glide simetris 18–40 frame**
+  per shot. Tiap move default **smootherstep glide simetris 18–40 frame**
   (`glide(u)=u³(u(6u−15)+10)`, attack = release ±10 frame di
-  move 23 frame), peak speed = 1,875 × jarak / durasi dijaga
-  7,9–14,1 px_L/frame di 1280×720 (durasi ≥ 0,133 × jarak px_L; registry Prinsip 6).
+  move 23 frame), peak speed default 7,9–14,1 px_L/frame di 1280×720
+  (durasi ≥ 0,133 × jarak px_L; registry Prinsip 6; penyimpangan
+  termotivasi dan tercatat lolos).
   Reframe >±setengah lebar frame atau zoom >40%
   adalah kandidat cut (default template) — cut di dalam lokasi boleh
   bila termotivasi cerita dan tercatat (di atas); bila tanpa cut,
@@ -5044,11 +5072,12 @@ kembali menjadi syarat persis.
   juga 18–40 frame dan peak-nya masuk rentang yang sama.
   Tabel angka kamera wajib memuat tiap tahap glide/follow
   itu sebagai move tersendiri (frame mulai, durasi, jarak
-  tahap, peak tahap) plus jarak total reframe-nya; satu
-  glide di atas 300,8 px_L, satu tahap di luar default, jeda/hold
-  statis di waypoint, atau cut di dalam lokasi tanpa alasan termotivasi
-  yang tercatat = temuan kamera.
-- **Hold tidak pernah diam:** tiap hold creep push-in (gerak
+  tahap, peak tahap) plus jarak total reframe-nya. Glide di atas
+  300,8 px_L, tahap di luar default, hold statis di waypoint, atau
+  cut di dalam lokasi bukan pelanggaran bila termotivasi dan tercatat;
+  yang tanpa alasan tercatat = sinyal untuk dicek kamera.
+- **Gerak kamera saat hold (default opsional):** tiap hold default-nya
+  creep push-in (gerak
   kamera ini bukan pengganti gerak karakter dan tidak dihitung
   sebagai gerak karakter di QC diam Tahap 5c) —
   **0,15–0,35 %/frame** (dolly ke titik look, atau zoom fov
@@ -5059,41 +5088,39 @@ kembali menjadi syarat persis.
   (word alignment) dikurangi durasi move (±35 frame untuk punch,
   18–40 frame untuk glide) — dan **tiba di framing item tepat
   pada frame kata item itu**; sesudah tiba, hold creep menemani
-  masa perkenalan item. Memulai zoom tepat pada kata item
-  berarti tiba ±35 frame sesudah kata dan dilarang. Tidak ada hold statis ≥4 frame, tidak ada
-  hand-held float.
-  **Batas total creep:** rate %/frame saja tidak cukup —
-  creep 0,15–0,35 %/frame yang jalan terus 10 detik
-  (300 frame di 30 fps) menumpuk zoom ±57–185%, framing
-  meledak. Karena itu total zoom kumulatif **per segmen
-  creep kontinu dibatasi maksimum 20%**: faktor skala
-  framing akhir segmen lawan framing awal segmen
-  `(1 + rate)^durasi_frame ≤ 1,20` (rate berubah di tengah
-  segmen = hasil kali faktor tiap frame ≤1,20). Pada rate
-  minimum 0,15 %/frame cap itu tercapai ±122 frame
-  (±4,1 detik), pada rate maksimum 0,35 %/frame ±52 frame
-  (±1,7 detik) — durasi segmen creep wajib dipilih supaya
-  tidak melewati cap pada rate-nya. Hold yang butuh lebih
-  lama dari itu wajib dipecah **sebelum** cap tercapai
-  dengan glide/reframe atau kamera mengikuti subjek ke
-  framing baru yang sah (move-nya sendiri memenuhi kontrak kamera di atas); segmen creep sesudahnya mulai dari framing
-  baru itu sebagai baseline baru. Dilarang mengakali cap
-  dengan creep lanjut melewati 20%, menurunkan rate di
-  bawah 0,15 %/frame, hold statis, snap/reset zoom
-  diam-diam, atau memecah segmen di atas kertas tanpa
-  move kamera nyata di antara segmennya. Punch
-  0,6 %/frame ±35 frame adalah move penekanan tersendiri,
-  bukan creep, dan tidak dihitung ke cap creep; creep
-  sesudah punch diukur dari framing sesudah punch.
-  Tabel angka kamera wajib memuat tiap segmen creep:
-  frame mulai, frame selesai, durasi, rate %/frame, dan
-  faktor zoom kumulatif segmen itu — segmen tanpa faktor
-  kumulatif, atau faktornya >1,20, = temuan kamera bila tidak ada
-  alasan termotivasi yang tercatat.
-- **Roll 4–4,6°** (0,07 rad) selama ≥18 frame **hanya** di
+  masa perkenalan item. Memulai zoom tepat pada kata item bukan
+  pelanggaran otomatis bila framing item tetap terbaca. Hold statis
+  yang disengaja sesuai naskah boleh; hand-held float boleh bila
+  termotivasi dan tercatat.
+  **Batas total creep (default opsional bila creep dipakai):** rate
+  %/frame saja tidak cukup — creep 0,15–0,35 %/frame yang jalan terus
+  10 detik (300 frame di 30 fps) menumpuk zoom ±57–185%, framing
+  meledak. Karena itu default-nya total zoom kumulatif per segmen
+  creep kontinu disarankan maksimum 20%: faktor skala framing akhir
+  segmen lawan framing awal segmen `(1 + rate)^durasi_frame ≤ 1,20`
+  (rate berubah di tengah segmen = hasil kali faktor tiap frame ≤1,20).
+  Pada rate minimum 0,15 %/frame cap itu tercapai ±122 frame (±4,1
+  detik), pada rate maksimum 0,35 %/frame ±52 frame (±1,7 detik).
+  Bila hold butuh lebih lama, default-nya pecah sebelum cap tercapai
+  dengan glide/reframe atau kamera mengikuti subjek ke framing baru;
+  segmen creep sesudahnya mulai dari framing baru itu sebagai baseline
+  baru. Default-nya juga hindari menurunkan rate di bawah 0,15 %/frame,
+  snap/reset zoom diam-diam, atau memecah segmen di atas kertas tanpa
+  move kamera nyata. Semua angka dan batas ini bukan syarat lulus:
+  creep di atas 20% atau rate di luar 0,15–0,35 %/frame boleh bila
+  termotivasi dan tercatat; tanpa alasan tercatat = sinyal untuk dicek,
+  bukan otomatis gagal. Hold statis yang disengaja sesuai naskah boleh.
+  Punch 0,6 %/frame ±35 frame adalah move penekanan tersendiri, bukan
+  creep, dan tidak dihitung ke cap creep; creep sesudah punch diukur
+  dari framing sesudah punch. Tabel angka kamera sebaiknya memuat tiap
+  segmen creep: frame mulai, frame selesai, durasi, rate %/frame, dan
+  faktor zoom kumulatif segmen itu.
+- **Roll 4–4,6°** (0,07 rad) selama ≥18 frame default-nya di
   beat penekanan, lalu kembali lewat level; di luar beat
-  penekanan kamera level. Roll konstan/permanen selama
-  shot/perjalanan, atau roll di luar beat penekanan, di luar default teknis; boleh bila termotivasi dan tercatat, tanpa alasan tercatat = temuan kamera (kick roll ±0,23° per
+  penekanan default-nya kamera level. Roll konstan/permanen selama
+  shot/perjalanan, atau roll di luar beat penekanan, di luar default
+  teknis; boleh bila termotivasi dan tercatat, tanpa alasan tercatat =
+  sinyal untuk dicek kamera, bukan otomatis gagal (kick roll ±0,23° per
   unit di bawah adalah offset impact terpisah, bukan roll
   shot).
 - **Impact kick** `KICKS`: offset gambar flip tanda tiap frame,
@@ -5101,20 +5128,23 @@ kembali menjadi syarat persis.
   dalam **7 frame**, mulai frame pertama di event
   (benturan, pintu dibanting, alat hitung jatuh). Push-in
   berhenti di hit.
-- **XFADE 6–8 frame** hanya pindah tempat (dua canvas
-  ditumpuk selama fade). **FLASH putih 4 frame** (opacity
-  1/0,75/0,45/0,2) hanya sesudah hook/payoff yang skrip
+- **XFADE 6–8 frame** (default opsional; nilai lain boleh bila
+  termotivasi dan tercatat) default-nya untuk pindah tempat (dua
+  canvas ditumpuk selama fade). **FLASH putih 4 frame** (opacity
+  1/0,75/0,45/0,2) default-nya sesudah hook/payoff yang skrip
   tandai, bukan tiap beat.
 - **DOF per beat** tabel `DOF` {f, dur?, cInf, focus}: cInf
-  Tahap 3a dalam px_L landscape (CU 4,5–6,0, MS 3,8–4,5,
-  menengah-jauh 2,6, golden 1,9, wide 0; nilai CAS
-  portrait-nya di registry Prinsip 6),
+  default Tahap 3a dalam px_L landscape (CU 4,5–6,0, MS 3,8–4,5,
+  menengah-jauh 2,6, golden 1,9, wide 0; default opsional, nilai lain
+  boleh bila termotivasi dan tercatat; nilai CAS portrait-nya di
+  registry Prinsip 6),
   switch di cut lokasi atau ramp mengikuti glide yang sama
   f/dur-nya, **fokus di mata baris depan** (atau item yang
   diperkenalkan, 5f), default titik look kamera.
-- **FOREGROUND** prop framing dekat di **±1/3 shot**
-  (pengecualian tertulis Prinsip 1 — framing demi depth,
-  bukan kejadian/aksi/properti cerita, tidak dipakai tokoh): di
+- **FOREGROUND (default opsional)** prop framing dekat di
+  **±1/3 shot** (pengecualian tertulis Prinsip 1 — framing demi
+  depth, bukan kejadian/aksi/properti cerita, tidak dipakai
+  tokoh; boleh tidak dipakai bila shot tidak membutuhkannya): di
   0,3–0,5× jarak fokus, menutup 10–25% satu tepi frame
   (**128–320 px_L** di tepi kiri/kanan atau **72–180 px_L**
   di tepi atas/bawah, tepi yang dipakai dinyatakan di shot
@@ -5122,43 +5152,42 @@ kembali menjadi syarat persis.
   sight-line culling, range frame di dalam satu shot saja.
   Prop <2 m dari lensa dicek ulang tiap kamera pindah
   (readability trap Tahap 3).
-- **Rubrik komposisi landscape 1280×720 (wajib, dinilai
-  Gate 5 dan dicek ulang Gate 8; bukan side-by-side lawan
-  frame portrait template).** Frame template hanya pembanding
-  konsistensi teknis (ink, paint, cahaya, karakter);
-  komposisi fiksi dinilai lawan rubrik landscape ini karena
-  ruang horizontalnya beda. FOV vertikal 34–46° dipertahankan
-  (Prinsip 6). Tiap scene kunci/shot final wajib lolos semua
-  butir berikut, diukur dari frame finalnya:
-  - **Vertikal per jenis shot** (fraksi template yang memang
-    berlaku lawan tinggi frame, dinyatakan dalam px_L dari
-    atas): head-top tokoh utama CU y≈0,28 (**±202 px_L**),
-    MS y≈0,35 (**±252 px_L**), FS y≈0,38 (**±274 px_L**),
-    WS y≈0,50 (**±360 px_L**); tinggi tokoh terlihat CU
-    ±0,65 (**±468 px_L**), MS ±0,50 (**±360 px_L**), FS
-    ±0,35 (**±252 px_L**), WS ±0,15 (**±108 px_L**), EWS
-    ±0,10 (**±72 px_L**). Shot yang jenisnya tidak cocok
-    dengan ukuran tokohnya dinyatakan ulang jenisnya, bukan
-    diloloskan dengan label salah.
-  - **Horizon** shot FS/WS/EWS level di y 0,40–0,50
+- **Rubrik komposisi landscape 1280×720 (panduan default,
+  bukan syarat lulus).** Rubrik ini panduan komposisi untuk
+  ruang horizontal landscape; komposisi fiksi dinilai dengan
+  rubrik kualitas Rick Clips (satu ide per shot, keterbacaan
+  subjek, arah pandang, kedalaman) — bukan side-by-side lawan
+  frame referensi CAS atau skor angka. FOV vertikal 34–46°
+  adalah default (Prinsip 6); angka di bawah boleh disesuaikan
+  selama komposisi termotivasi dan tercatat di tabel shot/QC:
+  - **Vertikal per jenis shot** (default; fraksi template lawan
+    tinggi frame, dinyatakan dalam px_L dari atas): head-top
+    tokoh utama CU y≈0,28 (**±202 px_L**), MS y≈0,35
+    (**±252 px_L**), FS y≈0,38 (**±274 px_L**), WS y≈0,50
+    (**±360 px_L**); tinggi tokoh terlihat CU ±0,65
+    (**±468 px_L**), MS ±0,50 (**±360 px_L**), FS ±0,35
+    (**±252 px_L**), WS ±0,15 (**±108 px_L**), EWS ±0,10
+    (**±72 px_L**). Label jenis shot sebaiknya cocok dengan
+    ukuran tokohnya.
+  - **Horizon** shot FS/WS/EWS default level di y 0,40–0,50
     (**288–360 px_L**); tinggi kamera default 0,7–1,0×
-    tinggi karakter, di luar itu hanya beat rendah/tinggi
+    tinggi karakter, di luar itu wajar untuk beat rendah/tinggi
     yang tertulis skrip.
-  - **Horizontal landscape:** sumbu aksi/subjek utama memakai
-    lebar frame — pusat subjek utama di antara garis
+  - **Horizontal landscape:** sumbu aksi/subjek utama dianjurkan
+    memakai lebar frame — pusat subjek utama di antara garis
     sepertiga **x=427 dan x=853 px_L** atau dinyatakan
     alasannya (simetri kelompok, konfrontasi menghadap
     kamera, hook/payoff frontal); tokoh yang memandang/
     bergerak ke satu arah punya ruang pandang/gerak (lead
     room) lebih besar di arah hadap/geraknya daripada di
-    belakangnya; dua tokoh berdialog menempati sisi
+    belakangnya; dua tokoh berdialog dianjurkan menempati sisi
     berlawanan dari sumbu tengah dengan eyeline saling
     menyeberang, bukan bertumpuk di kolom tengah portrait.
     Kelompok disebar horizontal mengikuti kedalaman
     depan–tengah–belakang, bukan ditumpuk vertikal di
     tengah frame.
   - **Margin aman:** wajah, item kunci, dan papan/tulisan
-    yang wajib terbaca tidak masuk 5% tepi frame
+    yang wajib terbaca sebaiknya tidak masuk 5% tepi frame
     (**64 px_L** kiri/kanan, **36 px_L** atas/bawah) dan
     tidak tertutup watermark kanan atas, subtitle, atau
     foreground — kecuali potongan badan yang memang jenis
@@ -5169,11 +5198,11 @@ kembali menjadi syarat persis.
     dan latar terbaca sebagai tiga lapisan; sight-line
     kamera final bersih dari item latar/foreground yang
     menutup wajah/item kunci/tulisan wajib.
-  Skor composition ≥7 hanya boleh diberikan bila tabel
-  rubrik ini lolos semua butirnya di semua scene kunci;
-  satu butir gagal = composition di bawah 7 = temuan Gate
-  5/8, file ditahan dan framing diperbaiki — skor kesan
-  tanpa tabel rubrik tidak meloloskan composition.
+  Semua angka rubrik ini default opsional. Penyimpangan yang
+  termotivasi dan tercatat (mis. framing Rick Clips yang lebih
+  dinamis) lolos; yang dinilai Gate 5/8 adalah nol temuan
+  kualitas nyata + rubrik Rick Clips terpenuhi, bukan kecocokan
+  angka atau skor composition ≥7.
 - Kamera mengikuti objek/subjek antar beat di dalam lokasi
   (follow, fly-through pintu/jendela bila staging memungkinkan)
   sebagai transisi kontinu, bukan cut.
@@ -5272,7 +5301,9 @@ kembali menjadi syarat persis.
   push-in, dan punch kamera (5a/5f) mengantar mata ke aksi yang
   memang terjadi; gerak kamera tidak membuktikan aksi karakter. Bila naskah meminta karakter diam,
   pertahankan stillness itu tanpa filler.
-- Animasi on ones, tanpa line boil/squash/smear.
+- Gaya animasi mengikuti arah Rick Clips; on ones, line boil,
+  squash/stretch, smear, dan teknik lain adalah pilihan opsional,
+  bukan syarat lulus.
 - Gestur hanya arahan skrip: menghampiri, berjongkok, mengusap
   air mata, ulur/genggam tangan, dan kontak fisik lain yang
   tertulis di skrip. **Dilarang** lambaian, tepuk tangan,
@@ -5345,7 +5376,8 @@ mengarang ekspresi/varian baru:
   alignment; gate lolos hanya bila frame kejadian visualnya
   (mulut mulai/berhenti bergerak, reaksi/swap ekspresi mendarat,
   aksi mulai/selesai di kata/kalimatnya, punch di kata pukulan,
-  zoom item tiba di framing item, SFX mulai di aksi terlihatnya)
+  zoom item tiba di framing item kecuali opsi tercatat mulai tepat
+  di kata item (5f), SFX mulai di aksi terlihatnya)
   selisih **≤2 frame** dari frame
   kata/suara pemicunya di 30 fps (±0,067 detik). Selisih **>2
   frame** ke arah mana pun = temuan sinkron, file ditahan dan
@@ -5398,14 +5430,18 @@ mengarang ekspresi/varian baru:
 - Bila skrip memperkenalkan/menyebut detail item tertentu (mis.
   pakaian, alat, alat hitung bila dipakai, properti bukti), kamera **zoom/push-in
   ke item itu** dengan timing tiba-tepat-kata: karena move-nya
-  makan ±35 frame (punch) atau 18–40 frame (glide), zoom
-  **wajib dimulai sebelum kata item diucapkan** — frame mulai =
+  makan ±35 frame (punch) atau 18–40 frame (glide), default-nya zoom
+  **dimulai sebelum kata item diucapkan** — frame mulai =
   frame kata item dari word alignment dikurangi durasi move —
-  dan **tiba di framing item pada frame kata item itu (gate: selisih ≤2 frame, 5e)**,
-  lalu hold creep menemani sisa masa perkenalannya. Memulai
-  zoom tepat saat VO menyebut itemnya dilarang: framing item
-  baru tiba sesudah kata lewat. Tiba sebelum kata item juga
-  dilarang (item sudah ter-zoom sebelum disebut). Mekaniknya
+  dan **tiba di framing item pada frame kata item itu (default; target
+  selisih ≤2 frame, 5e)**, lalu hold creep menemani sisa masa
+  perkenalannya. Memulai zoom tepat saat VO menyebut itemnya bukan
+  default (framing item baru tiba sesudah kata lewat); boleh bila
+  framing item tetap terbaca dan alasannya tercatat di tabel kamera —
+  dalam kasus ini selisih tiba >2 frame dicatat sebagai deviasi
+  termotivasi, bukan temuan sinkron. Tiba sebelum
+  kata item juga bukan default; item yang sudah ter-zoom lama
+  sebelum disebut adalah sinyal untuk dicek. Mekaniknya
   kamera (default teknis): punch push-in ±0,6 %/frame ±35 frame (dolly,
   atau zoom fov bila lensa mepet) dan/atau glide smootherstep
   18–40 frame ke framing item, keduanya dijadwal mundur dari
@@ -5415,8 +5451,10 @@ mengarang ekspresi/varian baru:
   toleransi ≤2 frame (5e), tidak digeser mengikuti mulai zoom.
   Tabel angka kamera wajib memuat per zoom item: frame kata
   item, frame mulai move, durasi move, frame tiba, dan selisih
-  frame tiba lawan frame kata item — selisih >2 frame =
-  temuan kamera.
+  frame tiba lawan frame kata item. Selisih >2 frame = sinyal
+  untuk dicek; otomatis temuan hanya bila tidak ada alasan
+  termotivasi yang tercatat (termasuk opsi mulai tepat di kata
+  item di atas).
 - Item di-highlight mulai frame tiba/kata item (bukan sejak
   zoom dimulai sebelum kata): cahaya/rim lembut, item diangkat/
   ditunjuk/dipegang tokoh bila skrip memungkinkan, item terbaca jelas
@@ -5477,10 +5515,15 @@ scene-lock + regression check, lalu menjalankan ulang still/laporan gerak dan
 pemeriksaan seluruh episode. Temuan sisa setelah batch kedua berarti Gate 5
 berstatus BLOCKED; jangan render animatic/full kualitas, jangan menurunkan
 ambang, dan jangan mengulang putaran ketiga secara otomatis.
-Look check wajib di gate ini: stills
+Look check di gate ini: stills
 **semua scene kunci episode** (daftar dari skrip sebelum still
-dirender; dilarang pilih-pilih still bagus), side-by-side lawan frame referensi untuk day/golden/senja dan lawan tabel turunan + geometri interior Tahap 3a untuk interior/malam, verifier
-agent fresh, skor /10 area visual dunia/karakter (composition
+dirender; jangan pilih-pilih still bagus), dinilai dengan rubrik
+kualitas Rick Clips (tanpa side-by-side lawan frame referensi CAS;
+tabel turunan Tahap 3a default opsional; geometri interior dan
+sumber cahaya terlihat tetap syarat kualitas),
+verifier
+agent fresh, catatan skor /10 area visual dunia/karakter (bukan
+ambang lulus; composition
 finalnya dinilai menyusul atas file animasi full di QC file
 full di bawah, bukan dari still pra-render ini), tabel angka kamera
 per move/cut yang tercatat dan memenuhi kontrak kamera Tahap 5a (still tidak membuktikan
@@ -5586,11 +5629,11 @@ audit frame per 0,1 detik seluruh file sambil memutar VO-nya):
   pivot engsel/rel/titik tekannya dengan kontak tangan di
   bagian itu — bukan swap model utuh dan bukan seluruh item
   yang bergeser/berputar),
-  zoom/punch perkenalan item dimulai sebelum kata item
-  (frame mulai = frame kata item − durasi move) dan tiba di
-  framing item pada frame kata item itu dalam toleransi
-  ≤2 frame (5e) (bukan mulai di kata item lalu tiba jauh
-  sesudahnya, bukan tiba jauh sebelum kata),
+  zoom/punch perkenalan item default-nya dimulai sebelum
+  kata item (frame mulai = frame kata item − durasi move) dan tiba
+  di framing item pada frame kata item itu dalam toleransi ≤2 frame
+  (5e/5f); opsi tercatat mulai tepat di kata item boleh bila framing
+  item tetap terbaca, dan tiba jauh sebelum kata = sinyal untuk dicek,
   dan kamera kembali halus sesudah perkenalannya.
 - **Kamera sinematik termotivasi + kontrak data kamera:** angka
   per move/cut diukur dan dibuktikan di file full ini — data `CAMS`/
@@ -5602,29 +5645,29 @@ audit frame per 0,1 detik seluruh file sambil memutar VO-nya):
   smootherstep 18–40 frame, peak 7,9–14,1 px_L/frame, batas 300,8 px_L,
   creep 0,15–0,35 %/frame cap 20%, punch ±0,6 %/frame, roll 4–4,6°,
   kick ±1,7 px_L, XFADE 6–8 frame) dipakai bila cocok; penyimpangan yang
-  termotivasi dan tercatat lolos. Punch/glide zoom item dimulai sebelum
-  kata item dan tiba di framing item pada frame kata item dalam toleransi
-  ≤2 frame (5e/5f), fokus DOF di mata/item, foreground ±1/3 shot tidak
-  menutup wajah, tanpa hold statis ≥4 frame dan tanpa hand-held float.
-  Angka di luar default tanpa alasan termotivasi yang tercatat = temuan
-  kamera.
+  termotivasi dan tercatat lolos. Punch/glide zoom item default-nya dimulai
+  sebelum kata item dan tiba di framing item pada frame kata item dalam
+  toleransi ≤2 frame (5e/5f); opsi tercatat mulai tepat di kata item boleh
+  bila framing item terbaca, fokus DOF di mata/item, foreground ±1/3 shot tidak
+  menutup wajah; hold statis yang disengaja boleh dan hand-held float
+  boleh bila termotivasi dan tercatat. Angka di luar default tanpa
+  alasan termotivasi yang tercatat = sinyal untuk dicek, bukan otomatis
+  gagal kamera.
 - **Komposisi final:** komposisi shot final dinilai di
-  animasi ini, bukan di still dunia Gate 3, dan dinilai
-  lawan **rubrik komposisi landscape 1280×720 Tahap 5a**,
-  bukan side-by-side lawan frame portrait template (frame template
-  hanya pembanding konsistensi teknis). Verifier fresh menyatakan
-  composition lulus hanya bila tabel rubrik landscape per
-  scene kunci lolos semua butirnya (vertikal head-top/
-  tinggi tokoh/horizon dalam px_L per jenis shot, pusat
-  subjek lawan garis sepertiga x=427/853 dan lead room,
-  margin aman 64/36 px_L, foreground ±1/3 shot selebar
-  128–320 atau 72–180 px_L di tepinya terbaca atau dibuang
-  dan tidak menutup wajah, sight-line kamera final bersih).
-  Satu butir rubrik gagal,
-  sight-line final tertutup, atau foreground final menutup
-  wajah/item kunci = temuan, file ditahan. Tabel rubrik dan
-  skor composition ini disimpan di `qc-v<N>/` bersama skor
-  kategori lain; lolos Gate 3 tidak pernah meloloskan
+  animasi ini, bukan di still dunia Gate 3, dengan **rubrik
+  komposisi landscape 1280×720 Tahap 5a** sebagai panduan
+  default, bukan side-by-side lawan frame referensi CAS.
+  Verifier fresh menilai composition dengan rubrik kualitas
+  Rick Clips (satu ide per shot, subjek terbaca, lead room,
+  kedalaman, tidak tertutup wajah/item kunci/subtitle/watermark);
+  angka rubrik 5a (head-top/tinggi tokoh/horizon, garis
+  sepertiga x=427/853, margin 64/36 px_L, foreground 128–320
+  atau 72–180 px_L) adalah default opsional yang boleh
+  disesuaikan bila termotivasi dan tercatat. Yang menahan
+  file: sight-line final tertutup, foreground final menutup
+  wajah/item kunci, atau komposisi gagal rubrik kualitas.
+  Catatan rubrik dan verdict composition disimpan di `qc-v<N>/`
+  bersama kategori lain; lolos Gate 3 tidak pernah meloloskan
   komposisi final.
 - **Efek gambar:** tiap efek di file full bersumber terlihat
   di scene yang sama, sesuai tempat dan waktunya (Tahap 3a):
@@ -6078,11 +6121,10 @@ dulu, bukan digabung apa adanya.
   dipotong. **`-shortest` dilarang** di merge final karena
   memotong ekor stream yang lebih panjang diam-diam; audio
   yang lebih pendek di-pad hening sampai durasi animasi.
-  Bukan 2K template; semua parameter pixel memakai
-  **registry pixel landscape Prinsip 6** (post template faktor
-  0,375 dari 1080×1920, gerak kamera faktor 0,5625 dari
-  720×1280, bloom mip 640×360), jadi look sama persis di
-  ukuran fiksi dan tidak ada angka portrait yang dipakai
+  Bukan 2K template; parameter pixel default mengikuti
+  **registry pixel landscape Prinsip 6** (default opsional; bila dipakai:
+  post template faktor 0,375 dari 1080×1920, gerak kamera faktor 0,5625
+  dari 720×1280, bloom mip 640×360), dan angka portrait tidak dipakai
   mentah di frame landscape.
 - **Tanpa estimasi durasi render:** jangan melaporkan estimasi/
   ETA atau menjanjikan waktu selesai sebelum/selama render.
@@ -6267,8 +6309,10 @@ audio baru menyatu di file ini. Sepanjang audit verifikasi:
   frame reaksinya (dua jam pemicu terpisah, 5e; pemicu
   sesudah reaksi atau reaksi digeser demi visual = temuan),
   arah hadap/facing sesuai blocking di `visual-execution-map.md`, ekspresi
-  sesuai kalimat/emosi narasi beat itu, zoom/punch item dimulai sebelum kata item
-  dan tiba di framing item pada frame kata itemnya dalam toleransi ≤2 frame (5e/5f).
+  sesuai kalimat/emosi narasi beat itu, zoom/punch item default-nya dimulai
+  sebelum kata item dan tiba di framing item pada frame kata itemnya dalam
+  toleransi ≤2 frame (5e/5f); opsi tercatat mulai tepat di kata item boleh
+  bila framing item terbaca.
 - Kamera memenuhi kontrak kamera Tahap 5a di file final ini: data
   `CAMS`/`KICKS` deterministik, angka tiap move/cut tercatat di tabel
   kamera, cut/XFADE termotivasi (boleh di dalam lokasi) dan tidak
@@ -6276,7 +6320,7 @@ audio baru menyatu di file ini. Sepanjang audit verifikasi:
   teleport tak terencana, gerak kamera tidak menutupi aksi/wajah. Angka di
   luar default 5a (glide 18–40 frame, peak 7,9–14,1 px_L/frame, batas
   300,8 px_L, roll 4–4,6°) lolos bila termotivasi dan tercatat; tanpa
-  alasan tercatat = temuan.
+  alasan tercatat = sinyal untuk dicek, bukan otomatis gagal.
 - **SFX/ambience (cek ulang Gate 6 di file final):** tiap aksi
   yang memang berbunyi bunyinya pas di momennya dan berhenti
   bersama aksinya, tidak ada SFX tanpa sumber visual, tidak ada
@@ -6410,14 +6454,16 @@ skor look.
       tabelnya tidak boleh dianggap dari skrip.
 - [ ] Dunia/art sesuai arah Rick Clips + kontrak render: dunia 3D
       painted bertekstur, foreground/middle/background terpisah, cahaya
-      sinematik, kontras terkontrol, prop cerita besar terbaca; ink
-      landscape 1,91→1,24 px_L (registry Prinsip 6), light day/golden
-      default dan interior/malam turunan Tahap 3a (konsistensi teknis,
-      cahaya disesuaikan sumbernya), two-tone, paint HD seam tint,
-      fog = horizon, DOF per beat fokus mata, post
-      ink→lens→bloom→NEUTRAL→grade MSAA4 grain OFF, Kenney recolour
-      (Kenney/model eksternal cuma latar; set + item skrip code-drawn
-      seluruhnya), sight-line culling, item yang dipakai tokoh objek 3D
+      sinematik, kontras terkontrol, prop cerita besar terbaca. Nilai
+      default Tahap 3a (ink landscape 1,91→1,24 px_L, light day/golden,
+      turunan interior/malam, two-tone, paint HD seam tint, fog = horizon,
+      DOF per beat fokus mata, post ink→lens→bloom→NEUTRAL→grade MSAA4,
+      grain OFF, Kenney recolour) adalah **default opsional** yang boleh
+      disesuaikan mengikuti arah Rick Clips dan sumber cahaya; yang
+      digate adalah rubrik kualitas Rick Clips (keterbacaan, kontak,
+      suasana, geometri interior, sumber cahaya terlihat). Kenney/model
+      eksternal cuma latar; set + item skrip code-drawn seluruhnya,
+      sight-line culling, item yang dipakai tokoh objek 3D
       terpisah bisa diinteraksi dan grounded, urutan interaksinya
       terbukti sebelum animasi (rangkaian still ambil → pakai → parkir,
       item hanya-dibaca terbaca penuh, Gate 3), kelengkapan properti
@@ -6445,11 +6491,13 @@ skor look.
       (glide 18–40 frame, peak 7,9–14,1 px_L/frame, batas 300,8 px_L,
       creep 0,15–0,35 %/frame cap 20%, punch ±0,6 %/frame, roll 4–4,6°,
       kick ±1,7 px_L, XFADE 6–8 frame) lolos bila termotivasi dan
-      tercatat; tanpa alasan tercatat = temuan. Punch/glide zoom item
+      tercatat; tanpa alasan tercatat = sinyal untuk dicek, bukan otomatis
+      gagal. Punch/glide zoom item
       dimulai sebelum kata item dan tiba di framing item pada frame kata
-      item dalam toleransi ≤2 frame (5e/5f), fokus DOF di mata/item,
-      foreground prop tidak menutup wajah, tanpa hand-held float dan
-      tanpa hold statis ≥4 frame.
+      item dalam toleransi ≤2 frame (5e/5f); opsi tercatat mulai tepat di
+      kata item boleh bila framing item terbaca, fokus DOF di mata/item,
+      foreground prop tidak menutup wajah; hand-held float dan hold
+      statis yang disengaja boleh bila termotivasi dan tercatat.
 - [ ] VO jelas, mulut mengikuti, terbukti tabel VO di `qc-v<N>/`
       — transkrip ternormalisasi per segmen cocok teks terucap
       sebagai cek kelengkapan kata dan pengucapan terbukti di
@@ -6566,8 +6614,9 @@ skor look.
   animasi) dengan nol temuan nyata; skor /10 boleh dicatat sebagai alat
   bantu internal, bukan ambang "setara contoh Bridge CAS". Kategori
   tanpa shot tidak dituntut. Komposisi final dicek ulang di file final
-  ini lawan rubrik komposisi landscape Tahap 5a (tabel rubrik per scene
-  kunci dalam px_L tersimpan di `qc-v<N>/`), termasuk sight-line kamera
+  ini dengan rubrik kualitas Rick Clips, memakai rubrik komposisi
+  landscape Tahap 5a sebagai panduan default opsional (tabel per scene
+  kunci dalam px_L boleh disimpan di `qc-v<N>/`), termasuk sight-line kamera
   final dan foreground framing final tidak menutup wajah/item kunci;
   tabel angka kamera per move/cut memenuhi kontrak kamera Tahap 5a
   (deterministik, tercatat, termotivasi, cut tidak memutus gerakan

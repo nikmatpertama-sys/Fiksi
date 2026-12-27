@@ -148,8 +148,9 @@ Hindari kegagalan visual yang umum terlihat:
   panjang di bagian emosi hanyalah **panduan awal**, bukan ambang lulus/gagal
   universal. Jangan memaksa cut setiap jumlah detik tetap.
 - Kontrak kamera Tahap 5a tetap berlaku; angka templat CAS di dalamnya adalah
-default teknis yang boleh diadaptasi selama deterministik, termotivasi cerita,
-dan tercatat di tabel kamera. Cut di dalam lokasi boleh bila termotivasi.
+default teknis opsional yang boleh diadaptasi selama deterministik,
+termotivasi cerita, dan tercatat di tabel kamera. Cut di dalam lokasi boleh
+bila termotivasi.
 
 ## 6. Subtitle
 
@@ -207,6 +208,6 @@ kompatibel (data, action-events, facing sync, timing/frame, registry pixel
 landscape, kompatibilitas render); (4) nilai tampilan CAS lama sebagai catatan
 arsip. Lock gaya CAS (tampilan karakter persis CAS, arah seni persis CAS,
 gerak/kamera persis CAS, skor look-match CAS, "cut hanya di batas lokasi"
-sebagai syarat mutlak) diturunkan menjadi default/panduan dan tidak boleh
-menimpa target Rick Clips. Arsitektur billboard 2D/semi-2D + dunia 3D painted
+sebagai syarat mutlak) diturunkan menjadi arsip/default teknis opsional dan
+tidak boleh menimpa target Rick Clips. Arsitektur billboard 2D/semi-2D + dunia 3D painted
 tetap dipakai sampai ada bukti render yang menunjukkan ia menghalangi target.

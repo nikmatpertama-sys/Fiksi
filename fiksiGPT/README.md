@@ -4,6 +4,11 @@ Folder `fiksiGPT/` adalah skill Fiksi lengkap: pipeline produksi video Cerita
 Fiksi landscape 1280×720 dari Tahap 1 (naskah) sampai Tahap 9 (judul,
 thumbnail, caption, serah terima), dengan trigger **`cf`**.
 
+Status arah: **Stikilat** untuk cerita, **Rick Clips** untuk visual,
+karakter, animasi, komposisi, dan kamera. Nilai CAS lama adalah
+arsip/default teknis opsional, bukan gate estetika; kontrak teknis
+renderer tetap berlaku.
+
 ## Isi paket
 
 | Path | Fungsi |

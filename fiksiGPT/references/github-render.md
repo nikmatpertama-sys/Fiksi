@@ -60,14 +60,16 @@ membuat repo, dan token yang bocor ke chat/repo.
      `src/videos/<episode>/` template episode
    - `package.json` + `package-lock.json`, `remotion.config.ts`,
      `tsconfig.json`
-   - **Prop dan warna:** 26 GLB Kenney CC0 + `Textures/colormap.png`
+   - **Prop dan warna (opsional, hanya bila episode memakai prop
+     latar Kenney):** 26 GLB Kenney CC0 + `Textures/colormap.png`
      (dirujuk 11 file Fantasy Town), dimuat render dari
      `public/bridge/kenney/`; dikemas sebagai
      `episodes/<episode>/assets/kenney.tar.gz.b64` dan di-decode
      `scripts/decode-assets.sh` ke `public/bridge/kenney/` di runner
      sebelum render. Prop tambahan di luar daftar itu bila episode
-     memakainya ikut dikemas dengan cara yang sama. Tanpa prop +
-     colormap ini render di GitHub jalan tanpa prop/warnanya.
+     memakainya ikut dikemas dengan cara yang sama. Bila episode tidak
+     memakai prop latar Kenney, paket ini tidak wajib; tanpa prop +
+     colormap itu render berjalan tanpa prop/warnanya.
    - `.github/workflows/render.yml` — salin dari template skill
      `references/github-render.yml`
    - `scripts/` — salin dari template skill
