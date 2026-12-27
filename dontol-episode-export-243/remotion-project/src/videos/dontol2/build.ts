@@ -1672,15 +1672,19 @@ export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number)
 export const d2SingleLabel = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, rx = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(rx, ry, 0); grp.name = "label"; p.add(grp);
   d2Box(grp, 0.31, 0.014, 0.21, 0, 0, 0, "#fdfaf0");
-  const tex = d2Canvas(512, 320, (g) => {
-    g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
-    g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
-    g.fillStyle = "#b03a2e"; g.font = "700 68px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 136);
-    g.fillStyle = "#2a2438"; g.font = "700 54px sans-serif"; g.fillText("AGN-SKM-02", 256, 234); // Gate3-v17: kode label kecil utuh bermargin
+  const tex = d2Canvas(1024, 640, (g) => { // A161: 2x resolusi (dulu 512x320) untuk close-up label
+    g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 1024, 640);
+    g.strokeStyle = "#b03a2e"; g.lineWidth = 20; g.strokeRect(24, 24, 976, 592);
+    g.fillStyle = "#b03a2e"; g.font = "700 136px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 512, 272);
+    g.fillStyle = "#2a2438"; g.font = "700 108px sans-serif"; g.fillText("AGN-SKM-02", 512, 468); // Gate3-v17: kode label kecil utuh bermargin
   });
   const face = d2Face(grp, 0.30, 0.20, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
   return grp;
 };
+// Catatan A161: tekstur label single 2x (1024x640) supaya teks SUKAMAJU /
+// AGN-SKM-02 tetap tajam saat kamera director close-up ke label (2,05 m).
+// Penyebab blur utama ada di fokus DOF (world.ts updateAnim kini
+// mengembalikan titik fokus kamera director, bukan still.look jauh).
 export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "papan-tarif-ongkir"; p.add(grp);
   d2Box(grp, 1.02, 1.32, 0.06, 0, 0, -0.035, "#7a4f33", 0, rep(planksHD(), 0.55, 0.7));

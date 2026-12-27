@@ -15,9 +15,19 @@ dan `fiksiGPT/references/github-render/scripts/`) yang disalin ke repo ini:
 
 ## Pemicu
 
-`push` ke `main` yang mengubah `dontol-episode-export-243/render-request.json`
-menjalankan workflow dengan nilai dari file itu. `workflow_dispatch` manual
-dengan input template yang sama juga tetap tersedia.
+1. `workflow_dispatch` (manual/API): input sama seperti template skill
+ditambah `release_tag` (prefix tag release hasil merge).
+2. Push-request (khusus repo episode ini): `push` ke branch **`main` atau
+`validation/**`** yang hanya mengubah
+`dontol-episode-export-243/render-request.json` menjalankan workflow dengan
+nilai dari file itu. Push kode ke file lain tidak memicu render. Field yang
+dibaca: `mode`, `merge_mode`, `episode`, `composition`, `total_frames`,
+`chunk_frames`, `still_frames`, `only_chunk`, `release_tag`.
+
+Efek samping: job merge memublikasikan hasil gabungan sebagai GitHub Release
+asset **publik** (tag `<release_tag>-run<run_number>`) bila repo publik.
+Dokumentasi lengkap: `fiksiGPT/references/github-render.md` bagian "Varian
+repo episode: push-request".
 
 ```json
 {

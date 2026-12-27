@@ -69,7 +69,7 @@ const fromCAS = (k: "day" | "golden", sunPos: V3): Preset => {
 export const PRESETS: Record<LightCond, Preset> = {
   day: { ...fromCAS("day", [7, 10, 7]), fogNear: 14, fogFar: 72 },
   golden: { ...fromCAS("golden", [-9, 3.5, 6]), fogNear: 16, fogFar: 84 },
-  interiorSenja: { ...fromCAS("golden", [-8, 4, 7]), shadow: false,
+  interiorSenja: { ...fromCAS("golden", [-8, 4, 7]), shadow: true,
     lit: [1.38, 0.84, 0.44], shade: [0.16, 0.17, 0.34], sat: 1.02, term: 0.1, lambert: 0.42,
     fogNear: 6, fogFar: 17 },
   interiorDay: {
@@ -80,7 +80,7 @@ export const PRESETS: Record<LightCond, Preset> = {
     sky: "#b8d0ec", fog: "#cfdce9", fogNear: 6, fogFar: 17,
     sunCol: "#eaf2ff", sunI: 2.0, sunPos: [-8, 5, 2], // key dari jendela kiri terlihat
     hemiSky: "#dcecff", hemiGround: "#b49a78", hemiI: 0.48,
-    grade: "day", blobLight: "day", shadow: false,
+    grade: "day", blobLight: "day", shadow: true, // Rick Clips: key jendela kiri kini melepas bayangan jatuh furnitur/prop ke lantai-meja (kedalaman + kontak)
     skyTop: "#3373cc", skyMid: "#6a9fe0", skyHor: "#b8d0ec", sunDisc: false,
   },
   interiorLamp: {
@@ -90,7 +90,7 @@ export const PRESETS: Record<LightCond, Preset> = {
     sideTint: [0.87, 0.84, 0.96], charGain: 0.81,
     sky: "#2a3560", fog: "#38345c", fogNear: 5, fogFar: 15,
     sunCol: "#ffd9a0", sunI: 0.9, sunPos: [3, 6, 5], hemiSky: "#7a94c4", hemiGround: "#4a3e58", hemiI: 0.36,
-    grade: "day", blobLight: "golden", shadow: false,
+    grade: "day", blobLight: "golden", shadow: true,
     skyTop: "#141e36", skyMid: "#2a3a66", skyHor: "#3a4a72", sunDisc: false,
   },
   night: {
@@ -350,7 +350,7 @@ const rapatShell = (r: G, screen: "380" | "810" | "blank") => {
   // FOREGROUND: dua kursi membelakangi kamera di sudut bawah + tanaman + lampu fg
   d2Chair(r, 2.02, 1.8, Math.PI + 0.35, "#5a6f8c");
   d2Chair(r, -2.2, 1.95, Math.PI - 0.3, "#7a2436");
-  d2Plant(r, 3.9, 1.7, 1.0); // v8 fg kanan tepi: tidak menahan kamera Dontol presentasi
+  d2Plant(r, 3.9, 1.7, 1.0).name = "tanaman-fg-kanan"; // v8 fg kanan tepi: tidak menahan kamera Dontol presentasi; S052 memindahkannya (jalur keluar tokoh)
   d2LampHang(r, -1.82, 1.7, 3.15, "#2e6b7a", false); // kap lampu fg sudut atas kiri
   d2Table(r, 4.0, 1.1, 0.2, -0.7, "#8a5f3d"); // v16 tepi barat meja bebas dua kaki Bu Sari
   d2Chair(r, -2.66, -0.62, Math.PI / 2, "#7a2436"); // v7 kursi kepala meja sejajar sumbu meja, Bu Sari duduk di atasnya menghadap meja
@@ -1042,6 +1042,12 @@ const setMasukKantor = (r: G, cam: V3) => {
 };
 const setPresentasiSebulan = (r: G, cam: V3) => {
   rapatShell(r, "blank"); // grafik Rabu tidak boleh masih tampil sebulan kemudian
+  // S052 audit: tanaman foreground kanan berdiri tepat di antara kamera yang
+  // mengikuti tokoh keluar dan jalur Dontol/Raka/Nadia (615-617 dtk + frame
+  // akhir). Dipindah ke sudut belakang-kanan dekat rak: kedalaman tanaman
+  // tetap ada, badan/aksi/kaki tokoh keluar bebas tertutup.
+  const fgPlant = r.getObjectByName("tanaman-fg-kanan");
+  if (fgPlant) { fgPlant.position.set(2.95, 0, -3.45); fgPlant.scale.setScalar(0.9); }
   d2Pen(r, -1.92, 0.82, -0.62, 0.35, "#d92b2b", "pulpen-bu-sari", 2.4); // pulpen Bu Sari di meja depannya
   const berkasSari = d2Box(r, 0.5, 0.04, 0.36, -2.0, 0.8, -0.85, "#fdfaf0", 0.15); berkasSari.name = "berkas-busari"; // berkas besar di meja depan Bu Sari
   d2Laptop(r, -1.35, 0.78, -0.85, 0, 0.04, null, "laptop-raka");
@@ -2416,6 +2422,7 @@ export class World {
     // Kamera tiba sebelum kontak, tahan sampai akhir aksi, glide ke aksi
     // berikutnya satu lokasi; establishing wide hanya di awal lokasi.
     // Jarak dipilih supaya tangan/prop/kontak/ekspresi/teks terbaca 640x360.
+    let camFocus: THREE.Vector3 | null = null;
     {
       type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean; off?: [number, number, number] };
       const keys: CamKey[] = [];
@@ -2479,7 +2486,12 @@ export class World {
           focus = focusOf(p).lerp(focusOf(cur), glideU);
           dist = p.dist + (cur.dist - p.dist) * glideU;
         } else { focus = focusOf(cur); dist = cur.dist; }
-        dist *= 1 - 0.035 * Math.min(1, (f - cur.start) / 90); // push-in pelan CAS
+        // Push-in pelan mengikuti panjang aksi, bukan mentok di 90 frame:
+        // A027 (mendekat ke layar lalu menahan tulisan terbaca) tetap
+        // bergerak halus sampai akhir jendela aksinya, jadi hold baca bukan
+        // freeze teknis utuh >=4 frame. Aksi pendek tetap memakai 90 frame.
+        const span = Math.max(90, cur.end - cur.start);
+        dist *= 1 - 0.035 * Math.min(1, (f - cur.start) / span);
       } else if (next && prev && f >= next.start - LEAD) {
         const u = glide((f - (next.start - LEAD)) / (LEAD + 12));
         focus = focusOf(prev).lerp(focusOf(next), u);
@@ -2495,6 +2507,10 @@ export class World {
       camera.position.z = Math.min(3.35, camera.position.z);
       camera.lookAt(focus);
       camera.fov = still.fov; camera.updateProjectionMatrix();
+      // Fokus DOF mengikuti titik yang benar-benar dilihat kamera director
+      // (sebelumnya return update() = still.look jauh: subjek yang dibingkai
+      // director, mis. label A161, jatuh di luar bidang fokus dan buram).
+      camFocus = focus;
     }
     // Fade transisi naskah (V007/V013): quad hitam depan kamera.
     let fadeMesh = grp.userData.fadeMesh as THREE.Mesh | undefined;
@@ -2511,7 +2527,7 @@ export class World {
       fadeMesh.position.copy(camera.position).add(dirV.multiplyScalar(1.2));
       fadeMesh.lookAt(camera.position);
     }
-    return target;
+    return camFocus ?? target;
   }
 }
 export { STILLS };
