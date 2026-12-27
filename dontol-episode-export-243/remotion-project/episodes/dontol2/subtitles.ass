@@ -1,0 +1,254 @@
+[Script Info]
+Title: Dontol - subtitle word-aligned
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans,38,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,2,2,64,64,36,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.56,Default,,0,0,0,,Kalau nunggu Dontol jawab,
+Dialogue: 0,0:00:02.04,0:00:03.88,Default,,0,0,0,,rapatnya bisa lanjut besok pagi.
+Dialogue: 0,0:00:04.54,0:00:08.72,Default,,0,0,0,,Orang-orang ketawa. Aku juga ketawa, tapi cuma sebentar,
+Dialogue: 0,0:00:09.20,0:00:11.36,Default,,0,0,0,,karena aku memang belum menjawab apa-apa.
+Dialogue: 0,0:00:11.81,0:00:15.22,Default,,0,0,0,,Namaku Dontol. Di kantor pengiriman tempatku kerja,
+Dialogue: 0,0:00:15.60,0:00:17.80,Default,,0,0,0,,aku yang paling sering dibilang lemot,
+Dialogue: 0,0:00:18.22,0:00:19.92,Default,,0,0,0,,kadang sekalian dibilang bodoh.
+Dialogue: 0,0:00:20.40,0:00:22.62,Default,,0,0,0,,Padahal aku bukan tidak bisa kerja.
+Dialogue: 0,0:00:23.28,0:00:24.72,Default,,0,0,0,,Aku cuma tidak bisa menjawab
+Dialogue: 0,0:00:24.72,0:00:27.22,Default,,0,0,0,,sebelum kepalaku selesai memeriksa jawabannya,
+Dialogue: 0,0:00:27.22,0:00:29.56,Default,,0,0,0,,dan di ruangan yang serba cepat itu,
+Dialogue: 0,0:00:29.98,0:00:32.04,Default,,0,0,0,,diam sebentar saja sudah kedengaran
+Dialogue: 0,0:00:32.04,0:00:33.56,Default,,0,0,0,,seperti tidak tahu apa-apa.
+Dialogue: 0,0:00:34.01,0:00:36.16,Default,,0,0,0,,Bu Sari itu atasanku.
+Dialogue: 0,0:00:36.16,0:00:38.02,Default,,0,0,0,,Dia yang memutuskan agen mana yang
+Dialogue: 0,0:00:38.02,0:00:40.30,Default,,0,0,0,,diteruskan dan agen mana yang ditutup.
+Dialogue: 0,0:00:40.92,0:00:44.16,Default,,0,0,0,,Dontol, menurutmu agen di kampungmu itu
+Dialogue: 0,0:00:44.16,0:00:46.40,Default,,0,0,0,,masih layak dipertahankan atau tidak?
+Dialogue: 0,0:00:47.10,0:00:49.50,Default,,0,0,0,,Saya belum berani bilang layak atau tidak, Bu.
+Dialogue: 0,0:00:50.08,0:00:51.94,Default,,0,0,0,,Datanya mau saya cek sekali lagi.
+Dialogue: 0,0:00:52.62,0:00:57.46,Default,,0,0,0,,Nah, itu dia. Ditanya apa, jawabnya cek dulu.
+Dialogue: 0,0:00:58.14,0:01:02.00,Default,,0,0,0,,Raka rekan seniorku. Presentasinya selalu paling cepat,
+Dialogue: 0,0:01:02.24,0:01:04.74,Default,,0,0,0,,dan suaranya paling kedengaran satu ruangan.
+Dialogue: 0,0:01:05.52,0:01:07.98,Default,,0,0,0,,Data tiga bulan terakhir jelas, Bu.
+Dialogue: 0,0:01:08.78,0:01:11.24,Default,,0,0,0,,Paketnya cuma 380 paket,
+Dialogue: 0,0:01:11.76,0:01:15.78,Default,,0,0,0,,padahal batas supaya sewanya tertutup 750 paket.
+Dialogue: 0,0:01:16.46,0:01:19.46,Default,,0,0,0,,Kalau diteruskan, kita cuma bayar sewa tempat.
+Dialogue: 0,0:01:20.04,0:01:22.40,Default,,0,0,0,,Agen yang dia maksud ada di kampungku.
+Dialogue: 0,0:01:22.70,0:01:24.38,Default,,0,0,0,,Yang jaga adikku sendiri.
+Dialogue: 0,0:01:25.16,0:01:26.60,Default,,0,0,0,,Kalau aku langsung membela,
+Dialogue: 0,0:01:27.04,0:01:29.50,Default,,0,0,0,,kedengarannya pasti seperti membela keluarga sendiri.
+Dialogue: 0,0:01:30.42,0:01:31.50,Default,,0,0,0,,Kalau aku diam saja,
+Dialogue: 0,0:01:32.00,0:01:33.84,Default,,0,0,0,,agen itu bisa ditutup hari Jumat.
+Dialogue: 0,0:01:34.54,0:01:37.38,Default,,0,0,0,,Keputusannya Jumat. Kalau ada data lain,
+Dialogue: 0,0:01:37.72,0:01:38.68,Default,,0,0,0,,bawa sebelum itu.
+Dialogue: 0,0:01:41.76,0:01:43.34,Default,,0,0,0,,Aku memang dari dulu begitu.
+Dialogue: 0,0:01:44.20,0:01:45.68,Default,,0,0,0,,Bukan baru di kantor ini saja
+Dialogue: 0,0:01:45.68,0:01:47.38,Default,,0,0,0,,orang gemas menunggu aku bicara.
+Dialogue: 0,0:01:47.98,0:01:49.60,Default,,0,0,0,,Bapakku namanya Pak Darma.
+Dialogue: 0,0:01:50.26,0:01:52.30,Default,,0,0,0,,Dulu beliau yang mengurus padi keluarga
+Dialogue: 0,0:01:52.30,0:01:54.10,Default,,0,0,0,,kami sebelum dijual ke pembeli.
+Dialogue: 0,0:01:54.73,0:01:57.48,Default,,0,0,0,,Dontol, hitung karungnya sekali lagi.
+Dialogue: 0,0:01:58.22,0:02:00.76,Default,,0,0,0,,Yang ini mau dibawa pembeli sore nanti.
+Dialogue: 0,0:02:01.42,0:02:05.48,Default,,0,0,0,,Aku menghitung pelan-pelan sambil menunjuk satu-satu.
+Dialogue: 0,0:02:05.48,0:02:06.94,Default,,0,0,0,,Di tengah jalan aku berhenti,
+Dialogue: 0,0:02:07.50,0:02:09.18,Default,,0,0,0,,lalu mulai lagi dari awal.
+Dialogue: 0,0:02:09.77,0:02:11.02,Default,,0,0,0,,Lama banget, sih!
+Dialogue: 0,0:02:11.73,0:02:15.38,Default,,0,0,0,,Ibuku, Bu Lastri, yang biasanya paling cepat membela
+Dialogue: 0,0:02:15.38,0:02:16.36,Default,,0,0,0,,aku kalau sudah begitu.
+Dialogue: 0,0:02:17.28,0:02:18.48,Default,,0,0,0,,Biarin dia hitung.
+Dialogue: 0,0:02:19.02,0:02:21.72,Default,,0,0,0,,Salah hitung lebih repot daripada lama sedikit.
+Dialogue: 0,0:02:22.66,0:02:25.10,Default,,0,0,0,,Hasil hitunganku sama dengan hitungan Bapak.
+Dialogue: 0,0:02:25.54,0:02:26.80,Default,,0,0,0,,Tidak ada yang istimewa,
+Dialogue: 0,0:02:27.26,0:02:29.68,Default,,0,0,0,,cuma aku tidak mau menyebut angka sebelum yakin.
+Dialogue: 0,0:02:30.42,0:02:33.98,Default,,0,0,0,,Kalau kepala lagi penuh, tulis dulu di sini.
+Dialogue: 0,0:02:33.98,0:02:36.06,Default,,0,0,0,,Nanti mulutmu menyusul.
+Dialogue: 0,0:02:36.68,0:02:38.42,Default,,0,0,0,,Buku kecil itu sudah ganti
+Dialogue: 0,0:02:38.42,0:02:40.06,Default,,0,0,0,,berkali-kali sejak hari itu.
+Dialogue: 0,0:02:40.62,0:02:44.02,Default,,0,0,0,,Kebiasaannya yang tidak ganti. Aku menulis dulu,
+Dialogue: 0,0:02:44.48,0:02:45.42,Default,,0,0,0,,baru berani bicara.
+Dialogue: 0,0:02:50.57,0:02:53.94,Default,,0,0,0,,Senin sore aku pulang ke kampung. Di jalan,
+Dialogue: 0,0:02:54.30,0:02:57.14,Default,,0,0,0,,kalimat Raka muter terus di kepalaku,
+Dialogue: 0,0:02:57.14,0:02:59.08,Default,,0,0,0,,padahal aku sudah hafal bunyinya.
+Dialogue: 0,0:02:59.94,0:03:01.78,Default,,0,0,0,,Dimas itu adikku yang jaga
+Dialogue: 0,0:03:01.78,0:03:03.08,Default,,0,0,0,,agen pengiriman di kampung.
+Dialogue: 0,0:03:03.72,0:03:05.88,Default,,0,0,0,,Aku anak pertama dari empat bersaudara,
+Dialogue: 0,0:03:06.32,0:03:07.88,Default,,0,0,0,,dan Dimas yang paling sering
+Dialogue: 0,0:03:07.88,0:03:09.86,Default,,0,0,0,,meneleponku kalau ada urusan kampung.
+Dialogue: 0,0:03:10.48,0:03:11.58,Default,,0,0,0,,Sebagai anak pertama,
+Dialogue: 0,0:03:12.10,0:03:15.64,Default,,0,0,0,,aku yang biasanya disuruh jadi contoh buat adik-adikku.
+Dialogue: 0,0:03:15.64,0:03:18.84,Default,,0,0,0,,Masalahnya, contoh yang dicap paling bodoh di kantor
+Dialogue: 0,0:03:18.84,0:03:21.75,Default,,0,0,0,,itu rasanya tidak meyakinkan buat siapa-siapa.
+Dialogue: 0,0:03:22.30,0:03:23.98,Default,,0,0,0,,Tadi di telepon Abang bilang
+Dialogue: 0,0:03:23.98,0:03:26.18,Default,,0,0,0,,kantor mau nutup agen. Beneran, Bang?
+Dialogue: 0,0:03:26.80,0:03:29.64,Default,,0,0,0,,Belum diputuskan. Raka usul ditutup,
+Dialogue: 0,0:03:29.64,0:03:31.90,Default,,0,0,0,,Bu Sari minta data lain sebelum Jumat.
+Dialogue: 0,0:03:32.50,0:03:33.28,Default,,0,0,0,,Kalau tutup,
+Dialogue: 0,0:03:33.68,0:03:36.30,Default,,0,0,0,,warga sini kirim paket harus ke kecamatan sebelah.
+Dialogue: 0,0:03:36.76,0:03:37.36,Default,,0,0,0,,Jauh, Bang.
+Dialogue: 0,0:03:38.01,0:03:41.12,Default,,0,0,0,,Kamu jangan asal membela cuma karena itu adikmu.
+Dialogue: 0,0:03:41.72,0:03:44.34,Default,,0,0,0,,Nanti orang kantor makin tidak percaya sama kamu.
+Dialogue: 0,0:03:45.10,0:03:46.92,Default,,0,0,0,,Itu yang aku pikirkan dari tadi, Bu.
+Dialogue: 0,0:03:47.64,0:03:49.68,Default,,0,0,0,,Aku takut kedengaran membela keluarga.
+Dialogue: 0,0:03:50.40,0:03:54.42,Default,,0,0,0,,Kalau memang datanya salah, tunjukkan salahnya di mana.
+Dialogue: 0,0:03:54.42,0:03:57.08,Default,,0,0,0,,Kalau datanya benar, ya sudah, terima.
+Dialogue: 0,0:03:57.78,0:03:59.28,Default,,0,0,0,,Bapak ngomongnya gampang.
+Dialogue: 0,0:03:59.92,0:04:01.60,Default,,0,0,0,,Aku yang nanti harus berdiri di
+Dialogue: 0,0:04:01.60,0:04:03.76,Default,,0,0,0,,depan orang-orang yang sudah menganggap aku
+Dialogue: 0,0:04:03.76,0:04:05.46,Default,,0,0,0,,paling bodoh di ruangan itu.
+Dialogue: 0,0:04:06.18,0:04:07.92,Default,,0,0,0,,Padahal sejak pindah ke sebelah
+Dialogue: 0,0:04:07.92,0:04:11.00,Default,,0,0,0,,balai desa sebulan lalu, antrean sore makin panjang.
+Dialogue: 0,0:04:11.66,0:04:13.64,Default,,0,0,0,,Kode agennya juga ganti waktu itu, Bang.
+Dialogue: 0,0:04:14.27,0:04:16.50,Default,,0,0,0,,Kode lamanya masih dipakai buat apa?
+Dialogue: 0,0:04:17.21,0:04:20.38,Default,,0,0,0,,Aku tidak tahu. Di buku tulisanku,
+Dialogue: 0,0:04:20.38,0:04:22.10,Default,,0,0,0,,kiriman sebelum pindah masih pakai kode lama.
+Dialogue: 0,0:04:22.78,0:04:26.12,Default,,0,0,0,,Malam itu aku belum berani berharap apa-apa.
+Dialogue: 0,0:04:26.12,0:04:28.48,Default,,0,0,0,,Tapi untuk pertama kalinya sejak rapat pagi,
+Dialogue: 0,0:04:28.86,0:04:31.40,Default,,0,0,0,,ada yang bisa kucek, bukan cuma kurasakan.
+Dialogue: 0,0:04:35.66,0:04:37.20,Default,,0,0,0,,Nadia teman satu timku yang
+Dialogue: 0,0:04:37.20,0:04:38.56,Default,,0,0,0,,paling rapi soal data.
+Dialogue: 0,0:04:39.24,0:04:40.80,Default,,0,0,0,,Kalau ada angka yang tidak cocok,
+Dialogue: 0,0:04:41.14,0:04:43.00,Default,,0,0,0,,dia biasanya yang pertama sadar.
+Dialogue: 0,0:04:43.63,0:04:45.76,Default,,0,0,0,,Nad, aku minta tolong cek satu hal.
+Dialogue: 0,0:04:45.76,0:04:49.60,Default,,0,0,0,,Agen Sukamaju di kampungku, yang dijaga adikku Dimas,
+Dialogue: 0,0:04:50.04,0:04:52.18,Default,,0,0,0,,itu pernah ganti kode waktu pindah tempat.
+Dialogue: 0,0:04:52.74,0:04:54.64,Default,,0,0,0,,Kamu mau membela agen adikmu, ya?
+Dialogue: 0,0:04:55.30,0:04:57.72,Default,,0,0,0,,Aku mau tahu datanya lengkap atau tidak.
+Dialogue: 0,0:04:58.42,0:05:01.20,Default,,0,0,0,,Kalau ternyata memang sepi, aku tidak akan maksa.
+Dialogue: 0,0:05:01.94,0:05:04.10,Default,,0,0,0,,Lho. Ini ada dua kode dengan
+Dialogue: 0,0:05:04.10,0:05:05.18,Default,,0,0,0,,nama agen yang sama.
+Dialogue: 0,0:05:05.88,0:05:07.08,Default,,0,0,0,,Di tiga bulan yang sama,
+Dialogue: 0,0:05:07.78,0:05:11.12,Default,,0,0,0,,kode lama masih mencatat 430 paket sebelum pindah,
+Dialogue: 0,0:05:11.12,0:05:13.20,Default,,0,0,0,,kode baru mulai sesudahnya.
+Dialogue: 0,0:05:13.80,0:05:15.20,Default,,0,0,0,,Raka kemarin pakai yang mana?
+Dialogue: 0,0:05:15.97,0:05:19.38,Default,,0,0,0,,Yang baru saja, yang 380 paket itu.
+Dialogue: 0,0:05:20.24,0:05:22.45,Default,,0,0,0,,Kiriman sebelum pindah tidak ikut kehitung.
+Dialogue: 0,0:05:23.00,0:05:26.42,Default,,0,0,0,,Jantungku langsung berisik, tapi aku menahan diri.
+Dialogue: 0,0:05:27.12,0:05:28.76,Default,,0,0,0,,Dua kode di layar belum cukup
+Dialogue: 0,0:05:28.76,0:05:30.44,Default,,0,0,0,,kalau buku di agen tidak cocok.
+Dialogue: 0,0:05:31.10,0:05:32.80,Default,,0,0,0,,Kita cocokkan sama buku Dimas sore ini.
+Dialogue: 0,0:05:33.36,0:05:34.48,Default,,0,0,0,,Kalau angkanya nyambung,
+Dialogue: 0,0:05:34.78,0:05:35.96,Default,,0,0,0,,baru kita bawa ke Bu Sari.
+Dialogue: 0,0:05:36.51,0:05:39.46,Default,,0,0,0,,Tim, agen kampung siap-siap ditutup Jumat ini, ya.
+Dialogue: 0,0:05:39.46,0:05:43.60,Default,,0,0,0,,Dontol, data terakhir wilayahmu tolong dibereskan.
+Dialogue: 0,0:05:44.19,0:05:47.48,Default,,0,0,0,,Raka sudah mengumumkannya seolah keputusannya selesai,
+Dialogue: 0,0:05:47.96,0:05:51.40,Default,,0,0,0,,padahal Bu Sari bilang Jumat. Aku mau membalas,
+Dialogue: 0,0:05:51.88,0:05:53.54,Default,,0,0,0,,tapi kalau aku membalas sekarang
+Dialogue: 0,0:05:53.54,0:05:54.78,Default,,0,0,0,,tanpa bukti yang cocok,
+Dialogue: 0,0:05:55.24,0:05:57.30,Default,,0,0,0,,aku cuma akan kedengaran membela adikku lagi.
+Dialogue: 0,0:05:58.04,0:06:00.70,Default,,0,0,0,,Jangan dibalas dulu. Sore ini kita buktikan,
+Dialogue: 0,0:06:01.16,0:06:02.48,Default,,0,0,0,,besok kamu yang bicara di rapat.
+Dialogue: 0,0:06:06.49,0:06:09.33,Default,,0,0,0,,Sore itu agennya ramai seperti kata Dimas.
+Dialogue: 0,0:06:09.33,0:06:11.21,Default,,0,0,0,,Ada yang kirim beras,
+Dialogue: 0,0:06:11.39,0:06:13.39,Default,,0,0,0,,ada yang kirim baju buat anaknya di kota,
+Dialogue: 0,0:06:13.87,0:06:16.19,Default,,0,0,0,,ada juga yang cuma tanya ongkir lalu pulang.
+Dialogue: 0,0:06:16.91,0:06:18.17,Default,,0,0,0,,Dim, ini Nadia,
+Dialogue: 0,0:06:18.69,0:06:20.81,Default,,0,0,0,,teman kantorku yang bantu cek data agen.
+Dialogue: 0,0:06:21.53,0:06:24.47,Default,,0,0,0,,Bang Dimas, paketku jangan sampai ketinggalan, ya!
+Dialogue: 0,0:06:25.16,0:06:27.77,Default,,0,0,0,,Dimas mengenal hampir semua orang yang antre itu.
+Dialogue: 0,0:06:28.37,0:06:31.31,Default,,0,0,0,,Dia tahu paket siapa yang harus didahulukan dan
+Dialogue: 0,0:06:31.31,0:06:33.65,Default,,0,0,0,,rumah siapa yang jalannya becek kalau hujan,
+Dialogue: 0,0:06:33.65,0:06:35.91,Default,,0,0,0,,hal-hal yang tidak pernah muncul
+Dialogue: 0,0:06:35.91,0:06:37.19,Default,,0,0,0,,di grafik presentasi Raka.
+Dialogue: 0,0:06:37.96,0:06:40.43,Default,,0,0,0,,Yang sebelum pindah di halaman depan, Kak Nadia.
+Dialogue: 0,0:06:40.97,0:06:43.07,Default,,0,0,0,,Yang sesudah pindah mulai dari sini.
+Dialogue: 0,0:06:43.70,0:06:45.73,Default,,0,0,0,,Cocok. Tanggal pindahnya sama,
+Dialogue: 0,0:06:46.35,0:06:48.13,Default,,0,0,0,,jumlah di buku juga sama dengan di sistem.
+Dialogue: 0,0:06:48.71,0:06:51.95,Default,,0,0,0,,Kalau digabung, 810 paket.
+Dialogue: 0,0:06:52.75,0:06:54.90,Default,,0,0,0,,Sudah lewat batas 750 paket.
+Dialogue: 0,0:06:55.45,0:06:58.01,Default,,0,0,0,,Agen itu memang tidak seramai agen di kota.
+Dialogue: 0,0:06:58.63,0:07:00.39,Default,,0,0,0,,Tapi dia juga tidak sesepi
+Dialogue: 0,0:07:00.39,0:07:02.05,Default,,0,0,0,,yang kelihatan di presentasi Raka.
+Dialogue: 0,0:07:02.81,0:07:05.67,Default,,0,0,0,,Berarti besok aku harus ngomong di rapat.
+Dialogue: 0,0:07:06.41,0:07:09.71,Default,,0,0,0,,Iya. Kamu yang menemukan awalnya, kamu yang jelaskan.
+Dialogue: 0,0:07:10.03,0:07:11.51,Default,,0,0,0,,Aku bantu kalau ada yang tanya data.
+Dialogue: 0,0:07:14.76,0:07:18.82,Default,,0,0,0,,Di rumah, aku membaca catatanku berulang-ulang.
+Dialogue: 0,0:07:18.82,0:07:21.10,Default,,0,0,0,,Ibu sudah tahu besok aku bicara di rapat,
+Dialogue: 0,0:07:21.48,0:07:23.60,Default,,0,0,0,,soalnya tadi sore aku cerita ke dia.
+Dialogue: 0,0:07:24.46,0:07:25.86,Default,,0,0,0,,Semakin kubaca,
+Dialogue: 0,0:07:25.86,0:07:28.04,Default,,0,0,0,,semakin aku takut salah ngomong di depan Raka.
+Dialogue: 0,0:07:28.80,0:07:31.12,Default,,0,0,0,,Kamu tidak harus terdengar pintar besok.
+Dialogue: 0,0:07:31.62,0:07:33.48,Default,,0,0,0,,Sampaikan saja yang sudah kamu cek.
+Dialogue: 0,0:07:36.63,0:07:39.33,Default,,0,0,0,,Semalam aku sudah kirim pesan ke Bu Sari,
+Dialogue: 0,0:07:39.33,0:07:41.55,Default,,0,0,0,,pagi ini aku bawa data lain ke rapat.
+Dialogue: 0,0:07:42.10,0:07:45.41,Default,,0,0,0,,Dontol, kamu bilang ada data lain. Silakan.
+Dialogue: 0,0:07:46.07,0:07:47.85,Default,,0,0,0,,Saya mulai dari yang salah dulu, Bu.
+Dialogue: 0,0:07:48.61,0:07:50.75,Default,,0,0,0,,Presentasi Senin kemarin hanya memakai
+Dialogue: 0,0:07:50.75,0:07:51.77,Default,,0,0,0,,kode agen yang baru.
+Dialogue: 0,0:07:52.60,0:07:55.27,Default,,0,0,0,,Karena kode lamanya sudah tidak dipakai, Tol.
+Dialogue: 0,0:07:55.82,0:07:57.81,Default,,0,0,0,,Betul, sudah tidak dipakai.
+Dialogue: 0,0:07:58.33,0:08:00.13,Default,,0,0,0,,Tapi kiriman sebelum agen pindah
+Dialogue: 0,0:08:00.13,0:08:03.13,Default,,0,0,0,,tercatat di kode lama, jadi harus ikut dihitung.
+Dialogue: 0,0:08:03.93,0:08:04.97,Default,,0,0,0,,Ini gabungannya, Bu,
+Dialogue: 0,0:08:05.47,0:08:08.05,Default,,0,0,0,,810 paket dalam tiga bulan yang sama.
+Dialogue: 0,0:08:08.83,0:08:11.25,Default,,0,0,0,,Buku agennya juga sudah kami cocokkan kemarin sore.
+Dialogue: 0,0:08:11.90,0:08:14.71,Default,,0,0,0,,Kalau digabung, jumlahnya lewat batas sewa.
+Dialogue: 0,0:08:15.19,0:08:17.11,Default,,0,0,0,,Kenapa kode lamanya bisa tertinggal?
+Dialogue: 0,0:08:17.75,0:08:19.69,Default,,0,0,0,,Saya tarik dari data kantor, Bu.
+Dialogue: 0,0:08:20.17,0:08:21.65,Default,,0,0,0,,Saya kira datanya sudah lengkap.
+Dialogue: 0,0:08:22.23,0:08:23.47,Default,,0,0,0,,Saya putuskan sekarang,
+Dialogue: 0,0:08:24.01,0:08:26.71,Default,,0,0,0,,agen tetap buka dan tidak ditutup Jumat ini.
+Dialogue: 0,0:08:27.27,0:08:29.91,Default,,0,0,0,,Laporan bulan depan harus pakai data gabungan.
+Dialogue: 0,0:08:30.40,0:08:34.23,Default,,0,0,0,,Raka, Dontol, kalian berdua perbaiki datanya minggu ini.
+Dialogue: 0,0:08:34.71,0:08:37.97,Default,,0,0,0,,Bulan depan Dontol yang presentasikan laporan agennya.
+Dialogue: 0,0:08:38.58,0:08:42.23,Default,,0,0,0,,Agennya selamat, tapi aku tidak lolos begitu saja.
+Dialogue: 0,0:08:43.01,0:08:44.63,Default,,0,0,0,,Bulan depan aku harus berdiri
+Dialogue: 0,0:08:44.63,0:08:45.99,Default,,0,0,0,,lagi di depan ruangan ini,
+Dialogue: 0,0:08:46.41,0:08:48.13,Default,,0,0,0,,dan kali ini semua orang
+Dialogue: 0,0:08:48.13,0:08:49.51,Default,,0,0,0,,sudah menunggu aku bicara.
+Dialogue: 0,0:08:50.12,0:08:53.71,Default,,0,0,0,,Aku duduk lagi pelan-pelan. Tanganku masih gemetar,
+Dialogue: 0,0:08:54.19,0:08:56.15,Default,,0,0,0,,tapi kali ini bukan karena aku
+Dialogue: 0,0:08:56.15,0:08:57.53,Default,,0,0,0,,tidak tahu harus bilang apa.
+Dialogue: 0,0:08:58.27,0:09:02.51,Default,,0,0,0,,Tol, di rapat Senin aku kelewatan ngomongnya. Maaf,
+Dialogue: 0,0:09:02.51,0:09:02.65,Default,,0,0,0,,ya.
+Dialogue: 0,0:09:03.23,0:09:04.43,Default,,0,0,0,,Tidak apa-apa.
+Dialogue: 0,0:09:04.43,0:09:07.05,Default,,0,0,0,,Aku juga memang lama kalau disuruh jawab langsung.
+Dialogue: 0,0:09:07.80,0:09:10.37,Default,,0,0,0,,Raka tetap paling cepat bicara di kantor kami.
+Dialogue: 0,0:09:11.03,0:09:12.45,Default,,0,0,0,,Aku tetap menulis dulu di
+Dialogue: 0,0:09:12.45,0:09:14.49,Default,,0,0,0,,buku kecilku sebelum berani menjawab.
+Dialogue: 0,0:09:17.53,0:09:20.59,Default,,0,0,0,,Sebulan kemudian, aku berdiri lagi di ruangan yang
+Dialogue: 0,0:09:20.59,0:09:23.63,Default,,0,0,0,,sama buat presentasikan laporan agen Sukamaju.
+Dialogue: 0,0:09:24.44,0:09:27.79,Default,,0,0,0,,Dontol, bulan ini agen Sukamaju bagaimana?
+Dialogue: 0,0:09:28.48,0:09:30.69,Default,,0,0,0,,Bulan ini datanya sudah gabungan, Bu,
+Dialogue: 0,0:09:30.69,0:09:33.51,Default,,0,0,0,,dan jumlahnya tetap lewat batas sewanya.
+Dialogue: 0,0:09:34.23,0:09:37.45,Default,,0,0,0,,Datanya sudah aku cek bareng Dontol kemarin, Bu.
+Dialogue: 0,0:09:38.03,0:09:39.95,Default,,0,0,0,,Kali ini tidak ada kode yang tertinggal.
+Dialogue: 0,0:09:40.54,0:09:43.13,Default,,0,0,0,,Raka masih bicara paling cepat di kantor kami,
+Dialogue: 0,0:09:43.63,0:09:45.55,Default,,0,0,0,,tapi pagi itu dia menunggu
+Dialogue: 0,0:09:45.55,0:09:46.99,Default,,0,0,0,,sampai aku selesai bicara,
+Dialogue: 0,0:09:46.99,0:09:49.43,Default,,0,0,0,,dan tidak ada satu orang pun yang ketawa.
+Dialogue: 0,0:09:50.03,0:09:52.07,Default,,0,0,0,,Aku tetap menulis dulu sebelum menjawab,
+Dialogue: 0,0:09:52.07,0:09:55.63,Default,,0,0,0,,karena memang begitu caraku memastikan jawabanku benar.
+Dialogue: 0,0:09:56.20,0:09:58.01,Default,,0,0,0,,Tong kosong nyaring bunyinya.
+Dialogue: 0,0:09:58.55,0:10:00.69,Default,,0,0,0,,Raka memang paling nyaring di ruangan itu,
+Dialogue: 0,0:10:01.21,0:10:03.57,Default,,0,0,0,,tapi pagi itu datanya yang kosong.
+Dialogue: 0,0:10:04.21,0:10:06.15,Default,,0,0,0,,Sedangkan aku yang paling lama bicara,
+Dialogue: 0,0:10:06.61,0:10:08.25,Default,,0,0,0,,bukan karena kepalaku kosong.
+Dialogue: 0,0:10:08.73,0:10:10.39,Default,,0,0,0,,Aku cuma harus memeriksa jawabanku
+Dialogue: 0,0:10:10.39,0:10:12.27,Default,,0,0,0,,dulu sebelum berani mengucapkannya.
+Dialogue: 0,0:10:12.89,0:10:15.41,Default,,0,0,0,,Kalau di sekitarmu ada orang yang lama menjawab,
+Dialogue: 0,0:10:15.79,0:10:17.45,Default,,0,0,0,,jangan langsung kamu cap dia bodoh.
+Dialogue: 0,0:10:17.95,0:10:21.51,Default,,0,0,0,,Mungkin kepalanya lagi bekerja, tapi mulutnya belum menyusul.
+Dialogue: 0,0:10:21.51,0:10:24.85,Default,,0,0,0,,Mungkin dia takut salah, karena sekali dia bicara,
+Dialogue: 0,0:10:25.19,0:10:26.83,Default,,0,0,0,,orang langsung menertawakannya.
+Dialogue: 0,0:10:27.45,0:10:29.03,Default,,0,0,0,,Dia bukan tidak punya jawaban.
+Dialogue: 0,0:10:29.79,0:10:31.43,Default,,0,0,0,,Dia cuma butuh waktu yang tidak
+Dialogue: 0,0:10:31.43,0:10:33.39,Default,,0,0,0,,pernah dikasih orang-orang di sekitarnya.
+Dialogue: 0,0:10:34.03,0:10:36.33,Default,,0,0,0,,Besok kalau kamu ketemu orang seperti aku,
+Dialogue: 0,0:10:36.87,0:10:39.97,Default,,0,0,0,,tunggu sampai dia selesai bicara. Jangan dipotong,
+Dialogue: 0,0:10:40.21,0:10:43.21,Default,,0,0,0,,jangan diketawain. Kalau dia kelihatan bingung,
+Dialogue: 0,0:10:43.61,0:10:46.69,Default,,0,0,0,,tanya saja pelan-pelan, \"Kamu mau nulis dulu?\"
+Dialogue: 0,0:10:47.37,0:10:49.27,Default,,0,0,0,,Kadang satu kalimat itu cukup
+Dialogue: 0,0:10:49.27,0:10:50.87,Default,,0,0,0,,buat bikin dia berani menjawab.
+Dialogue: 0,0:10:51.35,0:10:54.51,Default,,0,0,0,,Di sekitarmu, siapa orang yang paling sering dibilang
+Dialogue: 0,0:10:54.51,0:10:56.83,Default,,0,0,0,,lemot padahal belum tentu dia bodoh?
+Dialogue: 0,0:10:57.17,0:10:59.91,Default,,0,0,0,,Tulis di komentar. Dan kalau kamu kenal orang
+Dialogue: 0,0:10:59.91,0:11:01.47,Default,,0,0,0,,yang selalu lama menjawab,
+Dialogue: 0,0:11:01.79,0:11:04.07,Default,,0,0,0,,kirim cerita ini ke dia. Biar dia tahu,
+Dialogue: 0,0:11:04.51,0:11:06.49,Default,,0,0,0,,diamnya bukan berarti kosong.

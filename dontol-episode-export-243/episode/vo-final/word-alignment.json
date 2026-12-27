@@ -1,0 +1,9290 @@
+{
+ "audio": "dontol-episode-export-243/episode/vo-final/vo-dontol-rakitan-v3.mp3",
+ "audio_sha256": "5762df08ec44f4c81a28cb32f82c07cf349ea9aef3b4738ba774bffe62901455",
+ "duration": 666.617,
+ "method": "faster-whisper small int8 CPU word_timestamps=True (id, vad_filter) pada audio VO rakitan final; teks dari timing.json yang cocok SCRIPT.md terkunci",
+ "words_total": 1413,
+ "words_direct": 1342,
+ "words_gap_fill": 71,
+ "segments": [
+  {
+   "idx": 0,
+   "role": "Raka",
+   "start": 0.0,
+   "end": 3.99,
+   "text": "Kalau nunggu Dontol jawab, rapatnya bisa lanjut besok pagi.",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 0.0,
+     "end": 0.22,
+     "source": "whisper"
+    },
+    {
+     "word": "nunggu",
+     "start": 0.22,
+     "end": 0.6,
+     "source": "whisper"
+    },
+    {
+     "word": "Dontol",
+     "start": 0.6,
+     "end": 0.86,
+     "source": "whisper"
+    },
+    {
+     "word": "jawab,",
+     "start": 0.86,
+     "end": 1.56,
+     "source": "whisper"
+    },
+    {
+     "word": "rapatnya",
+     "start": 2.04,
+     "end": 2.62,
+     "source": "whisper"
+    },
+    {
+     "word": "bisa",
+     "start": 2.62,
+     "end": 2.78,
+     "source": "whisper"
+    },
+    {
+     "word": "lanjut",
+     "start": 2.78,
+     "end": 3.04,
+     "source": "whisper"
+    },
+    {
+     "word": "besok",
+     "start": 3.04,
+     "end": 3.32,
+     "source": "whisper"
+    },
+    {
+     "word": "pagi.",
+     "start": 3.32,
+     "end": 3.88,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 1,
+   "role": "Narasi",
+   "start": 4.54,
+   "end": 11.36,
+   "text": "Orang-orang ketawa. Aku juga ketawa, tapi cuma sebentar, karena aku memang belum menjawab apa-apa.",
+   "words": [
+    {
+     "word": "Orang-orang",
+     "start": 4.54,
+     "end": 5.0,
+     "source": "gap-fill"
+    },
+    {
+     "word": "ketawa.",
+     "start": 5.0,
+     "end": 5.52,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 6.14,
+     "end": 6.54,
+     "source": "whisper"
+    },
+    {
+     "word": "juga",
+     "start": 6.54,
+     "end": 6.76,
+     "source": "whisper"
+    },
+    {
+     "word": "ketawa,",
+     "start": 6.76,
+     "end": 7.3,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 7.58,
+     "end": 7.96,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 7.96,
+     "end": 8.26,
+     "source": "whisper"
+    },
+    {
+     "word": "sebentar,",
+     "start": 8.26,
+     "end": 8.72,
+     "source": "whisper"
+    },
+    {
+     "word": "karena",
+     "start": 9.2,
+     "end": 9.48,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 9.48,
+     "end": 9.76,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 9.76,
+     "end": 9.94,
+     "source": "whisper"
+    },
+    {
+     "word": "belum",
+     "start": 9.94,
+     "end": 10.22,
+     "source": "whisper"
+    },
+    {
+     "word": "menjawab",
+     "start": 10.22,
+     "end": 10.66,
+     "source": "whisper"
+    },
+    {
+     "word": "apa-apa.",
+     "start": 10.66,
+     "end": 11.36,
+     "source": "gap-fill"
+    }
+   ]
+  },
+  {
+   "idx": 2,
+   "role": "Narasi",
+   "start": 11.81,
+   "end": 19.95,
+   "text": "Namaku Dontol. Di kantor pengiriman tempatku kerja, aku yang paling sering dibilang lemot, kadang sekalian dibilang bodoh.",
+   "words": [
+    {
+     "word": "Namaku",
+     "start": 11.81,
+     "end": 12.645,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Dontol.",
+     "start": 12.645,
+     "end": 13.48,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Di",
+     "start": 13.48,
+     "end": 13.66,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor",
+     "start": 13.66,
+     "end": 13.92,
+     "source": "whisper"
+    },
+    {
+     "word": "pengiriman",
+     "start": 13.92,
+     "end": 14.32,
+     "source": "whisper"
+    },
+    {
+     "word": "tempatku",
+     "start": 14.32,
+     "end": 14.76,
+     "source": "whisper"
+    },
+    {
+     "word": "kerja,",
+     "start": 14.76,
+     "end": 15.22,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 15.6,
+     "end": 15.98,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 15.98,
+     "end": 16.16,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 16.16,
+     "end": 16.7,
+     "source": "whisper"
+    },
+    {
+     "word": "sering",
+     "start": 16.7,
+     "end": 17.02,
+     "source": "whisper"
+    },
+    {
+     "word": "dibilang",
+     "start": 17.02,
+     "end": 17.36,
+     "source": "whisper"
+    },
+    {
+     "word": "lemot,",
+     "start": 17.36,
+     "end": 17.8,
+     "source": "whisper"
+    },
+    {
+     "word": "kadang",
+     "start": 18.22,
+     "end": 18.64,
+     "source": "whisper"
+    },
+    {
+     "word": "sekalian",
+     "start": 18.64,
+     "end": 18.96,
+     "source": "whisper"
+    },
+    {
+     "word": "dibilang",
+     "start": 18.96,
+     "end": 19.3,
+     "source": "whisper"
+    },
+    {
+     "word": "bodoh.",
+     "start": 19.3,
+     "end": 19.92,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 3,
+   "role": "Narasi",
+   "start": 20.4,
+   "end": 33.56,
+   "text": "Padahal aku bukan tidak bisa kerja. Aku cuma tidak bisa menjawab sebelum kepalaku selesai memeriksa jawabannya, dan di ruangan yang serba cepat itu, diam sebentar saja sudah kedengaran seperti tidak tahu apa-apa.",
+   "words": [
+    {
+     "word": "Padahal",
+     "start": 20.4,
+     "end": 21.0,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 21.0,
+     "end": 21.42,
+     "source": "whisper"
+    },
+    {
+     "word": "bukan",
+     "start": 21.42,
+     "end": 21.64,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 21.64,
+     "end": 21.86,
+     "source": "whisper"
+    },
+    {
+     "word": "bisa",
+     "start": 21.86,
+     "end": 22.1,
+     "source": "whisper"
+    },
+    {
+     "word": "kerja.",
+     "start": 22.1,
+     "end": 22.62,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 23.28,
+     "end": 23.48,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 23.48,
+     "end": 23.68,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 23.68,
+     "end": 23.88,
+     "source": "whisper"
+    },
+    {
+     "word": "bisa",
+     "start": 23.88,
+     "end": 24.12,
+     "source": "whisper"
+    },
+    {
+     "word": "menjawab",
+     "start": 24.12,
+     "end": 24.72,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 24.72,
+     "end": 25.1,
+     "source": "whisper"
+    },
+    {
+     "word": "kepalaku",
+     "start": 25.1,
+     "end": 25.6,
+     "source": "gap-fill"
+    },
+    {
+     "word": "selesai",
+     "start": 25.6,
+     "end": 26.16,
+     "source": "whisper"
+    },
+    {
+     "word": "memeriksa",
+     "start": 26.16,
+     "end": 26.62,
+     "source": "whisper"
+    },
+    {
+     "word": "jawabannya,",
+     "start": 26.62,
+     "end": 27.22,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 27.22,
+     "end": 28.02,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 28.02,
+     "end": 28.16,
+     "source": "whisper"
+    },
+    {
+     "word": "ruangan",
+     "start": 28.16,
+     "end": 28.46,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 28.46,
+     "end": 28.64,
+     "source": "whisper"
+    },
+    {
+     "word": "serba",
+     "start": 28.64,
+     "end": 28.92,
+     "source": "whisper"
+    },
+    {
+     "word": "cepat",
+     "start": 28.92,
+     "end": 29.2,
+     "source": "whisper"
+    },
+    {
+     "word": "itu,",
+     "start": 29.2,
+     "end": 29.56,
+     "source": "whisper"
+    },
+    {
+     "word": "diam",
+     "start": 29.98,
+     "end": 30.3,
+     "source": "whisper"
+    },
+    {
+     "word": "sebentar",
+     "start": 30.3,
+     "end": 30.74,
+     "source": "whisper"
+    },
+    {
+     "word": "saja",
+     "start": 30.74,
+     "end": 31.18,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 31.18,
+     "end": 31.56,
+     "source": "whisper"
+    },
+    {
+     "word": "kedengaran",
+     "start": 31.56,
+     "end": 32.04,
+     "source": "whisper"
+    },
+    {
+     "word": "seperti",
+     "start": 32.04,
+     "end": 32.3,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 32.3,
+     "end": 32.64,
+     "source": "whisper"
+    },
+    {
+     "word": "tahu",
+     "start": 32.64,
+     "end": 32.86,
+     "source": "whisper"
+    },
+    {
+     "word": "apa-apa.",
+     "start": 32.86,
+     "end": 33.56,
+     "source": "gap-fill"
+    }
+   ]
+  },
+  {
+   "idx": 4,
+   "role": "Narasi",
+   "start": 34.01,
+   "end": 40.3,
+   "text": "Bu Sari itu atasanku. Dia yang memutuskan agen mana yang diteruskan dan agen mana yang ditutup.",
+   "words": [
+    {
+     "word": "Bu",
+     "start": 34.01,
+     "end": 34.235,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Sari",
+     "start": 34.235,
+     "end": 34.46,
+     "source": "gap-fill"
+    },
+    {
+     "word": "itu",
+     "start": 34.46,
+     "end": 34.82,
+     "source": "whisper"
+    },
+    {
+     "word": "atasanku.",
+     "start": 34.82,
+     "end": 36.16,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Dia",
+     "start": 36.16,
+     "end": 36.42,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 36.42,
+     "end": 36.62,
+     "source": "whisper"
+    },
+    {
+     "word": "memutuskan",
+     "start": 36.62,
+     "end": 37.18,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 37.18,
+     "end": 37.5,
+     "source": "whisper"
+    },
+    {
+     "word": "mana",
+     "start": 37.5,
+     "end": 37.8,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 37.8,
+     "end": 38.02,
+     "source": "whisper"
+    },
+    {
+     "word": "diteruskan",
+     "start": 38.02,
+     "end": 38.62,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 38.62,
+     "end": 39.02,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 39.02,
+     "end": 39.36,
+     "source": "whisper"
+    },
+    {
+     "word": "mana",
+     "start": 39.36,
+     "end": 39.64,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 39.64,
+     "end": 39.84,
+     "source": "whisper"
+    },
+    {
+     "word": "ditutup.",
+     "start": 39.84,
+     "end": 40.3,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 5,
+   "role": "Bu Sari",
+   "start": 40.85,
+   "end": 46.52,
+   "text": "Dontol, menurutmu agen di kampungmu itu masih layak dipertahankan atau tidak?",
+   "words": [
+    {
+     "word": "Dontol,",
+     "start": 40.92,
+     "end": 41.4,
+     "source": "whisper"
+    },
+    {
+     "word": "menurutmu",
+     "start": 41.94,
+     "end": 42.56,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 42.96,
+     "end": 43.28,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 43.28,
+     "end": 43.42,
+     "source": "whisper"
+    },
+    {
+     "word": "kampungmu",
+     "start": 43.42,
+     "end": 43.88,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 43.88,
+     "end": 44.16,
+     "source": "whisper"
+    },
+    {
+     "word": "masih",
+     "start": 44.16,
+     "end": 44.44,
+     "source": "whisper"
+    },
+    {
+     "word": "layak",
+     "start": 44.44,
+     "end": 44.9,
+     "source": "whisper"
+    },
+    {
+     "word": "dipertahankan",
+     "start": 44.9,
+     "end": 45.78,
+     "source": "whisper"
+    },
+    {
+     "word": "atau",
+     "start": 45.78,
+     "end": 46.06,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak?",
+     "start": 46.06,
+     "end": 46.4,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 6,
+   "role": "Dontol",
+   "start": 47.07,
+   "end": 52.07,
+   "text": "Saya belum berani bilang layak atau tidak, Bu. Datanya mau saya cek sekali lagi.",
+   "words": [
+    {
+     "word": "Saya",
+     "start": 47.1,
+     "end": 47.38,
+     "source": "whisper"
+    },
+    {
+     "word": "belum",
+     "start": 47.38,
+     "end": 47.6,
+     "source": "whisper"
+    },
+    {
+     "word": "berani",
+     "start": 47.6,
+     "end": 47.9,
+     "source": "whisper"
+    },
+    {
+     "word": "bilang",
+     "start": 47.9,
+     "end": 48.18,
+     "source": "whisper"
+    },
+    {
+     "word": "layak",
+     "start": 48.18,
+     "end": 48.68,
+     "source": "whisper"
+    },
+    {
+     "word": "atau",
+     "start": 48.68,
+     "end": 48.86,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak,",
+     "start": 48.86,
+     "end": 49.2,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu.",
+     "start": 49.2,
+     "end": 49.5,
+     "source": "whisper"
+    },
+    {
+     "word": "Datanya",
+     "start": 50.08,
+     "end": 50.54,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 50.54,
+     "end": 50.92,
+     "source": "whisper"
+    },
+    {
+     "word": "saya",
+     "start": 50.92,
+     "end": 51.12,
+     "source": "whisper"
+    },
+    {
+     "word": "cek",
+     "start": 51.12,
+     "end": 51.4,
+     "source": "whisper"
+    },
+    {
+     "word": "sekali",
+     "start": 51.4,
+     "end": 51.58,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi.",
+     "start": 51.58,
+     "end": 51.94,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 7,
+   "role": "Raka",
+   "start": 52.62,
+   "end": 57.59,
+   "text": "Nah, itu dia. Ditanya apa, jawabnya cek dulu.",
+   "words": [
+    {
+     "word": "Nah,",
+     "start": 52.62,
+     "end": 53.16,
+     "source": "gap-fill"
+    },
+    {
+     "word": "itu",
+     "start": 53.16,
+     "end": 53.44,
+     "source": "whisper"
+    },
+    {
+     "word": "dia.",
+     "start": 53.44,
+     "end": 54.0,
+     "source": "whisper"
+    },
+    {
+     "word": "Ditanya",
+     "start": 54.7,
+     "end": 55.18,
+     "source": "whisper"
+    },
+    {
+     "word": "apa,",
+     "start": 55.18,
+     "end": 55.72,
+     "source": "whisper"
+    },
+    {
+     "word": "jawabnya",
+     "start": 56.24,
+     "end": 56.78,
+     "source": "whisper"
+    },
+    {
+     "word": "cek",
+     "start": 56.78,
+     "end": 57.0,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu.",
+     "start": 57.0,
+     "end": 57.46,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 8,
+   "role": "Narasi",
+   "start": 58.14,
+   "end": 64.96,
+   "text": "Raka rekan seniorku. Presentasinya selalu paling cepat, dan suaranya paling kedengaran satu ruangan.",
+   "words": [
+    {
+     "word": "Raka",
+     "start": 58.14,
+     "end": 58.48,
+     "source": "whisper"
+    },
+    {
+     "word": "rekan",
+     "start": 58.48,
+     "end": 58.8,
+     "source": "whisper"
+    },
+    {
+     "word": "seniorku.",
+     "start": 58.8,
+     "end": 59.4,
+     "source": "whisper"
+    },
+    {
+     "word": "Presentasinya",
+     "start": 59.88,
+     "end": 60.7,
+     "source": "whisper"
+    },
+    {
+     "word": "selalu",
+     "start": 60.7,
+     "end": 61.34,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 61.34,
+     "end": 61.58,
+     "source": "whisper"
+    },
+    {
+     "word": "cepat,",
+     "start": 61.58,
+     "end": 62.0,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 62.24,
+     "end": 62.46,
+     "source": "whisper"
+    },
+    {
+     "word": "suaranya",
+     "start": 62.46,
+     "end": 63.02,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 63.02,
+     "end": 63.64,
+     "source": "whisper"
+    },
+    {
+     "word": "kedengaran",
+     "start": 63.64,
+     "end": 64.16,
+     "source": "whisper"
+    },
+    {
+     "word": "satu",
+     "start": 64.16,
+     "end": 64.36,
+     "source": "whisper"
+    },
+    {
+     "word": "ruangan.",
+     "start": 64.36,
+     "end": 64.74,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 9,
+   "role": "Raka",
+   "start": 65.51,
+   "end": 79.49,
+   "text": "Data tiga bulan terakhir jelas, Bu. Paketnya cuma 380 paket, padahal batas supaya sewanya tertutup 750 paket. Kalau diteruskan, kita cuma bayar sewa tempat.",
+   "words": [
+    {
+     "word": "Data",
+     "start": 65.52,
+     "end": 65.9,
+     "source": "whisper"
+    },
+    {
+     "word": "tiga",
+     "start": 65.9,
+     "end": 66.2,
+     "source": "whisper"
+    },
+    {
+     "word": "bulan",
+     "start": 66.2,
+     "end": 66.56,
+     "source": "whisper"
+    },
+    {
+     "word": "terakhir",
+     "start": 66.56,
+     "end": 67.18,
+     "source": "whisper"
+    },
+    {
+     "word": "jelas,",
+     "start": 67.18,
+     "end": 67.68,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu.",
+     "start": 67.92,
+     "end": 67.98,
+     "source": "whisper"
+    },
+    {
+     "word": "Paketnya",
+     "start": 68.78,
+     "end": 69.28,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 69.28,
+     "end": 69.5,
+     "source": "whisper"
+    },
+    {
+     "word": "380",
+     "start": 69.5,
+     "end": 70.62,
+     "source": "whisper"
+    },
+    {
+     "word": "paket,",
+     "start": 70.62,
+     "end": 71.24,
+     "source": "whisper"
+    },
+    {
+     "word": "padahal",
+     "start": 71.76,
+     "end": 72.38,
+     "source": "whisper"
+    },
+    {
+     "word": "batas",
+     "start": 72.74,
+     "end": 73.1,
+     "source": "whisper"
+    },
+    {
+     "word": "supaya",
+     "start": 73.1,
+     "end": 73.4,
+     "source": "whisper"
+    },
+    {
+     "word": "sewanya",
+     "start": 73.4,
+     "end": 73.82,
+     "source": "whisper"
+    },
+    {
+     "word": "tertutup",
+     "start": 73.82,
+     "end": 74.36,
+     "source": "whisper"
+    },
+    {
+     "word": "750",
+     "start": 74.36,
+     "end": 74.92,
+     "source": "whisper"
+    },
+    {
+     "word": "paket.",
+     "start": 74.92,
+     "end": 75.78,
+     "source": "whisper"
+    },
+    {
+     "word": "Kalau",
+     "start": 76.46,
+     "end": 76.82,
+     "source": "whisper"
+    },
+    {
+     "word": "diteruskan,",
+     "start": 76.82,
+     "end": 77.5,
+     "source": "whisper"
+    },
+    {
+     "word": "kita",
+     "start": 77.9,
+     "end": 78.22,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 78.22,
+     "end": 78.44,
+     "source": "whisper"
+    },
+    {
+     "word": "bayar",
+     "start": 78.44,
+     "end": 78.74,
+     "source": "whisper"
+    },
+    {
+     "word": "sewa",
+     "start": 78.74,
+     "end": 79.08,
+     "source": "whisper"
+    },
+    {
+     "word": "tempat.",
+     "start": 79.08,
+     "end": 79.46,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 10,
+   "role": "Narasi",
+   "start": 80.04,
+   "end": 84.7,
+   "text": "Agen yang dia maksud ada di kampungku. Yang jaga adikku sendiri.",
+   "words": [
+    {
+     "word": "Agen",
+     "start": 80.04,
+     "end": 80.4,
+     "source": "gap-fill"
+    },
+    {
+     "word": "yang",
+     "start": 80.4,
+     "end": 80.56,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 80.56,
+     "end": 80.72,
+     "source": "whisper"
+    },
+    {
+     "word": "maksud",
+     "start": 80.72,
+     "end": 81.18,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 81.18,
+     "end": 81.64,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 81.64,
+     "end": 81.86,
+     "source": "whisper"
+    },
+    {
+     "word": "kampungku.",
+     "start": 81.86,
+     "end": 82.4,
+     "source": "whisper"
+    },
+    {
+     "word": "Yang",
+     "start": 82.7,
+     "end": 83.16,
+     "source": "whisper"
+    },
+    {
+     "word": "jaga",
+     "start": 83.16,
+     "end": 83.66,
+     "source": "whisper"
+    },
+    {
+     "word": "adikku",
+     "start": 83.66,
+     "end": 83.94,
+     "source": "whisper"
+    },
+    {
+     "word": "sendiri.",
+     "start": 83.94,
+     "end": 84.38,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 11,
+   "role": "Narasi",
+   "start": 85.15,
+   "end": 93.96,
+   "text": "Kalau aku langsung membela, kedengarannya pasti seperti membela keluarga sendiri. Kalau aku diam saja, agen itu bisa ditutup hari Jumat.",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 85.16,
+     "end": 85.36,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 85.36,
+     "end": 85.64,
+     "source": "whisper"
+    },
+    {
+     "word": "langsung",
+     "start": 85.64,
+     "end": 85.96,
+     "source": "whisper"
+    },
+    {
+     "word": "membela,",
+     "start": 85.96,
+     "end": 86.6,
+     "source": "whisper"
+    },
+    {
+     "word": "kedengarannya",
+     "start": 87.04,
+     "end": 87.48,
+     "source": "whisper"
+    },
+    {
+     "word": "pasti",
+     "start": 87.48,
+     "end": 88.0,
+     "source": "whisper"
+    },
+    {
+     "word": "seperti",
+     "start": 88.0,
+     "end": 88.28,
+     "source": "whisper"
+    },
+    {
+     "word": "membela",
+     "start": 88.28,
+     "end": 88.76,
+     "source": "whisper"
+    },
+    {
+     "word": "keluarga",
+     "start": 88.76,
+     "end": 89.14,
+     "source": "whisper"
+    },
+    {
+     "word": "sendiri.",
+     "start": 89.14,
+     "end": 89.5,
+     "source": "whisper"
+    },
+    {
+     "word": "Kalau",
+     "start": 90.42,
+     "end": 90.62,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 90.62,
+     "end": 90.86,
+     "source": "whisper"
+    },
+    {
+     "word": "diam",
+     "start": 90.86,
+     "end": 91.04,
+     "source": "whisper"
+    },
+    {
+     "word": "saja,",
+     "start": 91.04,
+     "end": 91.5,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 92.0,
+     "end": 92.22,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 92.22,
+     "end": 92.52,
+     "source": "whisper"
+    },
+    {
+     "word": "bisa",
+     "start": 92.52,
+     "end": 92.72,
+     "source": "whisper"
+    },
+    {
+     "word": "ditutup",
+     "start": 92.72,
+     "end": 93.3,
+     "source": "whisper"
+    },
+    {
+     "word": "hari",
+     "start": 93.3,
+     "end": 93.48,
+     "source": "whisper"
+    },
+    {
+     "word": "Jumat.",
+     "start": 93.48,
+     "end": 93.84,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 12,
+   "role": "Bu Sari",
+   "start": 94.51,
+   "end": 98.76,
+   "text": "Keputusannya Jumat. Kalau ada data lain, bawa sebelum itu.",
+   "words": [
+    {
+     "word": "Keputusannya",
+     "start": 94.54,
+     "end": 95.14,
+     "source": "whisper"
+    },
+    {
+     "word": "Jumat.",
+     "start": 95.14,
+     "end": 95.68,
+     "source": "whisper"
+    },
+    {
+     "word": "Kalau",
+     "start": 96.08,
+     "end": 96.46,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 96.46,
+     "end": 96.74,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 96.74,
+     "end": 96.92,
+     "source": "whisper"
+    },
+    {
+     "word": "lain,",
+     "start": 96.92,
+     "end": 97.38,
+     "source": "whisper"
+    },
+    {
+     "word": "bawa",
+     "start": 97.72,
+     "end": 98.02,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 98.02,
+     "end": 98.4,
+     "source": "whisper"
+    },
+    {
+     "word": "itu.",
+     "start": 98.4,
+     "end": 98.68,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 13,
+   "role": "Narasi",
+   "start": 101.76,
+   "end": 107.53,
+   "text": "Aku memang dari dulu begitu. Bukan baru di kantor ini saja orang gemas menunggu aku bicara.",
+   "words": [
+    {
+     "word": "Aku",
+     "start": 101.76,
+     "end": 102.14,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 102.14,
+     "end": 102.38,
+     "source": "whisper"
+    },
+    {
+     "word": "dari",
+     "start": 102.38,
+     "end": 102.66,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu",
+     "start": 102.66,
+     "end": 103.0,
+     "source": "whisper"
+    },
+    {
+     "word": "begitu.",
+     "start": 103.0,
+     "end": 103.34,
+     "source": "whisper"
+    },
+    {
+     "word": "Bukan",
+     "start": 104.2,
+     "end": 104.48,
+     "source": "whisper"
+    },
+    {
+     "word": "baru",
+     "start": 104.48,
+     "end": 104.7,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 104.7,
+     "end": 104.84,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor",
+     "start": 104.84,
+     "end": 105.08,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 105.08,
+     "end": 105.26,
+     "source": "whisper"
+    },
+    {
+     "word": "saja",
+     "start": 105.26,
+     "end": 105.68,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 105.68,
+     "end": 105.96,
+     "source": "whisper"
+    },
+    {
+     "word": "gemas",
+     "start": 105.96,
+     "end": 106.46,
+     "source": "whisper"
+    },
+    {
+     "word": "menunggu",
+     "start": 106.46,
+     "end": 106.78,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 106.78,
+     "end": 106.96,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara.",
+     "start": 106.96,
+     "end": 107.38,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 14,
+   "role": "Narasi",
+   "start": 107.98,
+   "end": 114.18,
+   "text": "Bapakku namanya Pak Darma. Dulu beliau yang mengurus padi keluarga kami sebelum dijual ke pembeli.",
+   "words": [
+    {
+     "word": "Bapakku",
+     "start": 107.98,
+     "end": 108.56,
+     "source": "whisper"
+    },
+    {
+     "word": "namanya",
+     "start": 108.56,
+     "end": 109.02,
+     "source": "whisper"
+    },
+    {
+     "word": "Pak",
+     "start": 109.02,
+     "end": 109.22,
+     "source": "whisper"
+    },
+    {
+     "word": "Darma.",
+     "start": 109.22,
+     "end": 109.6,
+     "source": "whisper"
+    },
+    {
+     "word": "Dulu",
+     "start": 110.26,
+     "end": 110.66,
+     "source": "whisper"
+    },
+    {
+     "word": "beliau",
+     "start": 110.66,
+     "end": 111.08,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 111.08,
+     "end": 111.28,
+     "source": "whisper"
+    },
+    {
+     "word": "mengurus",
+     "start": 111.28,
+     "end": 111.64,
+     "source": "whisper"
+    },
+    {
+     "word": "padi",
+     "start": 111.64,
+     "end": 111.94,
+     "source": "whisper"
+    },
+    {
+     "word": "keluarga",
+     "start": 111.94,
+     "end": 112.3,
+     "source": "whisper"
+    },
+    {
+     "word": "kami",
+     "start": 112.3,
+     "end": 112.64,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 112.64,
+     "end": 113.14,
+     "source": "whisper"
+    },
+    {
+     "word": "dijual",
+     "start": 113.14,
+     "end": 113.52,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 113.52,
+     "end": 113.68,
+     "source": "whisper"
+    },
+    {
+     "word": "pembeli.",
+     "start": 113.68,
+     "end": 114.1,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 15,
+   "role": "Pak Darma",
+   "start": 114.73,
+   "end": 120.87,
+   "text": "Dontol, hitung karungnya sekali lagi. Yang ini mau dibawa pembeli sore nanti.",
+   "words": [
+    {
+     "word": "Dontol,",
+     "start": 114.73,
+     "end": 116.06,
+     "source": "gap-fill"
+    },
+    {
+     "word": "hitung",
+     "start": 116.06,
+     "end": 116.42,
+     "source": "whisper"
+    },
+    {
+     "word": "karungnya",
+     "start": 116.42,
+     "end": 116.86,
+     "source": "whisper"
+    },
+    {
+     "word": "sekali",
+     "start": 116.86,
+     "end": 117.06,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi.",
+     "start": 117.06,
+     "end": 117.48,
+     "source": "whisper"
+    },
+    {
+     "word": "Yang",
+     "start": 118.22,
+     "end": 118.5,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 118.5,
+     "end": 118.86,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 118.86,
+     "end": 119.28,
+     "source": "whisper"
+    },
+    {
+     "word": "dibawa",
+     "start": 119.28,
+     "end": 119.62,
+     "source": "whisper"
+    },
+    {
+     "word": "pembeli",
+     "start": 119.62,
+     "end": 120.14,
+     "source": "whisper"
+    },
+    {
+     "word": "sore",
+     "start": 120.14,
+     "end": 120.32,
+     "source": "whisper"
+    },
+    {
+     "word": "nanti.",
+     "start": 120.32,
+     "end": 120.76,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 16,
+   "role": "Narasi",
+   "start": 121.42,
+   "end": 129.22,
+   "text": "Aku menghitung pelan-pelan sambil menunjuk satu-satu. Di tengah jalan aku berhenti, lalu mulai lagi dari awal.",
+   "words": [
+    {
+     "word": "Aku",
+     "start": 121.42,
+     "end": 121.72,
+     "source": "whisper"
+    },
+    {
+     "word": "menghitung",
+     "start": 121.72,
+     "end": 122.35,
+     "source": "gap-fill"
+    },
+    {
+     "word": "pelan-pelan",
+     "start": 122.35,
+     "end": 122.98,
+     "source": "gap-fill"
+    },
+    {
+     "word": "sambil",
+     "start": 122.98,
+     "end": 123.54,
+     "source": "whisper"
+    },
+    {
+     "word": "menunjuk",
+     "start": 123.54,
+     "end": 123.94,
+     "source": "whisper"
+    },
+    {
+     "word": "satu-satu.",
+     "start": 123.94,
+     "end": 125.48,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Di",
+     "start": 125.48,
+     "end": 125.66,
+     "source": "whisper"
+    },
+    {
+     "word": "tengah",
+     "start": 125.66,
+     "end": 125.88,
+     "source": "whisper"
+    },
+    {
+     "word": "jalan",
+     "start": 125.88,
+     "end": 126.2,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 126.2,
+     "end": 126.56,
+     "source": "whisper"
+    },
+    {
+     "word": "berhenti,",
+     "start": 126.56,
+     "end": 126.94,
+     "source": "whisper"
+    },
+    {
+     "word": "lalu",
+     "start": 127.5,
+     "end": 127.84,
+     "source": "whisper"
+    },
+    {
+     "word": "mulai",
+     "start": 127.84,
+     "end": 128.34,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi",
+     "start": 128.34,
+     "end": 128.62,
+     "source": "whisper"
+    },
+    {
+     "word": "dari",
+     "start": 128.62,
+     "end": 128.8,
+     "source": "whisper"
+    },
+    {
+     "word": "awal.",
+     "start": 128.8,
+     "end": 129.18,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 17,
+   "role": "Anak-anak",
+   "start": 129.77,
+   "end": 131.18,
+   "text": "Lama banget, sih!",
+   "words": [
+    {
+     "word": "Lama",
+     "start": 129.77,
+     "end": 130.1,
+     "source": "whisper"
+    },
+    {
+     "word": "banget,",
+     "start": 130.1,
+     "end": 130.68,
+     "source": "whisper"
+    },
+    {
+     "word": "sih!",
+     "start": 130.68,
+     "end": 131.02,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 18,
+   "role": "Narasi",
+   "start": 131.73,
+   "end": 136.73,
+   "text": "Ibuku, Bu Lastri, yang biasanya paling cepat membela aku kalau sudah begitu.",
+   "words": [
+    {
+     "word": "Ibuku,",
+     "start": 131.73,
+     "end": 132.22,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu",
+     "start": 132.22,
+     "end": 133.03,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Lastri,",
+     "start": 133.03,
+     "end": 133.84,
+     "source": "gap-fill"
+    },
+    {
+     "word": "yang",
+     "start": 133.84,
+     "end": 133.92,
+     "source": "whisper"
+    },
+    {
+     "word": "biasanya",
+     "start": 133.92,
+     "end": 134.32,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 134.32,
+     "end": 134.56,
+     "source": "whisper"
+    },
+    {
+     "word": "cepat",
+     "start": 134.56,
+     "end": 135.08,
+     "source": "whisper"
+    },
+    {
+     "word": "membela",
+     "start": 135.08,
+     "end": 135.38,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 135.38,
+     "end": 135.7,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 135.7,
+     "end": 135.88,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 135.88,
+     "end": 136.12,
+     "source": "whisper"
+    },
+    {
+     "word": "begitu.",
+     "start": 136.12,
+     "end": 136.36,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 19,
+   "role": "Bu Lastri",
+   "start": 137.28,
+   "end": 142.1,
+   "text": "Biarin dia hitung. Salah hitung lebih repot daripada lama sedikit.",
+   "words": [
+    {
+     "word": "Biarin",
+     "start": 137.28,
+     "end": 137.78,
+     "source": "gap-fill"
+    },
+    {
+     "word": "dia",
+     "start": 137.78,
+     "end": 137.92,
+     "source": "whisper"
+    },
+    {
+     "word": "hitung.",
+     "start": 137.92,
+     "end": 138.48,
+     "source": "whisper"
+    },
+    {
+     "word": "Salah",
+     "start": 139.02,
+     "end": 139.44,
+     "source": "whisper"
+    },
+    {
+     "word": "hitung",
+     "start": 139.44,
+     "end": 139.76,
+     "source": "whisper"
+    },
+    {
+     "word": "lebih",
+     "start": 139.76,
+     "end": 139.96,
+     "source": "whisper"
+    },
+    {
+     "word": "repot",
+     "start": 139.96,
+     "end": 140.58,
+     "source": "whisper"
+    },
+    {
+     "word": "daripada",
+     "start": 140.58,
+     "end": 141.02,
+     "source": "whisper"
+    },
+    {
+     "word": "lama",
+     "start": 141.02,
+     "end": 141.34,
+     "source": "whisper"
+    },
+    {
+     "word": "sedikit.",
+     "start": 141.34,
+     "end": 141.72,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 20,
+   "role": "Narasi",
+   "start": 142.65,
+   "end": 149.84,
+   "text": "Hasil hitunganku sama dengan hitungan Bapak. Tidak ada yang istimewa, cuma aku tidak mau menyebut angka sebelum yakin.",
+   "words": [
+    {
+     "word": "Hasil",
+     "start": 142.66,
+     "end": 143.02,
+     "source": "whisper"
+    },
+    {
+     "word": "hitunganku",
+     "start": 143.02,
+     "end": 143.68,
+     "source": "whisper"
+    },
+    {
+     "word": "sama",
+     "start": 143.68,
+     "end": 143.96,
+     "source": "whisper"
+    },
+    {
+     "word": "dengan",
+     "start": 143.96,
+     "end": 144.24,
+     "source": "whisper"
+    },
+    {
+     "word": "hitungan",
+     "start": 144.24,
+     "end": 144.62,
+     "source": "whisper"
+    },
+    {
+     "word": "Bapak.",
+     "start": 144.62,
+     "end": 145.1,
+     "source": "whisper"
+    },
+    {
+     "word": "Tidak",
+     "start": 145.54,
+     "end": 145.9,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 145.9,
+     "end": 146.06,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 146.06,
+     "end": 146.22,
+     "source": "whisper"
+    },
+    {
+     "word": "istimewa,",
+     "start": 146.22,
+     "end": 146.8,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 147.26,
+     "end": 147.46,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 147.46,
+     "end": 147.66,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 147.66,
+     "end": 147.84,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 147.84,
+     "end": 148.1,
+     "source": "whisper"
+    },
+    {
+     "word": "menyebut",
+     "start": 148.1,
+     "end": 148.4,
+     "source": "whisper"
+    },
+    {
+     "word": "angka",
+     "start": 148.4,
+     "end": 148.9,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 148.9,
+     "end": 149.24,
+     "source": "whisper"
+    },
+    {
+     "word": "yakin.",
+     "start": 149.24,
+     "end": 149.68,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 21,
+   "role": "Pak Darma",
+   "start": 150.39,
+   "end": 156.13,
+   "text": "Kalau kepala lagi penuh, tulis dulu di sini. Nanti mulutmu menyusul.",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 150.42,
+     "end": 150.64,
+     "source": "whisper"
+    },
+    {
+     "word": "kepala",
+     "start": 150.64,
+     "end": 151.02,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi",
+     "start": 151.02,
+     "end": 151.28,
+     "source": "whisper"
+    },
+    {
+     "word": "penuh,",
+     "start": 151.28,
+     "end": 151.78,
+     "source": "whisper"
+    },
+    {
+     "word": "tulis",
+     "start": 152.36,
+     "end": 152.66,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu",
+     "start": 152.66,
+     "end": 152.86,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 152.86,
+     "end": 153.42,
+     "source": "gap-fill"
+    },
+    {
+     "word": "sini.",
+     "start": 153.42,
+     "end": 153.98,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Nanti",
+     "start": 153.98,
+     "end": 154.6,
+     "source": "whisper"
+    },
+    {
+     "word": "mulutmu",
+     "start": 154.6,
+     "end": 155.54,
+     "source": "whisper"
+    },
+    {
+     "word": "menyusul.",
+     "start": 155.54,
+     "end": 156.06,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 22,
+   "role": "Narasi",
+   "start": 156.68,
+   "end": 165.57,
+   "text": "Buku kecil itu sudah ganti berkali-kali sejak hari itu. Kebiasaannya yang tidak ganti. Aku menulis dulu, baru berani bicara.",
+   "words": [
+    {
+     "word": "Buku",
+     "start": 156.68,
+     "end": 156.94,
+     "source": "whisper"
+    },
+    {
+     "word": "kecil",
+     "start": 156.94,
+     "end": 157.3,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 157.3,
+     "end": 157.6,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 157.6,
+     "end": 157.88,
+     "source": "whisper"
+    },
+    {
+     "word": "ganti",
+     "start": 157.88,
+     "end": 158.42,
+     "source": "whisper"
+    },
+    {
+     "word": "berkali-kali",
+     "start": 158.42,
+     "end": 159.22,
+     "source": "gap-fill"
+    },
+    {
+     "word": "sejak",
+     "start": 159.22,
+     "end": 159.6,
+     "source": "whisper"
+    },
+    {
+     "word": "hari",
+     "start": 159.6,
+     "end": 159.78,
+     "source": "whisper"
+    },
+    {
+     "word": "itu.",
+     "start": 159.78,
+     "end": 160.06,
+     "source": "whisper"
+    },
+    {
+     "word": "Kebiasaannya",
+     "start": 160.62,
+     "end": 161.36,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 161.36,
+     "end": 161.56,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 161.56,
+     "end": 161.76,
+     "source": "whisper"
+    },
+    {
+     "word": "ganti.",
+     "start": 161.76,
+     "end": 162.36,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 162.96,
+     "end": 163.3,
+     "source": "whisper"
+    },
+    {
+     "word": "menulis",
+     "start": 163.3,
+     "end": 163.66,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu,",
+     "start": 163.66,
+     "end": 164.02,
+     "source": "whisper"
+    },
+    {
+     "word": "baru",
+     "start": 164.48,
+     "end": 164.76,
+     "source": "whisper"
+    },
+    {
+     "word": "berani",
+     "start": 164.76,
+     "end": 165.02,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara.",
+     "start": 165.02,
+     "end": 165.42,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 23,
+   "role": "Narasi",
+   "start": 170.57,
+   "end": 179.46,
+   "text": "Senin sore aku pulang ke kampung. Di jalan, kalimat Raka muter terus di kepalaku, padahal aku sudah hafal bunyinya.",
+   "words": [
+    {
+     "word": "Senin",
+     "start": 170.57,
+     "end": 170.92,
+     "source": "gap-fill"
+    },
+    {
+     "word": "sore",
+     "start": 170.92,
+     "end": 171.14,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 171.5,
+     "end": 171.82,
+     "source": "whisper"
+    },
+    {
+     "word": "pulang",
+     "start": 171.82,
+     "end": 172.16,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 172.16,
+     "end": 172.28,
+     "source": "whisper"
+    },
+    {
+     "word": "kampung.",
+     "start": 172.28,
+     "end": 172.7,
+     "source": "whisper"
+    },
+    {
+     "word": "Di",
+     "start": 173.3,
+     "end": 173.56,
+     "source": "whisper"
+    },
+    {
+     "word": "jalan,",
+     "start": 173.56,
+     "end": 173.94,
+     "source": "whisper"
+    },
+    {
+     "word": "kalimat",
+     "start": 174.3,
+     "end": 174.56,
+     "source": "whisper"
+    },
+    {
+     "word": "Raka",
+     "start": 174.56,
+     "end": 174.92,
+     "source": "whisper"
+    },
+    {
+     "word": "muter",
+     "start": 174.92,
+     "end": 175.46,
+     "source": "whisper"
+    },
+    {
+     "word": "terus",
+     "start": 175.46,
+     "end": 175.86,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 175.86,
+     "end": 176.1,
+     "source": "whisper"
+    },
+    {
+     "word": "kepalaku,",
+     "start": 176.1,
+     "end": 177.14,
+     "source": "gap-fill"
+    },
+    {
+     "word": "padahal",
+     "start": 177.14,
+     "end": 177.78,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 177.78,
+     "end": 178.06,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 178.06,
+     "end": 178.28,
+     "source": "whisper"
+    },
+    {
+     "word": "hafal",
+     "start": 178.28,
+     "end": 178.72,
+     "source": "whisper"
+    },
+    {
+     "word": "bunyinya.",
+     "start": 178.72,
+     "end": 179.08,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 24,
+   "role": "Narasi",
+   "start": 179.91,
+   "end": 190.02,
+   "text": "Dimas itu adikku yang jaga agen pengiriman di kampung. Aku anak pertama dari empat bersaudara, dan Dimas yang paling sering meneleponku kalau ada urusan kampung.",
+   "words": [
+    {
+     "word": "Dimas",
+     "start": 179.94,
+     "end": 180.28,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 180.28,
+     "end": 180.66,
+     "source": "whisper"
+    },
+    {
+     "word": "adikku",
+     "start": 180.66,
+     "end": 181.26,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 181.26,
+     "end": 181.5,
+     "source": "whisper"
+    },
+    {
+     "word": "jaga",
+     "start": 181.5,
+     "end": 181.78,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 181.78,
+     "end": 182.02,
+     "source": "whisper"
+    },
+    {
+     "word": "pengiriman",
+     "start": 182.02,
+     "end": 182.48,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 182.48,
+     "end": 182.6,
+     "source": "whisper"
+    },
+    {
+     "word": "kampung.",
+     "start": 182.6,
+     "end": 183.08,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 183.72,
+     "end": 184.0,
+     "source": "whisper"
+    },
+    {
+     "word": "anak",
+     "start": 184.0,
+     "end": 184.18,
+     "source": "whisper"
+    },
+    {
+     "word": "pertama",
+     "start": 184.18,
+     "end": 184.66,
+     "source": "whisper"
+    },
+    {
+     "word": "dari",
+     "start": 184.66,
+     "end": 184.96,
+     "source": "whisper"
+    },
+    {
+     "word": "empat",
+     "start": 184.96,
+     "end": 185.32,
+     "source": "whisper"
+    },
+    {
+     "word": "bersaudara,",
+     "start": 185.32,
+     "end": 185.88,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 186.32,
+     "end": 186.5,
+     "source": "whisper"
+    },
+    {
+     "word": "Dimas",
+     "start": 186.5,
+     "end": 186.96,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 186.96,
+     "end": 187.12,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 187.12,
+     "end": 187.56,
+     "source": "whisper"
+    },
+    {
+     "word": "sering",
+     "start": 187.56,
+     "end": 187.88,
+     "source": "whisper"
+    },
+    {
+     "word": "meneleponku",
+     "start": 187.88,
+     "end": 188.58,
+     "source": "gap-fill"
+    },
+    {
+     "word": "kalau",
+     "start": 188.58,
+     "end": 188.84,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 188.84,
+     "end": 189.06,
+     "source": "whisper"
+    },
+    {
+     "word": "urusan",
+     "start": 189.06,
+     "end": 189.32,
+     "source": "whisper"
+    },
+    {
+     "word": "kampung.",
+     "start": 189.32,
+     "end": 189.86,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 25,
+   "role": "Narasi",
+   "start": 190.47,
+   "end": 201.75,
+   "text": "Sebagai anak pertama, aku yang biasanya disuruh jadi contoh buat adik-adikku. Masalahnya, contoh yang dicap paling bodoh di kantor itu rasanya tidak meyakinkan buat siapa-siapa.",
+   "words": [
+    {
+     "word": "Sebagai",
+     "start": 190.48,
+     "end": 190.86,
+     "source": "whisper"
+    },
+    {
+     "word": "anak",
+     "start": 190.86,
+     "end": 191.06,
+     "source": "whisper"
+    },
+    {
+     "word": "pertama,",
+     "start": 191.06,
+     "end": 191.58,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 192.1,
+     "end": 192.42,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 192.42,
+     "end": 192.58,
+     "source": "whisper"
+    },
+    {
+     "word": "biasanya",
+     "start": 192.58,
+     "end": 192.94,
+     "source": "whisper"
+    },
+    {
+     "word": "disuruh",
+     "start": 192.94,
+     "end": 193.32,
+     "source": "whisper"
+    },
+    {
+     "word": "jadi",
+     "start": 193.32,
+     "end": 193.52,
+     "source": "whisper"
+    },
+    {
+     "word": "contoh",
+     "start": 193.52,
+     "end": 194.04,
+     "source": "whisper"
+    },
+    {
+     "word": "buat",
+     "start": 194.04,
+     "end": 194.24,
+     "source": "whisper"
+    },
+    {
+     "word": "adik-adikku.",
+     "start": 194.24,
+     "end": 195.64,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Masalahnya,",
+     "start": 195.64,
+     "end": 196.32,
+     "source": "whisper"
+    },
+    {
+     "word": "contoh",
+     "start": 196.66,
+     "end": 197.06,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 197.06,
+     "end": 197.24,
+     "source": "whisper"
+    },
+    {
+     "word": "dicap",
+     "start": 197.24,
+     "end": 197.58,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 197.58,
+     "end": 197.84,
+     "source": "whisper"
+    },
+    {
+     "word": "bodoh",
+     "start": 197.84,
+     "end": 198.4,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 198.4,
+     "end": 198.54,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor",
+     "start": 198.54,
+     "end": 198.84,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 198.84,
+     "end": 199.16,
+     "source": "whisper"
+    },
+    {
+     "word": "rasanya",
+     "start": 199.16,
+     "end": 199.84,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 199.84,
+     "end": 200.06,
+     "source": "whisper"
+    },
+    {
+     "word": "meyakinkan",
+     "start": 200.06,
+     "end": 200.74,
+     "source": "whisper"
+    },
+    {
+     "word": "buat",
+     "start": 200.74,
+     "end": 200.94,
+     "source": "whisper"
+    },
+    {
+     "word": "siapa-siapa.",
+     "start": 200.94,
+     "end": 201.75,
+     "source": "gap-fill"
+    }
+   ]
+  },
+  {
+   "idx": 26,
+   "role": "Dimas",
+   "start": 202.3,
+   "end": 206.25,
+   "text": "Tadi di telepon Abang bilang kantor mau nutup agen. Beneran, Bang?",
+   "words": [
+    {
+     "word": "Tadi",
+     "start": 202.3,
+     "end": 202.52,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 202.52,
+     "end": 202.68,
+     "source": "whisper"
+    },
+    {
+     "word": "telepon",
+     "start": 202.68,
+     "end": 202.96,
+     "source": "whisper"
+    },
+    {
+     "word": "Abang",
+     "start": 203.42,
+     "end": 203.74,
+     "source": "whisper"
+    },
+    {
+     "word": "bilang",
+     "start": 203.74,
+     "end": 203.98,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor",
+     "start": 203.98,
+     "end": 204.42,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 204.42,
+     "end": 204.54,
+     "source": "whisper"
+    },
+    {
+     "word": "nutup",
+     "start": 204.54,
+     "end": 204.78,
+     "source": "whisper"
+    },
+    {
+     "word": "agen.",
+     "start": 204.78,
+     "end": 205.1,
+     "source": "whisper"
+    },
+    {
+     "word": "Beneran,",
+     "start": 205.64,
+     "end": 206.06,
+     "source": "whisper"
+    },
+    {
+     "word": "Bang?",
+     "start": 206.06,
+     "end": 206.18,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 27,
+   "role": "Dontol",
+   "start": 206.8,
+   "end": 211.95,
+   "text": "Belum diputuskan. Raka usul ditutup, Bu Sari minta data lain sebelum Jumat.",
+   "words": [
+    {
+     "word": "Belum",
+     "start": 206.8,
+     "end": 207.18,
+     "source": "whisper"
+    },
+    {
+     "word": "diputuskan.",
+     "start": 207.18,
+     "end": 207.86,
+     "source": "whisper"
+    },
+    {
+     "word": "Raka",
+     "start": 208.52,
+     "end": 208.82,
+     "source": "whisper"
+    },
+    {
+     "word": "usul",
+     "start": 208.82,
+     "end": 209.1,
+     "source": "whisper"
+    },
+    {
+     "word": "ditutup,",
+     "start": 209.1,
+     "end": 209.64,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu",
+     "start": 209.64,
+     "end": 210.03,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Sari",
+     "start": 210.03,
+     "end": 210.42,
+     "source": "gap-fill"
+    },
+    {
+     "word": "minta",
+     "start": 210.42,
+     "end": 210.66,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 210.66,
+     "end": 210.84,
+     "source": "whisper"
+    },
+    {
+     "word": "lain",
+     "start": 210.84,
+     "end": 211.18,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 211.18,
+     "end": 211.56,
+     "source": "whisper"
+    },
+    {
+     "word": "Jumat.",
+     "start": 211.56,
+     "end": 211.9,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 28,
+   "role": "Dimas",
+   "start": 212.5,
+   "end": 217.46,
+   "text": "Kalau tutup, warga sini kirim paket harus ke kecamatan sebelah. Jauh, Bang.",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 212.5,
+     "end": 212.7,
+     "source": "whisper"
+    },
+    {
+     "word": "tutup,",
+     "start": 212.7,
+     "end": 213.28,
+     "source": "whisper"
+    },
+    {
+     "word": "warga",
+     "start": 213.68,
+     "end": 214.02,
+     "source": "whisper"
+    },
+    {
+     "word": "sini",
+     "start": 214.02,
+     "end": 214.26,
+     "source": "whisper"
+    },
+    {
+     "word": "kirim",
+     "start": 214.26,
+     "end": 214.56,
+     "source": "whisper"
+    },
+    {
+     "word": "paket",
+     "start": 214.56,
+     "end": 214.86,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 214.86,
+     "end": 215.04,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 215.04,
+     "end": 215.33,
+     "source": "gap-fill"
+    },
+    {
+     "word": "kecamatan",
+     "start": 215.33,
+     "end": 215.62,
+     "source": "gap-fill"
+    },
+    {
+     "word": "sebelah.",
+     "start": 215.62,
+     "end": 216.3,
+     "source": "whisper"
+    },
+    {
+     "word": "Jauh,",
+     "start": 216.76,
+     "end": 217.16,
+     "source": "whisper"
+    },
+    {
+     "word": "Bang.",
+     "start": 217.16,
+     "end": 217.36,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 29,
+   "role": "Bu Lastri",
+   "start": 218.01,
+   "end": 224.55,
+   "text": "Kamu jangan asal membela cuma karena itu adikmu. Nanti orang kantor makin tidak percaya sama kamu.",
+   "words": [
+    {
+     "word": "Kamu",
+     "start": 218.01,
+     "end": 218.38,
+     "source": "whisper"
+    },
+    {
+     "word": "jangan",
+     "start": 218.38,
+     "end": 218.62,
+     "source": "whisper"
+    },
+    {
+     "word": "asal",
+     "start": 218.62,
+     "end": 218.96,
+     "source": "whisper"
+    },
+    {
+     "word": "membela",
+     "start": 218.96,
+     "end": 219.58,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 219.84,
+     "end": 220.04,
+     "source": "whisper"
+    },
+    {
+     "word": "karena",
+     "start": 220.04,
+     "end": 220.28,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 220.28,
+     "end": 220.52,
+     "source": "whisper"
+    },
+    {
+     "word": "adikmu.",
+     "start": 220.52,
+     "end": 221.12,
+     "source": "whisper"
+    },
+    {
+     "word": "Nanti",
+     "start": 221.72,
+     "end": 222.16,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 222.16,
+     "end": 222.38,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor",
+     "start": 222.38,
+     "end": 222.8,
+     "source": "whisper"
+    },
+    {
+     "word": "makin",
+     "start": 222.8,
+     "end": 223.06,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 223.06,
+     "end": 223.22,
+     "source": "whisper"
+    },
+    {
+     "word": "percaya",
+     "start": 223.22,
+     "end": 223.72,
+     "source": "whisper"
+    },
+    {
+     "word": "sama",
+     "start": 223.72,
+     "end": 223.96,
+     "source": "whisper"
+    },
+    {
+     "word": "kamu.",
+     "start": 223.96,
+     "end": 224.34,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 30,
+   "role": "Dontol",
+   "start": 225.1,
+   "end": 229.85,
+   "text": "Itu yang aku pikirkan dari tadi, Bu. Aku takut kedengaran membela keluarga.",
+   "words": [
+    {
+     "word": "Itu",
+     "start": 225.1,
+     "end": 225.32,
+     "source": "gap-fill"
+    },
+    {
+     "word": "yang",
+     "start": 225.32,
+     "end": 225.5,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 225.5,
+     "end": 225.7,
+     "source": "whisper"
+    },
+    {
+     "word": "pikirkan",
+     "start": 225.7,
+     "end": 226.14,
+     "source": "whisper"
+    },
+    {
+     "word": "dari",
+     "start": 226.14,
+     "end": 226.32,
+     "source": "whisper"
+    },
+    {
+     "word": "tadi,",
+     "start": 226.32,
+     "end": 226.68,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu.",
+     "start": 226.8,
+     "end": 226.92,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 227.64,
+     "end": 227.9,
+     "source": "whisper"
+    },
+    {
+     "word": "takut",
+     "start": 227.9,
+     "end": 228.2,
+     "source": "whisper"
+    },
+    {
+     "word": "kedengaran",
+     "start": 228.2,
+     "end": 228.6,
+     "source": "whisper"
+    },
+    {
+     "word": "membela",
+     "start": 228.6,
+     "end": 229.06,
+     "source": "whisper"
+    },
+    {
+     "word": "keluarga.",
+     "start": 229.06,
+     "end": 229.68,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 31,
+   "role": "Pak Darma",
+   "start": 230.4,
+   "end": 237.23,
+   "text": "Kalau memang datanya salah, tunjukkan salahnya di mana. Kalau datanya benar, ya sudah, terima.",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 230.4,
+     "end": 230.62,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 230.62,
+     "end": 230.88,
+     "source": "whisper"
+    },
+    {
+     "word": "datanya",
+     "start": 230.88,
+     "end": 231.24,
+     "source": "whisper"
+    },
+    {
+     "word": "salah,",
+     "start": 231.24,
+     "end": 231.68,
+     "source": "whisper"
+    },
+    {
+     "word": "tunjukkan",
+     "start": 232.34,
+     "end": 232.94,
+     "source": "whisper"
+    },
+    {
+     "word": "salahnya",
+     "start": 232.94,
+     "end": 233.34,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 233.34,
+     "end": 233.88,
+     "source": "gap-fill"
+    },
+    {
+     "word": "mana.",
+     "start": 233.88,
+     "end": 234.42,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Kalau",
+     "start": 234.42,
+     "end": 234.86,
+     "source": "whisper"
+    },
+    {
+     "word": "datanya",
+     "start": 234.86,
+     "end": 235.16,
+     "source": "whisper"
+    },
+    {
+     "word": "benar,",
+     "start": 235.16,
+     "end": 235.6,
+     "source": "whisper"
+    },
+    {
+     "word": "ya",
+     "start": 235.9,
+     "end": 235.96,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah,",
+     "start": 235.96,
+     "end": 236.24,
+     "source": "whisper"
+    },
+    {
+     "word": "terima.",
+     "start": 236.8,
+     "end": 237.08,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 32,
+   "role": "Narasi",
+   "start": 237.78,
+   "end": 245.63,
+   "text": "Bapak ngomongnya gampang. Aku yang nanti harus berdiri di depan orang-orang yang sudah menganggap aku paling bodoh di ruangan itu.",
+   "words": [
+    {
+     "word": "Bapak",
+     "start": 237.78,
+     "end": 238.18,
+     "source": "whisper"
+    },
+    {
+     "word": "ngomongnya",
+     "start": 238.18,
+     "end": 238.64,
+     "source": "whisper"
+    },
+    {
+     "word": "gampang.",
+     "start": 238.64,
+     "end": 239.28,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 239.92,
+     "end": 240.3,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 240.3,
+     "end": 240.46,
+     "source": "whisper"
+    },
+    {
+     "word": "nanti",
+     "start": 240.46,
+     "end": 240.66,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 240.66,
+     "end": 240.86,
+     "source": "whisper"
+    },
+    {
+     "word": "berdiri",
+     "start": 240.86,
+     "end": 241.44,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 241.44,
+     "end": 241.6,
+     "source": "whisper"
+    },
+    {
+     "word": "depan",
+     "start": 241.6,
+     "end": 241.82,
+     "source": "whisper"
+    },
+    {
+     "word": "orang-orang",
+     "start": 241.82,
+     "end": 242.4,
+     "source": "gap-fill"
+    },
+    {
+     "word": "yang",
+     "start": 242.4,
+     "end": 242.62,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 242.62,
+     "end": 243.02,
+     "source": "whisper"
+    },
+    {
+     "word": "menganggap",
+     "start": 243.02,
+     "end": 243.52,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 243.52,
+     "end": 243.76,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 243.76,
+     "end": 244.2,
+     "source": "whisper"
+    },
+    {
+     "word": "bodoh",
+     "start": 244.2,
+     "end": 244.8,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 244.8,
+     "end": 244.94,
+     "source": "whisper"
+    },
+    {
+     "word": "ruangan",
+     "start": 244.94,
+     "end": 245.16,
+     "source": "whisper"
+    },
+    {
+     "word": "itu.",
+     "start": 245.16,
+     "end": 245.46,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 33,
+   "role": "Dimas",
+   "start": 246.18,
+   "end": 253.72,
+   "text": "Padahal sejak pindah ke sebelah balai desa sebulan lalu, antrean sore makin panjang. Kode agennya juga ganti waktu itu, Bang.",
+   "words": [
+    {
+     "word": "Padahal",
+     "start": 246.18,
+     "end": 246.72,
+     "source": "whisper"
+    },
+    {
+     "word": "sejak",
+     "start": 246.9,
+     "end": 247.24,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah",
+     "start": 247.24,
+     "end": 247.54,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 247.54,
+     "end": 247.64,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelah",
+     "start": 247.64,
+     "end": 247.92,
+     "source": "whisper"
+    },
+    {
+     "word": "balai",
+     "start": 247.92,
+     "end": 248.18,
+     "source": "whisper"
+    },
+    {
+     "word": "desa",
+     "start": 248.18,
+     "end": 248.44,
+     "source": "whisper"
+    },
+    {
+     "word": "sebulan",
+     "start": 248.44,
+     "end": 248.82,
+     "source": "whisper"
+    },
+    {
+     "word": "lalu,",
+     "start": 248.82,
+     "end": 249.22,
+     "source": "whisper"
+    },
+    {
+     "word": "antrean",
+     "start": 249.6,
+     "end": 249.94,
+     "source": "whisper"
+    },
+    {
+     "word": "sore",
+     "start": 249.94,
+     "end": 250.12,
+     "source": "whisper"
+    },
+    {
+     "word": "makin",
+     "start": 250.12,
+     "end": 250.44,
+     "source": "whisper"
+    },
+    {
+     "word": "panjang.",
+     "start": 250.44,
+     "end": 251.0,
+     "source": "whisper"
+    },
+    {
+     "word": "Kode",
+     "start": 251.66,
+     "end": 252.0,
+     "source": "whisper"
+    },
+    {
+     "word": "agennya",
+     "start": 252.0,
+     "end": 252.4,
+     "source": "whisper"
+    },
+    {
+     "word": "juga",
+     "start": 252.4,
+     "end": 252.6,
+     "source": "whisper"
+    },
+    {
+     "word": "ganti",
+     "start": 252.6,
+     "end": 253.04,
+     "source": "whisper"
+    },
+    {
+     "word": "waktu",
+     "start": 253.04,
+     "end": 253.28,
+     "source": "whisper"
+    },
+    {
+     "word": "itu,",
+     "start": 253.28,
+     "end": 253.46,
+     "source": "whisper"
+    },
+    {
+     "word": "Bang.",
+     "start": 253.56,
+     "end": 253.64,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 34,
+   "role": "Dontol",
+   "start": 254.27,
+   "end": 256.66,
+   "text": "Kode lamanya masih dipakai buat apa?",
+   "words": [
+    {
+     "word": "Kode",
+     "start": 254.27,
+     "end": 254.52,
+     "source": "gap-fill"
+    },
+    {
+     "word": "lamanya",
+     "start": 254.52,
+     "end": 255.04,
+     "source": "whisper"
+    },
+    {
+     "word": "masih",
+     "start": 255.04,
+     "end": 255.52,
+     "source": "whisper"
+    },
+    {
+     "word": "dipakai",
+     "start": 255.52,
+     "end": 255.92,
+     "source": "whisper"
+    },
+    {
+     "word": "buat",
+     "start": 255.92,
+     "end": 256.08,
+     "source": "whisper"
+    },
+    {
+     "word": "apa?",
+     "start": 256.08,
+     "end": 256.5,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 35,
+   "role": "Dimas",
+   "start": 257.21,
+   "end": 262.2,
+   "text": "Aku tidak tahu. Di buku tulisanku, kiriman sebelum pindah masih pakai kode lama.",
+   "words": [
+    {
+     "word": "Aku",
+     "start": 257.21,
+     "end": 257.46,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 257.46,
+     "end": 257.64,
+     "source": "whisper"
+    },
+    {
+     "word": "tahu.",
+     "start": 257.64,
+     "end": 258.12,
+     "source": "whisper"
+    },
+    {
+     "word": "Di",
+     "start": 258.8,
+     "end": 259.0,
+     "source": "whisper"
+    },
+    {
+     "word": "buku",
+     "start": 259.0,
+     "end": 259.16,
+     "source": "whisper"
+    },
+    {
+     "word": "tulisanku,",
+     "start": 259.16,
+     "end": 260.38,
+     "source": "gap-fill"
+    },
+    {
+     "word": "kiriman",
+     "start": 260.38,
+     "end": 260.54,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 260.54,
+     "end": 260.86,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah",
+     "start": 260.86,
+     "end": 261.14,
+     "source": "whisper"
+    },
+    {
+     "word": "masih",
+     "start": 261.14,
+     "end": 261.34,
+     "source": "whisper"
+    },
+    {
+     "word": "pakai",
+     "start": 261.34,
+     "end": 261.54,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 261.54,
+     "end": 261.72,
+     "source": "whisper"
+    },
+    {
+     "word": "lama.",
+     "start": 261.72,
+     "end": 262.1,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 36,
+   "role": "Narasi",
+   "start": 262.75,
+   "end": 271.66,
+   "text": "Malam itu aku belum berani berharap apa-apa. Tapi untuk pertama kalinya sejak rapat pagi, ada yang bisa kucek, bukan cuma kurasakan.",
+   "words": [
+    {
+     "word": "Malam",
+     "start": 262.78,
+     "end": 263.06,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 263.06,
+     "end": 263.42,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 263.42,
+     "end": 264.0,
+     "source": "whisper"
+    },
+    {
+     "word": "belum",
+     "start": 264.0,
+     "end": 264.2,
+     "source": "whisper"
+    },
+    {
+     "word": "berani",
+     "start": 264.2,
+     "end": 264.64,
+     "source": "whisper"
+    },
+    {
+     "word": "berharap",
+     "start": 264.64,
+     "end": 265.04,
+     "source": "whisper"
+    },
+    {
+     "word": "apa-apa.",
+     "start": 265.04,
+     "end": 266.12,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Tapi",
+     "start": 266.12,
+     "end": 266.42,
+     "source": "whisper"
+    },
+    {
+     "word": "untuk",
+     "start": 266.42,
+     "end": 266.6,
+     "source": "whisper"
+    },
+    {
+     "word": "pertama",
+     "start": 266.6,
+     "end": 266.94,
+     "source": "whisper"
+    },
+    {
+     "word": "kalinya",
+     "start": 266.94,
+     "end": 267.42,
+     "source": "whisper"
+    },
+    {
+     "word": "sejak",
+     "start": 267.42,
+     "end": 267.76,
+     "source": "whisper"
+    },
+    {
+     "word": "rapat",
+     "start": 267.76,
+     "end": 268.02,
+     "source": "whisper"
+    },
+    {
+     "word": "pagi,",
+     "start": 268.02,
+     "end": 268.48,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 268.86,
+     "end": 269.18,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 269.18,
+     "end": 269.32,
+     "source": "whisper"
+    },
+    {
+     "word": "bisa",
+     "start": 269.32,
+     "end": 269.48,
+     "source": "whisper"
+    },
+    {
+     "word": "kucek,",
+     "start": 269.48,
+     "end": 269.94,
+     "source": "whisper"
+    },
+    {
+     "word": "bukan",
+     "start": 270.36,
+     "end": 270.54,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 270.54,
+     "end": 270.78,
+     "source": "whisper"
+    },
+    {
+     "word": "kurasakan.",
+     "start": 270.78,
+     "end": 271.4,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 37,
+   "role": "Narasi",
+   "start": 275.66,
+   "end": 283.08,
+   "text": "Nadia teman satu timku yang paling rapi soal data. Kalau ada angka yang tidak cocok, dia biasanya yang pertama sadar.",
+   "words": [
+    {
+     "word": "Nadia",
+     "start": 275.66,
+     "end": 276.04,
+     "source": "gap-fill"
+    },
+    {
+     "word": "teman",
+     "start": 276.04,
+     "end": 276.32,
+     "source": "whisper"
+    },
+    {
+     "word": "satu",
+     "start": 276.32,
+     "end": 276.54,
+     "source": "whisper"
+    },
+    {
+     "word": "timku",
+     "start": 276.54,
+     "end": 277.02,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 277.02,
+     "end": 277.2,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 277.2,
+     "end": 277.68,
+     "source": "whisper"
+    },
+    {
+     "word": "rapi",
+     "start": 277.68,
+     "end": 278.06,
+     "source": "whisper"
+    },
+    {
+     "word": "soal",
+     "start": 278.06,
+     "end": 278.32,
+     "source": "whisper"
+    },
+    {
+     "word": "data.",
+     "start": 278.32,
+     "end": 278.56,
+     "source": "whisper"
+    },
+    {
+     "word": "Kalau",
+     "start": 279.24,
+     "end": 279.48,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 279.48,
+     "end": 279.72,
+     "source": "whisper"
+    },
+    {
+     "word": "angka",
+     "start": 279.72,
+     "end": 279.98,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 279.98,
+     "end": 280.1,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 280.1,
+     "end": 280.3,
+     "source": "whisper"
+    },
+    {
+     "word": "cocok,",
+     "start": 280.3,
+     "end": 280.8,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 281.14,
+     "end": 281.36,
+     "source": "whisper"
+    },
+    {
+     "word": "biasanya",
+     "start": 281.36,
+     "end": 281.9,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 281.9,
+     "end": 282.06,
+     "source": "whisper"
+    },
+    {
+     "word": "pertama",
+     "start": 282.06,
+     "end": 282.52,
+     "source": "whisper"
+    },
+    {
+     "word": "sadar.",
+     "start": 282.52,
+     "end": 283.0,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 38,
+   "role": "Dontol",
+   "start": 283.63,
+   "end": 292.19,
+   "text": "Nad, aku minta tolong cek satu hal. Agen Sukamaju di kampungku, yang dijaga adikku Dimas, itu pernah ganti kode waktu pindah tempat.",
+   "words": [
+    {
+     "word": "Nad,",
+     "start": 283.63,
+     "end": 284.2,
+     "source": "gap-fill"
+    },
+    {
+     "word": "aku",
+     "start": 284.2,
+     "end": 284.42,
+     "source": "whisper"
+    },
+    {
+     "word": "minta",
+     "start": 284.42,
+     "end": 284.66,
+     "source": "whisper"
+    },
+    {
+     "word": "tolong",
+     "start": 284.66,
+     "end": 284.96,
+     "source": "whisper"
+    },
+    {
+     "word": "cek",
+     "start": 284.96,
+     "end": 285.24,
+     "source": "whisper"
+    },
+    {
+     "word": "satu",
+     "start": 285.24,
+     "end": 285.44,
+     "source": "whisper"
+    },
+    {
+     "word": "hal.",
+     "start": 285.44,
+     "end": 285.76,
+     "source": "whisper"
+    },
+    {
+     "word": "Agen",
+     "start": 285.76,
+     "end": 286.49,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Sukamaju",
+     "start": 286.49,
+     "end": 287.22,
+     "source": "gap-fill"
+    },
+    {
+     "word": "di",
+     "start": 287.22,
+     "end": 287.34,
+     "source": "whisper"
+    },
+    {
+     "word": "kampungku,",
+     "start": 287.34,
+     "end": 287.96,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 287.96,
+     "end": 288.44,
+     "source": "whisper"
+    },
+    {
+     "word": "dijaga",
+     "start": 288.44,
+     "end": 288.74,
+     "source": "whisper"
+    },
+    {
+     "word": "adikku",
+     "start": 288.74,
+     "end": 289.1,
+     "source": "whisper"
+    },
+    {
+     "word": "Dimas,",
+     "start": 289.1,
+     "end": 289.6,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 290.04,
+     "end": 290.18,
+     "source": "whisper"
+    },
+    {
+     "word": "pernah",
+     "start": 290.18,
+     "end": 290.42,
+     "source": "whisper"
+    },
+    {
+     "word": "ganti",
+     "start": 290.42,
+     "end": 290.76,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 290.76,
+     "end": 291.08,
+     "source": "whisper"
+    },
+    {
+     "word": "waktu",
+     "start": 291.08,
+     "end": 291.42,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah",
+     "start": 291.42,
+     "end": 291.74,
+     "source": "whisper"
+    },
+    {
+     "word": "tempat.",
+     "start": 291.74,
+     "end": 292.18,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 39,
+   "role": "Nadia",
+   "start": 292.74,
+   "end": 294.75,
+   "text": "Kamu mau membela agen adikmu, ya?",
+   "words": [
+    {
+     "word": "Kamu",
+     "start": 292.74,
+     "end": 293.04,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 293.04,
+     "end": 293.2,
+     "source": "whisper"
+    },
+    {
+     "word": "membela",
+     "start": 293.2,
+     "end": 293.66,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 293.66,
+     "end": 293.9,
+     "source": "whisper"
+    },
+    {
+     "word": "adikmu,",
+     "start": 293.9,
+     "end": 294.42,
+     "source": "whisper"
+    },
+    {
+     "word": "ya?",
+     "start": 294.42,
+     "end": 294.64,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 40,
+   "role": "Dontol",
+   "start": 295.3,
+   "end": 301.39,
+   "text": "Aku mau tahu datanya lengkap atau tidak. Kalau ternyata memang sepi, aku tidak akan maksa.",
+   "words": [
+    {
+     "word": "Aku",
+     "start": 295.3,
+     "end": 295.58,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 295.58,
+     "end": 295.76,
+     "source": "whisper"
+    },
+    {
+     "word": "tahu",
+     "start": 295.76,
+     "end": 296.14,
+     "source": "whisper"
+    },
+    {
+     "word": "datanya",
+     "start": 296.14,
+     "end": 296.74,
+     "source": "whisper"
+    },
+    {
+     "word": "lengkap",
+     "start": 296.74,
+     "end": 297.18,
+     "source": "whisper"
+    },
+    {
+     "word": "atau",
+     "start": 297.18,
+     "end": 297.42,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak.",
+     "start": 297.42,
+     "end": 297.72,
+     "source": "whisper"
+    },
+    {
+     "word": "Kalau",
+     "start": 298.42,
+     "end": 298.62,
+     "source": "whisper"
+    },
+    {
+     "word": "ternyata",
+     "start": 298.62,
+     "end": 299.0,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 299.0,
+     "end": 299.22,
+     "source": "whisper"
+    },
+    {
+     "word": "sepi,",
+     "start": 299.22,
+     "end": 299.74,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 300.18,
+     "end": 300.4,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 300.4,
+     "end": 300.58,
+     "source": "whisper"
+    },
+    {
+     "word": "akan",
+     "start": 300.58,
+     "end": 300.8,
+     "source": "whisper"
+    },
+    {
+     "word": "maksa.",
+     "start": 300.8,
+     "end": 301.2,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 41,
+   "role": "Nadia",
+   "start": 301.94,
+   "end": 313.25,
+   "text": "Lho. Ini ada dua kode dengan nama agen yang sama. Di tiga bulan yang sama, kode lama masih mencatat 430 paket sebelum pindah, kode baru mulai sesudahnya.",
+   "words": [
+    {
+     "word": "Lho.",
+     "start": 301.94,
+     "end": 302.16,
+     "source": "whisper"
+    },
+    {
+     "word": "Ini",
+     "start": 302.86,
+     "end": 303.1,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 303.1,
+     "end": 303.38,
+     "source": "whisper"
+    },
+    {
+     "word": "dua",
+     "start": 303.38,
+     "end": 303.58,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 303.58,
+     "end": 303.88,
+     "source": "whisper"
+    },
+    {
+     "word": "dengan",
+     "start": 303.88,
+     "end": 304.1,
+     "source": "whisper"
+    },
+    {
+     "word": "nama",
+     "start": 304.1,
+     "end": 304.36,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 304.36,
+     "end": 304.66,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 304.66,
+     "end": 304.82,
+     "source": "whisper"
+    },
+    {
+     "word": "sama.",
+     "start": 304.82,
+     "end": 305.18,
+     "source": "whisper"
+    },
+    {
+     "word": "Di",
+     "start": 305.88,
+     "end": 306.12,
+     "source": "whisper"
+    },
+    {
+     "word": "tiga",
+     "start": 306.12,
+     "end": 306.34,
+     "source": "whisper"
+    },
+    {
+     "word": "bulan",
+     "start": 306.34,
+     "end": 306.62,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 306.62,
+     "end": 306.76,
+     "source": "whisper"
+    },
+    {
+     "word": "sama,",
+     "start": 306.76,
+     "end": 307.08,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 307.78,
+     "end": 308.04,
+     "source": "whisper"
+    },
+    {
+     "word": "lama",
+     "start": 308.04,
+     "end": 308.26,
+     "source": "whisper"
+    },
+    {
+     "word": "masih",
+     "start": 308.26,
+     "end": 308.6,
+     "source": "whisper"
+    },
+    {
+     "word": "mencatat",
+     "start": 308.6,
+     "end": 309.04,
+     "source": "whisper"
+    },
+    {
+     "word": "430",
+     "start": 309.04,
+     "end": 309.9,
+     "source": "whisper"
+    },
+    {
+     "word": "paket",
+     "start": 309.9,
+     "end": 310.4,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 310.4,
+     "end": 310.7,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah,",
+     "start": 310.7,
+     "end": 311.12,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 311.12,
+     "end": 311.98,
+     "source": "whisper"
+    },
+    {
+     "word": "baru",
+     "start": 311.98,
+     "end": 312.24,
+     "source": "whisper"
+    },
+    {
+     "word": "mulai",
+     "start": 312.24,
+     "end": 312.6,
+     "source": "whisper"
+    },
+    {
+     "word": "sesudahnya.",
+     "start": 312.6,
+     "end": 313.2,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 42,
+   "role": "Dontol",
+   "start": 313.8,
+   "end": 315.42,
+   "text": "Raka kemarin pakai yang mana?",
+   "words": [
+    {
+     "word": "Raka",
+     "start": 313.8,
+     "end": 314.1,
+     "source": "whisper"
+    },
+    {
+     "word": "kemarin",
+     "start": 314.1,
+     "end": 314.48,
+     "source": "whisper"
+    },
+    {
+     "word": "pakai",
+     "start": 314.48,
+     "end": 314.72,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 314.72,
+     "end": 314.96,
+     "source": "whisper"
+    },
+    {
+     "word": "mana?",
+     "start": 314.96,
+     "end": 315.2,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 43,
+   "role": "Nadia",
+   "start": 315.97,
+   "end": 322.45,
+   "text": "Yang baru saja, yang 380 paket itu. Kiriman sebelum pindah tidak ikut kehitung.",
+   "words": [
+    {
+     "word": "Yang",
+     "start": 315.97,
+     "end": 316.18,
+     "source": "whisper"
+    },
+    {
+     "word": "baru",
+     "start": 316.18,
+     "end": 316.38,
+     "source": "whisper"
+    },
+    {
+     "word": "saja,",
+     "start": 316.38,
+     "end": 316.78,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 317.66,
+     "end": 317.86,
+     "source": "whisper"
+    },
+    {
+     "word": "380",
+     "start": 317.86,
+     "end": 318.58,
+     "source": "whisper"
+    },
+    {
+     "word": "paket",
+     "start": 318.58,
+     "end": 319.06,
+     "source": "whisper"
+    },
+    {
+     "word": "itu.",
+     "start": 319.06,
+     "end": 319.38,
+     "source": "whisper"
+    },
+    {
+     "word": "Kiriman",
+     "start": 320.24,
+     "end": 320.74,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 320.74,
+     "end": 321.08,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah",
+     "start": 321.08,
+     "end": 321.38,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 321.38,
+     "end": 321.54,
+     "source": "whisper"
+    },
+    {
+     "word": "ikut",
+     "start": 321.54,
+     "end": 321.82,
+     "source": "whisper"
+    },
+    {
+     "word": "kehitung.",
+     "start": 321.82,
+     "end": 322.45,
+     "source": "gap-fill"
+    }
+   ]
+  },
+  {
+   "idx": 44,
+   "role": "Narasi",
+   "start": 323.0,
+   "end": 330.55,
+   "text": "Jantungku langsung berisik, tapi aku menahan diri. Dua kode di layar belum cukup kalau buku di agen tidak cocok.",
+   "words": [
+    {
+     "word": "Jantungku",
+     "start": 323.0,
+     "end": 323.62,
+     "source": "whisper"
+    },
+    {
+     "word": "langsung",
+     "start": 323.62,
+     "end": 324.02,
+     "source": "whisper"
+    },
+    {
+     "word": "berisik,",
+     "start": 324.02,
+     "end": 324.34,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 325.08,
+     "end": 325.5,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 325.5,
+     "end": 325.74,
+     "source": "whisper"
+    },
+    {
+     "word": "menahan",
+     "start": 325.74,
+     "end": 325.98,
+     "source": "whisper"
+    },
+    {
+     "word": "diri.",
+     "start": 325.98,
+     "end": 326.42,
+     "source": "whisper"
+    },
+    {
+     "word": "Dua",
+     "start": 327.12,
+     "end": 327.3,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 327.3,
+     "end": 327.52,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 327.52,
+     "end": 327.7,
+     "source": "whisper"
+    },
+    {
+     "word": "layar",
+     "start": 327.7,
+     "end": 328.02,
+     "source": "whisper"
+    },
+    {
+     "word": "belum",
+     "start": 328.02,
+     "end": 328.2,
+     "source": "whisper"
+    },
+    {
+     "word": "cukup",
+     "start": 328.2,
+     "end": 328.76,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 328.76,
+     "end": 329.02,
+     "source": "whisper"
+    },
+    {
+     "word": "buku",
+     "start": 329.02,
+     "end": 329.26,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 329.26,
+     "end": 329.4,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 329.4,
+     "end": 329.72,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 329.72,
+     "end": 329.94,
+     "source": "whisper"
+    },
+    {
+     "word": "cocok.",
+     "start": 329.94,
+     "end": 330.44,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 45,
+   "role": "Nadia",
+   "start": 331.1,
+   "end": 335.96,
+   "text": "Kita cocokkan sama buku Dimas sore ini. Kalau angkanya nyambung, baru kita bawa ke Bu Sari.",
+   "words": [
+    {
+     "word": "Kita",
+     "start": 331.1,
+     "end": 331.34,
+     "source": "whisper"
+    },
+    {
+     "word": "cocokkan",
+     "start": 331.34,
+     "end": 331.78,
+     "source": "whisper"
+    },
+    {
+     "word": "sama",
+     "start": 331.78,
+     "end": 331.88,
+     "source": "whisper"
+    },
+    {
+     "word": "buku",
+     "start": 331.88,
+     "end": 332.16,
+     "source": "whisper"
+    },
+    {
+     "word": "Dimas",
+     "start": 332.16,
+     "end": 332.32,
+     "source": "whisper"
+    },
+    {
+     "word": "sore",
+     "start": 332.32,
+     "end": 332.6,
+     "source": "whisper"
+    },
+    {
+     "word": "ini.",
+     "start": 332.6,
+     "end": 332.8,
+     "source": "whisper"
+    },
+    {
+     "word": "Kalau",
+     "start": 333.36,
+     "end": 333.64,
+     "source": "whisper"
+    },
+    {
+     "word": "angkanya",
+     "start": 333.64,
+     "end": 333.98,
+     "source": "whisper"
+    },
+    {
+     "word": "nyambung,",
+     "start": 333.98,
+     "end": 334.48,
+     "source": "whisper"
+    },
+    {
+     "word": "baru",
+     "start": 334.78,
+     "end": 335.0,
+     "source": "whisper"
+    },
+    {
+     "word": "kita",
+     "start": 335.0,
+     "end": 335.22,
+     "source": "whisper"
+    },
+    {
+     "word": "bawa",
+     "start": 335.22,
+     "end": 335.42,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 335.42,
+     "end": 335.56,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu",
+     "start": 335.56,
+     "end": 335.76,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Sari.",
+     "start": 335.76,
+     "end": 335.96,
+     "source": "gap-fill"
+    }
+   ]
+  },
+  {
+   "idx": 46,
+   "role": "Raka",
+   "start": 336.51,
+   "end": 343.64,
+   "text": "Tim, agen kampung siap-siap ditutup Jumat ini, ya. Dontol, data terakhir wilayahmu tolong dibereskan.",
+   "words": [
+    {
+     "word": "Tim,",
+     "start": 336.51,
+     "end": 336.7,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 337.54,
+     "end": 337.76,
+     "source": "whisper"
+    },
+    {
+     "word": "kampung",
+     "start": 337.76,
+     "end": 338.12,
+     "source": "whisper"
+    },
+    {
+     "word": "siap-siap",
+     "start": 338.12,
+     "end": 338.52,
+     "source": "gap-fill"
+    },
+    {
+     "word": "ditutup",
+     "start": 338.52,
+     "end": 338.9,
+     "source": "whisper"
+    },
+    {
+     "word": "Jumat",
+     "start": 338.9,
+     "end": 339.12,
+     "source": "whisper"
+    },
+    {
+     "word": "ini,",
+     "start": 339.12,
+     "end": 339.28,
+     "source": "whisper"
+    },
+    {
+     "word": "ya.",
+     "start": 339.28,
+     "end": 339.46,
+     "source": "whisper"
+    },
+    {
+     "word": "Dontol,",
+     "start": 339.46,
+     "end": 340.46,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 341.12,
+     "end": 341.54,
+     "source": "whisper"
+    },
+    {
+     "word": "terakhir",
+     "start": 341.54,
+     "end": 341.86,
+     "source": "whisper"
+    },
+    {
+     "word": "wilayahmu",
+     "start": 341.86,
+     "end": 342.36,
+     "source": "whisper"
+    },
+    {
+     "word": "tolong",
+     "start": 342.78,
+     "end": 343.14,
+     "source": "whisper"
+    },
+    {
+     "word": "dibereskan.",
+     "start": 343.14,
+     "end": 343.6,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 47,
+   "role": "Narasi",
+   "start": 344.19,
+   "end": 357.49,
+   "text": "Raka sudah mengumumkannya seolah keputusannya selesai, padahal Bu Sari bilang Jumat. Aku mau membalas, tapi kalau aku membalas sekarang tanpa bukti yang cocok, aku cuma akan kedengaran membela adikku lagi.",
+   "words": [
+    {
+     "word": "Raka",
+     "start": 344.19,
+     "end": 344.58,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 344.58,
+     "end": 344.78,
+     "source": "whisper"
+    },
+    {
+     "word": "mengumumkannya",
+     "start": 344.78,
+     "end": 345.6,
+     "source": "whisper"
+    },
+    {
+     "word": "seolah",
+     "start": 346.06,
+     "end": 346.38,
+     "source": "whisper"
+    },
+    {
+     "word": "keputusannya",
+     "start": 346.38,
+     "end": 346.88,
+     "source": "whisper"
+    },
+    {
+     "word": "selesai,",
+     "start": 346.88,
+     "end": 347.48,
+     "source": "whisper"
+    },
+    {
+     "word": "padahal",
+     "start": 347.96,
+     "end": 348.54,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu",
+     "start": 348.54,
+     "end": 348.76,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Sari",
+     "start": 348.76,
+     "end": 348.98,
+     "source": "gap-fill"
+    },
+    {
+     "word": "bilang",
+     "start": 348.98,
+     "end": 349.22,
+     "source": "whisper"
+    },
+    {
+     "word": "Jumat.",
+     "start": 349.22,
+     "end": 349.7,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 350.48,
+     "end": 350.64,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 350.64,
+     "end": 350.8,
+     "source": "whisper"
+    },
+    {
+     "word": "membalas,",
+     "start": 350.8,
+     "end": 351.4,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 351.88,
+     "end": 352.16,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 352.16,
+     "end": 352.54,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 352.54,
+     "end": 352.72,
+     "source": "whisper"
+    },
+    {
+     "word": "membalas",
+     "start": 352.72,
+     "end": 353.12,
+     "source": "whisper"
+    },
+    {
+     "word": "sekarang",
+     "start": 353.12,
+     "end": 353.54,
+     "source": "whisper"
+    },
+    {
+     "word": "tanpa",
+     "start": 353.54,
+     "end": 353.9,
+     "source": "whisper"
+    },
+    {
+     "word": "bukti",
+     "start": 353.9,
+     "end": 354.18,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 354.18,
+     "end": 354.28,
+     "source": "whisper"
+    },
+    {
+     "word": "cocok,",
+     "start": 354.28,
+     "end": 354.78,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 355.24,
+     "end": 355.4,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 355.4,
+     "end": 355.6,
+     "source": "whisper"
+    },
+    {
+     "word": "akan",
+     "start": 355.6,
+     "end": 355.8,
+     "source": "whisper"
+    },
+    {
+     "word": "kedengaran",
+     "start": 355.8,
+     "end": 356.2,
+     "source": "whisper"
+    },
+    {
+     "word": "membela",
+     "start": 356.2,
+     "end": 356.6,
+     "source": "whisper"
+    },
+    {
+     "word": "adikku",
+     "start": 356.6,
+     "end": 356.94,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi.",
+     "start": 356.94,
+     "end": 357.3,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 48,
+   "role": "Nadia",
+   "start": 358.04,
+   "end": 362.49,
+   "text": "Jangan dibalas dulu. Sore ini kita buktikan, besok kamu yang bicara di rapat.",
+   "words": [
+    {
+     "word": "Jangan",
+     "start": 358.04,
+     "end": 358.32,
+     "source": "whisper"
+    },
+    {
+     "word": "dibalas",
+     "start": 358.32,
+     "end": 358.68,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu.",
+     "start": 358.68,
+     "end": 358.9,
+     "source": "whisper"
+    },
+    {
+     "word": "Sore",
+     "start": 359.54,
+     "end": 359.78,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 359.78,
+     "end": 359.98,
+     "source": "whisper"
+    },
+    {
+     "word": "kita",
+     "start": 359.98,
+     "end": 360.2,
+     "source": "whisper"
+    },
+    {
+     "word": "buktikan,",
+     "start": 360.2,
+     "end": 360.7,
+     "source": "whisper"
+    },
+    {
+     "word": "besok",
+     "start": 361.16,
+     "end": 361.4,
+     "source": "whisper"
+    },
+    {
+     "word": "kamu",
+     "start": 361.4,
+     "end": 361.66,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 361.66,
+     "end": 361.8,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara",
+     "start": 361.8,
+     "end": 362.1,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 362.1,
+     "end": 362.24,
+     "source": "whisper"
+    },
+    {
+     "word": "rapat.",
+     "start": 362.24,
+     "end": 362.48,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 49,
+   "role": "Narasi",
+   "start": 366.49,
+   "end": 376.32,
+   "text": "Sore itu agennya ramai seperti kata Dimas. Ada yang kirim beras, ada yang kirim baju buat anaknya di kota, ada juga yang cuma tanya ongkir lalu pulang.",
+   "words": [
+    {
+     "word": "Sore",
+     "start": 366.49,
+     "end": 366.87,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 366.87,
+     "end": 367.17,
+     "source": "whisper"
+    },
+    {
+     "word": "agennya",
+     "start": 367.17,
+     "end": 367.67,
+     "source": "whisper"
+    },
+    {
+     "word": "ramai",
+     "start": 367.67,
+     "end": 368.23,
+     "source": "whisper"
+    },
+    {
+     "word": "seperti",
+     "start": 368.47,
+     "end": 368.67,
+     "source": "whisper"
+    },
+    {
+     "word": "kata",
+     "start": 368.67,
+     "end": 368.95,
+     "source": "whisper"
+    },
+    {
+     "word": "Dimas.",
+     "start": 368.95,
+     "end": 369.33,
+     "source": "whisper"
+    },
+    {
+     "word": "Ada",
+     "start": 369.33,
+     "end": 370.19,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 370.19,
+     "end": 370.37,
+     "source": "whisper"
+    },
+    {
+     "word": "kirim",
+     "start": 370.37,
+     "end": 370.61,
+     "source": "whisper"
+    },
+    {
+     "word": "beras,",
+     "start": 370.61,
+     "end": 371.21,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 371.39,
+     "end": 371.59,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 371.59,
+     "end": 371.71,
+     "source": "whisper"
+    },
+    {
+     "word": "kirim",
+     "start": 371.71,
+     "end": 371.95,
+     "source": "whisper"
+    },
+    {
+     "word": "baju",
+     "start": 371.95,
+     "end": 372.39,
+     "source": "whisper"
+    },
+    {
+     "word": "buat",
+     "start": 372.39,
+     "end": 372.55,
+     "source": "whisper"
+    },
+    {
+     "word": "anaknya",
+     "start": 372.55,
+     "end": 372.95,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 372.95,
+     "end": 373.03,
+     "source": "whisper"
+    },
+    {
+     "word": "kota,",
+     "start": 373.03,
+     "end": 373.39,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 373.87,
+     "end": 374.09,
+     "source": "whisper"
+    },
+    {
+     "word": "juga",
+     "start": 374.09,
+     "end": 374.33,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 374.33,
+     "end": 374.51,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 374.51,
+     "end": 374.67,
+     "source": "whisper"
+    },
+    {
+     "word": "tanya",
+     "start": 374.67,
+     "end": 374.95,
+     "source": "whisper"
+    },
+    {
+     "word": "ongkir",
+     "start": 374.95,
+     "end": 375.51,
+     "source": "whisper"
+    },
+    {
+     "word": "lalu",
+     "start": 375.51,
+     "end": 375.77,
+     "source": "whisper"
+    },
+    {
+     "word": "pulang.",
+     "start": 375.77,
+     "end": 376.19,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 50,
+   "role": "Dontol",
+   "start": 376.87,
+   "end": 380.97,
+   "text": "Dim, ini Nadia, teman kantorku yang bantu cek data agen.",
+   "words": [
+    {
+     "word": "Dim,",
+     "start": 376.91,
+     "end": 377.11,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 377.53,
+     "end": 377.77,
+     "source": "whisper"
+    },
+    {
+     "word": "Nadia,",
+     "start": 377.77,
+     "end": 378.17,
+     "source": "whisper"
+    },
+    {
+     "word": "teman",
+     "start": 378.69,
+     "end": 378.99,
+     "source": "whisper"
+    },
+    {
+     "word": "kantorku",
+     "start": 378.99,
+     "end": 379.37,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 379.37,
+     "end": 379.53,
+     "source": "whisper"
+    },
+    {
+     "word": "bantu",
+     "start": 379.53,
+     "end": 379.91,
+     "source": "whisper"
+    },
+    {
+     "word": "cek",
+     "start": 379.91,
+     "end": 380.17,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 380.17,
+     "end": 380.33,
+     "source": "whisper"
+    },
+    {
+     "word": "agen.",
+     "start": 380.33,
+     "end": 380.81,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 51,
+   "role": "Warga",
+   "start": 381.52,
+   "end": 384.61,
+   "text": "Bang Dimas, paketku jangan sampai ketinggalan, ya!",
+   "words": [
+    {
+     "word": "Bang",
+     "start": 381.53,
+     "end": 381.75,
+     "source": "whisper"
+    },
+    {
+     "word": "Dimas,",
+     "start": 381.75,
+     "end": 382.21,
+     "source": "whisper"
+    },
+    {
+     "word": "paketku",
+     "start": 382.55,
+     "end": 383.13,
+     "source": "whisper"
+    },
+    {
+     "word": "jangan",
+     "start": 383.13,
+     "end": 383.45,
+     "source": "whisper"
+    },
+    {
+     "word": "sampai",
+     "start": 383.45,
+     "end": 383.71,
+     "source": "whisper"
+    },
+    {
+     "word": "ketinggalan,",
+     "start": 383.71,
+     "end": 384.31,
+     "source": "whisper"
+    },
+    {
+     "word": "ya!",
+     "start": 384.31,
+     "end": 384.47,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 52,
+   "role": "Narasi",
+   "start": 385.16,
+   "end": 397.41,
+   "text": "Dimas mengenal hampir semua orang yang antre itu. Dia tahu paket siapa yang harus didahulukan dan rumah siapa yang jalannya becek kalau hujan, hal-hal yang tidak pernah muncul di grafik presentasi Raka.",
+   "words": [
+    {
+     "word": "Dimas",
+     "start": 385.16,
+     "end": 385.53,
+     "source": "whisper"
+    },
+    {
+     "word": "mengenal",
+     "start": 385.53,
+     "end": 385.93,
+     "source": "whisper"
+    },
+    {
+     "word": "hampir",
+     "start": 385.93,
+     "end": 386.53,
+     "source": "whisper"
+    },
+    {
+     "word": "semua",
+     "start": 386.53,
+     "end": 386.77,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 386.77,
+     "end": 387.07,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 387.07,
+     "end": 387.21,
+     "source": "whisper"
+    },
+    {
+     "word": "antre",
+     "start": 387.21,
+     "end": 387.47,
+     "source": "whisper"
+    },
+    {
+     "word": "itu.",
+     "start": 387.47,
+     "end": 387.77,
+     "source": "whisper"
+    },
+    {
+     "word": "Dia",
+     "start": 388.37,
+     "end": 388.57,
+     "source": "whisper"
+    },
+    {
+     "word": "tahu",
+     "start": 388.57,
+     "end": 388.95,
+     "source": "whisper"
+    },
+    {
+     "word": "paket",
+     "start": 388.95,
+     "end": 389.29,
+     "source": "whisper"
+    },
+    {
+     "word": "siapa",
+     "start": 389.29,
+     "end": 389.69,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 389.69,
+     "end": 389.89,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 389.89,
+     "end": 390.13,
+     "source": "whisper"
+    },
+    {
+     "word": "didahulukan",
+     "start": 390.13,
+     "end": 390.75,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 390.75,
+     "end": 391.31,
+     "source": "whisper"
+    },
+    {
+     "word": "rumah",
+     "start": 391.31,
+     "end": 391.51,
+     "source": "whisper"
+    },
+    {
+     "word": "siapa",
+     "start": 391.51,
+     "end": 392.03,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 392.03,
+     "end": 392.23,
+     "source": "whisper"
+    },
+    {
+     "word": "jalannya",
+     "start": 392.23,
+     "end": 392.57,
+     "source": "whisper"
+    },
+    {
+     "word": "becek",
+     "start": 392.57,
+     "end": 393.05,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 393.05,
+     "end": 393.29,
+     "source": "whisper"
+    },
+    {
+     "word": "hujan,",
+     "start": 393.29,
+     "end": 393.65,
+     "source": "whisper"
+    },
+    {
+     "word": "hal-hal",
+     "start": 393.65,
+     "end": 394.65,
+     "source": "gap-fill"
+    },
+    {
+     "word": "yang",
+     "start": 394.65,
+     "end": 394.79,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 394.79,
+     "end": 395.15,
+     "source": "whisper"
+    },
+    {
+     "word": "pernah",
+     "start": 395.15,
+     "end": 395.45,
+     "source": "whisper"
+    },
+    {
+     "word": "muncul",
+     "start": 395.45,
+     "end": 395.91,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 395.91,
+     "end": 396.11,
+     "source": "whisper"
+    },
+    {
+     "word": "grafik",
+     "start": 396.11,
+     "end": 396.35,
+     "source": "whisper"
+    },
+    {
+     "word": "presentasi",
+     "start": 396.35,
+     "end": 396.85,
+     "source": "whisper"
+    },
+    {
+     "word": "Raka.",
+     "start": 396.85,
+     "end": 397.19,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 53,
+   "role": "Dimas",
+   "start": 397.96,
+   "end": 403.15,
+   "text": "Yang sebelum pindah di halaman depan, Kak Nadia. Yang sesudah pindah mulai dari sini.",
+   "words": [
+    {
+     "word": "Yang",
+     "start": 397.96,
+     "end": 398.19,
+     "source": "gap-fill"
+    },
+    {
+     "word": "sebelum",
+     "start": 398.19,
+     "end": 398.69,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah",
+     "start": 398.69,
+     "end": 399.17,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 399.31,
+     "end": 399.43,
+     "source": "whisper"
+    },
+    {
+     "word": "halaman",
+     "start": 399.43,
+     "end": 399.73,
+     "source": "whisper"
+    },
+    {
+     "word": "depan,",
+     "start": 399.73,
+     "end": 400.05,
+     "source": "whisper"
+    },
+    {
+     "word": "Kak",
+     "start": 400.05,
+     "end": 400.19,
+     "source": "whisper"
+    },
+    {
+     "word": "Nadia.",
+     "start": 400.19,
+     "end": 400.43,
+     "source": "whisper"
+    },
+    {
+     "word": "Yang",
+     "start": 400.97,
+     "end": 401.23,
+     "source": "whisper"
+    },
+    {
+     "word": "sesudah",
+     "start": 401.23,
+     "end": 401.63,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah",
+     "start": 401.63,
+     "end": 402.23,
+     "source": "whisper"
+    },
+    {
+     "word": "mulai",
+     "start": 402.23,
+     "end": 402.67,
+     "source": "whisper"
+    },
+    {
+     "word": "dari",
+     "start": 402.67,
+     "end": 402.85,
+     "source": "whisper"
+    },
+    {
+     "word": "sini.",
+     "start": 402.85,
+     "end": 403.07,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 54,
+   "role": "Nadia",
+   "start": 403.7,
+   "end": 408.26,
+   "text": "Cocok. Tanggal pindahnya sama, jumlah di buku juga sama dengan di sistem.",
+   "words": [
+    {
+     "word": "Cocok.",
+     "start": 403.7,
+     "end": 404.15,
+     "source": "whisper"
+    },
+    {
+     "word": "Tanggal",
+     "start": 404.67,
+     "end": 405.03,
+     "source": "whisper"
+    },
+    {
+     "word": "pindahnya",
+     "start": 405.03,
+     "end": 405.43,
+     "source": "whisper"
+    },
+    {
+     "word": "sama,",
+     "start": 405.43,
+     "end": 405.73,
+     "source": "whisper"
+    },
+    {
+     "word": "jumlah",
+     "start": 406.35,
+     "end": 406.67,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 406.67,
+     "end": 406.84,
+     "source": "gap-fill"
+    },
+    {
+     "word": "buku",
+     "start": 406.84,
+     "end": 407.01,
+     "source": "gap-fill"
+    },
+    {
+     "word": "juga",
+     "start": 407.01,
+     "end": 407.25,
+     "source": "whisper"
+    },
+    {
+     "word": "sama",
+     "start": 407.25,
+     "end": 407.51,
+     "source": "whisper"
+    },
+    {
+     "word": "dengan",
+     "start": 407.51,
+     "end": 407.71,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 407.71,
+     "end": 407.87,
+     "source": "whisper"
+    },
+    {
+     "word": "sistem.",
+     "start": 407.87,
+     "end": 408.13,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 55,
+   "role": "Nadia",
+   "start": 408.71,
+   "end": 414.9,
+   "text": "Kalau digabung, 810 paket. Sudah lewat batas 750 paket.",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 408.71,
+     "end": 409.07,
+     "source": "whisper"
+    },
+    {
+     "word": "digabung,",
+     "start": 409.07,
+     "end": 409.89,
+     "source": "whisper"
+    },
+    {
+     "word": "810",
+     "start": 410.43,
+     "end": 411.35,
+     "source": "whisper"
+    },
+    {
+     "word": "paket.",
+     "start": 411.35,
+     "end": 411.95,
+     "source": "whisper"
+    },
+    {
+     "word": "Sudah",
+     "start": 412.75,
+     "end": 413.17,
+     "source": "whisper"
+    },
+    {
+     "word": "lewat",
+     "start": 413.17,
+     "end": 413.37,
+     "source": "whisper"
+    },
+    {
+     "word": "batas",
+     "start": 413.37,
+     "end": 413.67,
+     "source": "whisper"
+    },
+    {
+     "word": "750",
+     "start": 413.67,
+     "end": 414.03,
+     "source": "whisper"
+    },
+    {
+     "word": "paket.",
+     "start": 414.03,
+     "end": 414.9,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 56,
+   "role": "Narasi",
+   "start": 415.45,
+   "end": 422.26,
+   "text": "Agen itu memang tidak seramai agen di kota. Tapi dia juga tidak sesepi yang kelihatan di presentasi Raka.",
+   "words": [
+    {
+     "word": "Agen",
+     "start": 415.45,
+     "end": 415.73,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 415.73,
+     "end": 416.17,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 416.17,
+     "end": 416.43,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 416.43,
+     "end": 416.71,
+     "source": "whisper"
+    },
+    {
+     "word": "seramai",
+     "start": 416.71,
+     "end": 417.25,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 417.25,
+     "end": 417.53,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 417.53,
+     "end": 417.67,
+     "source": "whisper"
+    },
+    {
+     "word": "kota.",
+     "start": 417.67,
+     "end": 418.01,
+     "source": "whisper"
+    },
+    {
+     "word": "Tapi",
+     "start": 418.63,
+     "end": 419.09,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 419.09,
+     "end": 419.39,
+     "source": "whisper"
+    },
+    {
+     "word": "juga",
+     "start": 419.39,
+     "end": 419.59,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 419.59,
+     "end": 419.83,
+     "source": "whisper"
+    },
+    {
+     "word": "sesepi",
+     "start": 419.83,
+     "end": 420.39,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 420.39,
+     "end": 420.59,
+     "source": "whisper"
+    },
+    {
+     "word": "kelihatan",
+     "start": 420.59,
+     "end": 421.11,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 421.11,
+     "end": 421.21,
+     "source": "whisper"
+    },
+    {
+     "word": "presentasi",
+     "start": 421.21,
+     "end": 421.71,
+     "source": "whisper"
+    },
+    {
+     "word": "Raka.",
+     "start": 421.71,
+     "end": 422.05,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 57,
+   "role": "Dontol",
+   "start": 422.81,
+   "end": 425.86,
+   "text": "Berarti besok aku harus ngomong di rapat.",
+   "words": [
+    {
+     "word": "Berarti",
+     "start": 422.81,
+     "end": 423.29,
+     "source": "whisper"
+    },
+    {
+     "word": "besok",
+     "start": 423.29,
+     "end": 424.15,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 424.15,
+     "end": 424.53,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 424.53,
+     "end": 424.79,
+     "source": "whisper"
+    },
+    {
+     "word": "ngomong",
+     "start": 424.79,
+     "end": 425.11,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 425.11,
+     "end": 425.27,
+     "source": "whisper"
+    },
+    {
+     "word": "rapat.",
+     "start": 425.27,
+     "end": 425.67,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 58,
+   "role": "Nadia",
+   "start": 426.41,
+   "end": 431.66,
+   "text": "Iya. Kamu yang menemukan awalnya, kamu yang jelaskan. Aku bantu kalau ada yang tanya data.",
+   "words": [
+    {
+     "word": "Iya.",
+     "start": 426.41,
+     "end": 427.13,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Kamu",
+     "start": 427.13,
+     "end": 427.53,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 427.53,
+     "end": 427.71,
+     "source": "whisper"
+    },
+    {
+     "word": "menemukan",
+     "start": 427.71,
+     "end": 428.05,
+     "source": "whisper"
+    },
+    {
+     "word": "awalnya,",
+     "start": 428.05,
+     "end": 428.55,
+     "source": "whisper"
+    },
+    {
+     "word": "kamu",
+     "start": 428.87,
+     "end": 429.11,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 429.11,
+     "end": 429.25,
+     "source": "whisper"
+    },
+    {
+     "word": "jelaskan.",
+     "start": 429.25,
+     "end": 429.71,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 430.03,
+     "end": 430.23,
+     "source": "whisper"
+    },
+    {
+     "word": "bantu",
+     "start": 430.23,
+     "end": 430.61,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 430.61,
+     "end": 430.87,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 430.87,
+     "end": 431.05,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 431.05,
+     "end": 431.13,
+     "source": "whisper"
+    },
+    {
+     "word": "tanya",
+     "start": 431.13,
+     "end": 431.31,
+     "source": "whisper"
+    },
+    {
+     "word": "data.",
+     "start": 431.31,
+     "end": 431.51,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 59,
+   "role": "Narasi",
+   "start": 434.66,
+   "end": 448.22,
+   "text": "Di rumah, aku membaca catatanku berulang-ulang. Ibu sudah tahu besok aku bicara di rapat, soalnya tadi sore aku cerita ke dia. Semakin kubaca, semakin aku takut salah ngomong di depan Raka.",
+   "words": [
+    {
+     "word": "Di",
+     "start": 434.76,
+     "end": 434.86,
+     "source": "whisper"
+    },
+    {
+     "word": "rumah,",
+     "start": 434.86,
+     "end": 435.12,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 435.66,
+     "end": 435.92,
+     "source": "whisper"
+    },
+    {
+     "word": "membaca",
+     "start": 435.92,
+     "end": 436.32,
+     "source": "whisper"
+    },
+    {
+     "word": "catatanku",
+     "start": 436.32,
+     "end": 437.0,
+     "source": "whisper"
+    },
+    {
+     "word": "berulang-ulang.",
+     "start": 437.0,
+     "end": 438.82,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Ibu",
+     "start": 438.82,
+     "end": 439.06,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 439.06,
+     "end": 439.28,
+     "source": "whisper"
+    },
+    {
+     "word": "tahu",
+     "start": 439.28,
+     "end": 439.72,
+     "source": "whisper"
+    },
+    {
+     "word": "besok",
+     "start": 439.72,
+     "end": 440.02,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 440.02,
+     "end": 440.2,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara",
+     "start": 440.2,
+     "end": 440.52,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 440.52,
+     "end": 440.68,
+     "source": "whisper"
+    },
+    {
+     "word": "rapat,",
+     "start": 440.68,
+     "end": 441.1,
+     "source": "whisper"
+    },
+    {
+     "word": "soalnya",
+     "start": 441.48,
+     "end": 441.94,
+     "source": "whisper"
+    },
+    {
+     "word": "tadi",
+     "start": 441.94,
+     "end": 442.28,
+     "source": "whisper"
+    },
+    {
+     "word": "sore",
+     "start": 442.28,
+     "end": 442.62,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 442.62,
+     "end": 442.84,
+     "source": "whisper"
+    },
+    {
+     "word": "cerita",
+     "start": 442.84,
+     "end": 443.28,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 443.28,
+     "end": 443.42,
+     "source": "whisper"
+    },
+    {
+     "word": "dia.",
+     "start": 443.42,
+     "end": 443.6,
+     "source": "whisper"
+    },
+    {
+     "word": "Semakin",
+     "start": 444.46,
+     "end": 444.76,
+     "source": "whisper"
+    },
+    {
+     "word": "kubaca,",
+     "start": 444.76,
+     "end": 445.86,
+     "source": "gap-fill"
+    },
+    {
+     "word": "semakin",
+     "start": 445.86,
+     "end": 446.08,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 446.08,
+     "end": 446.3,
+     "source": "whisper"
+    },
+    {
+     "word": "takut",
+     "start": 446.3,
+     "end": 446.8,
+     "source": "whisper"
+    },
+    {
+     "word": "salah",
+     "start": 446.8,
+     "end": 446.98,
+     "source": "whisper"
+    },
+    {
+     "word": "ngomong",
+     "start": 446.98,
+     "end": 447.38,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 447.38,
+     "end": 447.5,
+     "source": "whisper"
+    },
+    {
+     "word": "depan",
+     "start": 447.5,
+     "end": 447.7,
+     "source": "whisper"
+    },
+    {
+     "word": "Raka.",
+     "start": 447.7,
+     "end": 448.04,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 60,
+   "role": "Bu Lastri",
+   "start": 448.77,
+   "end": 453.63,
+   "text": "Kamu tidak harus terdengar pintar besok. Sampaikan saja yang sudah kamu cek.",
+   "words": [
+    {
+     "word": "Kamu",
+     "start": 448.8,
+     "end": 449.2,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 449.2,
+     "end": 449.38,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 449.38,
+     "end": 449.7,
+     "source": "whisper"
+    },
+    {
+     "word": "terdengar",
+     "start": 449.7,
+     "end": 450.18,
+     "source": "whisper"
+    },
+    {
+     "word": "pintar",
+     "start": 450.18,
+     "end": 450.62,
+     "source": "whisper"
+    },
+    {
+     "word": "besok.",
+     "start": 450.62,
+     "end": 451.12,
+     "source": "whisper"
+    },
+    {
+     "word": "Sampaikan",
+     "start": 451.62,
+     "end": 452.04,
+     "source": "whisper"
+    },
+    {
+     "word": "saja",
+     "start": 452.04,
+     "end": 452.44,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 452.44,
+     "end": 452.7,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 452.7,
+     "end": 452.88,
+     "source": "whisper"
+    },
+    {
+     "word": "kamu",
+     "start": 452.88,
+     "end": 453.14,
+     "source": "whisper"
+    },
+    {
+     "word": "cek.",
+     "start": 453.14,
+     "end": 453.48,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 61,
+   "role": "Narasi",
+   "start": 456.63,
+   "end": 461.55,
+   "text": "Semalam aku sudah kirim pesan ke Bu Sari, pagi ini aku bawa data lain ke rapat.",
+   "words": [
+    {
+     "word": "Semalam",
+     "start": 456.63,
+     "end": 457.09,
+     "source": "gap-fill"
+    },
+    {
+     "word": "aku",
+     "start": 457.09,
+     "end": 457.43,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 457.43,
+     "end": 457.63,
+     "source": "whisper"
+    },
+    {
+     "word": "kirim",
+     "start": 457.63,
+     "end": 457.89,
+     "source": "whisper"
+    },
+    {
+     "word": "pesan",
+     "start": 457.89,
+     "end": 458.25,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 458.25,
+     "end": 458.37,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu",
+     "start": 458.37,
+     "end": 458.85,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Sari,",
+     "start": 458.85,
+     "end": 459.33,
+     "source": "gap-fill"
+    },
+    {
+     "word": "pagi",
+     "start": 459.33,
+     "end": 459.61,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 459.61,
+     "end": 459.95,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 459.95,
+     "end": 460.33,
+     "source": "whisper"
+    },
+    {
+     "word": "bawa",
+     "start": 460.33,
+     "end": 460.55,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 460.55,
+     "end": 460.73,
+     "source": "whisper"
+    },
+    {
+     "word": "lain",
+     "start": 460.73,
+     "end": 461.09,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 461.09,
+     "end": 461.23,
+     "source": "whisper"
+    },
+    {
+     "word": "rapat.",
+     "start": 461.23,
+     "end": 461.55,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 62,
+   "role": "Bu Sari",
+   "start": 462.1,
+   "end": 465.52,
+   "text": "Dontol, kamu bilang ada data lain. Silakan.",
+   "words": [
+    {
+     "word": "Dontol,",
+     "start": 462.1,
+     "end": 463.07,
+     "source": "gap-fill"
+    },
+    {
+     "word": "kamu",
+     "start": 463.07,
+     "end": 463.33,
+     "source": "whisper"
+    },
+    {
+     "word": "bilang",
+     "start": 463.33,
+     "end": 463.59,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 463.59,
+     "end": 463.85,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 463.85,
+     "end": 464.07,
+     "source": "whisper"
+    },
+    {
+     "word": "lain.",
+     "start": 464.07,
+     "end": 464.49,
+     "source": "whisper"
+    },
+    {
+     "word": "Silakan.",
+     "start": 464.97,
+     "end": 465.41,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 63,
+   "role": "Dontol",
+   "start": 466.07,
+   "end": 472.05,
+   "text": "Saya mulai dari yang salah dulu, Bu. Presentasi Senin kemarin hanya memakai kode agen yang baru.",
+   "words": [
+    {
+     "word": "Saya",
+     "start": 466.07,
+     "end": 466.39,
+     "source": "whisper"
+    },
+    {
+     "word": "mulai",
+     "start": 466.39,
+     "end": 466.71,
+     "source": "whisper"
+    },
+    {
+     "word": "dari",
+     "start": 466.71,
+     "end": 466.85,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 466.85,
+     "end": 467.05,
+     "source": "whisper"
+    },
+    {
+     "word": "salah",
+     "start": 467.05,
+     "end": 467.27,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu,",
+     "start": 467.27,
+     "end": 467.63,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu.",
+     "start": 467.75,
+     "end": 467.85,
+     "source": "whisper"
+    },
+    {
+     "word": "Presentasi",
+     "start": 468.61,
+     "end": 469.11,
+     "source": "whisper"
+    },
+    {
+     "word": "Senin",
+     "start": 469.11,
+     "end": 469.33,
+     "source": "whisper"
+    },
+    {
+     "word": "kemarin",
+     "start": 469.33,
+     "end": 469.99,
+     "source": "whisper"
+    },
+    {
+     "word": "hanya",
+     "start": 469.99,
+     "end": 470.31,
+     "source": "whisper"
+    },
+    {
+     "word": "memakai",
+     "start": 470.31,
+     "end": 470.75,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 470.75,
+     "end": 470.93,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 470.93,
+     "end": 471.27,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 471.27,
+     "end": 471.41,
+     "source": "whisper"
+    },
+    {
+     "word": "baru.",
+     "start": 471.41,
+     "end": 471.77,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 64,
+   "role": "Raka",
+   "start": 472.6,
+   "end": 475.268,
+   "text": "Karena kode lamanya sudah tidak dipakai, Tol.",
+   "words": [
+    {
+     "word": "Karena",
+     "start": 472.6,
+     "end": 472.83,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 472.83,
+     "end": 473.09,
+     "source": "whisper"
+    },
+    {
+     "word": "lamanya",
+     "start": 473.09,
+     "end": 473.71,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 473.71,
+     "end": 473.99,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 473.99,
+     "end": 474.15,
+     "source": "whisper"
+    },
+    {
+     "word": "dipakai,",
+     "start": 474.15,
+     "end": 474.67,
+     "source": "whisper"
+    },
+    {
+     "word": "Tol.",
+     "start": 474.87,
+     "end": 475.268,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 65,
+   "role": "Dontol",
+   "start": 475.818,
+   "end": 483.378,
+   "text": "Betul, sudah tidak dipakai. Tapi kiriman sebelum agen pindah tercatat di kode lama, jadi harus ikut dihitung.",
+   "words": [
+    {
+     "word": "Betul,",
+     "start": 475.818,
+     "end": 476.27,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 476.73,
+     "end": 477.01,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 477.01,
+     "end": 477.17,
+     "source": "whisper"
+    },
+    {
+     "word": "dipakai.",
+     "start": 477.17,
+     "end": 477.81,
+     "source": "whisper"
+    },
+    {
+     "word": "Tapi",
+     "start": 478.33,
+     "end": 478.65,
+     "source": "whisper"
+    },
+    {
+     "word": "kiriman",
+     "start": 478.65,
+     "end": 478.99,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 478.99,
+     "end": 479.35,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 479.35,
+     "end": 479.63,
+     "source": "whisper"
+    },
+    {
+     "word": "pindah",
+     "start": 479.63,
+     "end": 480.13,
+     "source": "whisper"
+    },
+    {
+     "word": "tercatat",
+     "start": 480.13,
+     "end": 480.73,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 480.73,
+     "end": 480.87,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 480.87,
+     "end": 481.05,
+     "source": "whisper"
+    },
+    {
+     "word": "lama,",
+     "start": 481.05,
+     "end": 481.39,
+     "source": "whisper"
+    },
+    {
+     "word": "jadi",
+     "start": 481.83,
+     "end": 482.11,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 482.11,
+     "end": 482.49,
+     "source": "whisper"
+    },
+    {
+     "word": "ikut",
+     "start": 482.49,
+     "end": 482.81,
+     "source": "whisper"
+    },
+    {
+     "word": "dihitung.",
+     "start": 482.81,
+     "end": 483.13,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 66,
+   "role": "Nadia",
+   "start": 483.928,
+   "end": 491.348,
+   "text": "Ini gabungannya, Bu, 810 paket dalam tiga bulan yang sama. Buku agennya juga sudah kami cocokkan kemarin sore.",
+   "words": [
+    {
+     "word": "Ini",
+     "start": 483.928,
+     "end": 484.17,
+     "source": "gap-fill"
+    },
+    {
+     "word": "gabungannya,",
+     "start": 484.17,
+     "end": 484.77,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu,",
+     "start": 484.77,
+     "end": 484.97,
+     "source": "whisper"
+    },
+    {
+     "word": "810",
+     "start": 485.47,
+     "end": 486.25,
+     "source": "whisper"
+    },
+    {
+     "word": "paket",
+     "start": 486.25,
+     "end": 486.87,
+     "source": "whisper"
+    },
+    {
+     "word": "dalam",
+     "start": 486.87,
+     "end": 487.11,
+     "source": "whisper"
+    },
+    {
+     "word": "tiga",
+     "start": 487.11,
+     "end": 487.35,
+     "source": "whisper"
+    },
+    {
+     "word": "bulan",
+     "start": 487.35,
+     "end": 487.67,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 487.67,
+     "end": 487.79,
+     "source": "whisper"
+    },
+    {
+     "word": "sama.",
+     "start": 487.79,
+     "end": 488.05,
+     "source": "whisper"
+    },
+    {
+     "word": "Buku",
+     "start": 488.83,
+     "end": 489.15,
+     "source": "whisper"
+    },
+    {
+     "word": "agennya",
+     "start": 489.15,
+     "end": 489.63,
+     "source": "whisper"
+    },
+    {
+     "word": "juga",
+     "start": 489.63,
+     "end": 489.81,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 489.81,
+     "end": 490.05,
+     "source": "whisper"
+    },
+    {
+     "word": "kami",
+     "start": 490.05,
+     "end": 490.29,
+     "source": "whisper"
+    },
+    {
+     "word": "cocokkan",
+     "start": 490.29,
+     "end": 490.71,
+     "source": "whisper"
+    },
+    {
+     "word": "kemarin",
+     "start": 490.71,
+     "end": 491.03,
+     "source": "whisper"
+    },
+    {
+     "word": "sore.",
+     "start": 491.03,
+     "end": 491.25,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 67,
+   "role": "Bu Sari",
+   "start": 491.898,
+   "end": 497.188,
+   "text": "Kalau digabung, jumlahnya lewat batas sewa. Kenapa kode lamanya bisa tertinggal?",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 491.898,
+     "end": 492.13,
+     "source": "whisper"
+    },
+    {
+     "word": "digabung,",
+     "start": 492.13,
+     "end": 492.79,
+     "source": "whisper"
+    },
+    {
+     "word": "jumlahnya",
+     "start": 493.17,
+     "end": 493.71,
+     "source": "whisper"
+    },
+    {
+     "word": "lewat",
+     "start": 493.71,
+     "end": 493.97,
+     "source": "whisper"
+    },
+    {
+     "word": "batas",
+     "start": 493.97,
+     "end": 494.29,
+     "source": "whisper"
+    },
+    {
+     "word": "sewa.",
+     "start": 494.29,
+     "end": 494.71,
+     "source": "whisper"
+    },
+    {
+     "word": "Kenapa",
+     "start": 495.19,
+     "end": 495.57,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 495.57,
+     "end": 495.77,
+     "source": "whisper"
+    },
+    {
+     "word": "lamanya",
+     "start": 495.77,
+     "end": 496.19,
+     "source": "whisper"
+    },
+    {
+     "word": "bisa",
+     "start": 496.19,
+     "end": 496.37,
+     "source": "whisper"
+    },
+    {
+     "word": "tertinggal?",
+     "start": 496.37,
+     "end": 497.11,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 68,
+   "role": "Raka",
+   "start": 497.738,
+   "end": 501.684,
+   "text": "Saya tarik dari data kantor, Bu. Saya kira datanya sudah lengkap.",
+   "words": [
+    {
+     "word": "Saya",
+     "start": 497.75,
+     "end": 498.01,
+     "source": "whisper"
+    },
+    {
+     "word": "tarik",
+     "start": 498.01,
+     "end": 498.51,
+     "source": "whisper"
+    },
+    {
+     "word": "dari",
+     "start": 498.51,
+     "end": 498.73,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 498.73,
+     "end": 498.95,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor,",
+     "start": 498.95,
+     "end": 499.41,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu.",
+     "start": 499.41,
+     "end": 499.69,
+     "source": "whisper"
+    },
+    {
+     "word": "Saya",
+     "start": 500.17,
+     "end": 500.49,
+     "source": "whisper"
+    },
+    {
+     "word": "kira",
+     "start": 500.49,
+     "end": 500.71,
+     "source": "whisper"
+    },
+    {
+     "word": "datanya",
+     "start": 500.71,
+     "end": 501.01,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 501.01,
+     "end": 501.23,
+     "source": "whisper"
+    },
+    {
+     "word": "lengkap.",
+     "start": 501.23,
+     "end": 501.65,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 69,
+   "role": "Bu Sari",
+   "start": 502.234,
+   "end": 509.954,
+   "text": "Saya putuskan sekarang, agen tetap buka dan tidak ditutup Jumat ini. Laporan bulan depan harus pakai data gabungan.",
+   "words": [
+    {
+     "word": "Saya",
+     "start": 502.234,
+     "end": 502.53,
+     "source": "whisper"
+    },
+    {
+     "word": "putuskan",
+     "start": 502.53,
+     "end": 503.05,
+     "source": "whisper"
+    },
+    {
+     "word": "sekarang,",
+     "start": 503.05,
+     "end": 503.47,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 504.01,
+     "end": 504.29,
+     "source": "whisper"
+    },
+    {
+     "word": "tetap",
+     "start": 504.29,
+     "end": 504.59,
+     "source": "whisper"
+    },
+    {
+     "word": "buka",
+     "start": 504.59,
+     "end": 504.97,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 504.97,
+     "end": 505.29,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 505.29,
+     "end": 505.67,
+     "source": "whisper"
+    },
+    {
+     "word": "ditutup",
+     "start": 505.67,
+     "end": 506.13,
+     "source": "whisper"
+    },
+    {
+     "word": "Jumat",
+     "start": 506.13,
+     "end": 506.41,
+     "source": "whisper"
+    },
+    {
+     "word": "ini.",
+     "start": 506.41,
+     "end": 506.71,
+     "source": "whisper"
+    },
+    {
+     "word": "Laporan",
+     "start": 507.27,
+     "end": 507.71,
+     "source": "whisper"
+    },
+    {
+     "word": "bulan",
+     "start": 507.71,
+     "end": 507.93,
+     "source": "whisper"
+    },
+    {
+     "word": "depan",
+     "start": 507.93,
+     "end": 508.31,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 508.31,
+     "end": 508.73,
+     "source": "whisper"
+    },
+    {
+     "word": "pakai",
+     "start": 508.73,
+     "end": 509.03,
+     "source": "whisper"
+    },
+    {
+     "word": "data",
+     "start": 509.03,
+     "end": 509.29,
+     "source": "whisper"
+    },
+    {
+     "word": "gabungan.",
+     "start": 509.29,
+     "end": 509.91,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 70,
+   "role": "Bu Sari",
+   "start": 510.404,
+   "end": 518.034,
+   "text": "Raka, Dontol, kalian berdua perbaiki datanya minggu ini. Bulan depan Dontol yang presentasikan laporan agennya.",
+   "words": [
+    {
+     "word": "Raka,",
+     "start": 510.404,
+     "end": 511.19,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Dontol,",
+     "start": 511.19,
+     "end": 511.57,
+     "source": "whisper"
+    },
+    {
+     "word": "kalian",
+     "start": 511.95,
+     "end": 512.27,
+     "source": "whisper"
+    },
+    {
+     "word": "berdua",
+     "start": 512.27,
+     "end": 512.77,
+     "source": "whisper"
+    },
+    {
+     "word": "perbaiki",
+     "start": 512.77,
+     "end": 513.17,
+     "source": "whisper"
+    },
+    {
+     "word": "datanya",
+     "start": 513.17,
+     "end": 513.65,
+     "source": "whisper"
+    },
+    {
+     "word": "minggu",
+     "start": 513.65,
+     "end": 513.95,
+     "source": "whisper"
+    },
+    {
+     "word": "ini.",
+     "start": 513.95,
+     "end": 514.23,
+     "source": "whisper"
+    },
+    {
+     "word": "Bulan",
+     "start": 514.71,
+     "end": 514.99,
+     "source": "whisper"
+    },
+    {
+     "word": "depan",
+     "start": 514.99,
+     "end": 515.41,
+     "source": "whisper"
+    },
+    {
+     "word": "Dontol",
+     "start": 515.63,
+     "end": 516.11,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 516.11,
+     "end": 516.23,
+     "source": "whisper"
+    },
+    {
+     "word": "presentasikan",
+     "start": 516.23,
+     "end": 516.95,
+     "source": "whisper"
+    },
+    {
+     "word": "laporan",
+     "start": 516.95,
+     "end": 517.43,
+     "source": "whisper"
+    },
+    {
+     "word": "agennya.",
+     "start": 517.43,
+     "end": 517.97,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 71,
+   "role": "Narasi",
+   "start": 518.584,
+   "end": 529.674,
+   "text": "Agennya selamat, tapi aku tidak lolos begitu saja. Bulan depan aku harus berdiri lagi di depan ruangan ini, dan kali ini semua orang sudah menunggu aku bicara.",
+   "words": [
+    {
+     "word": "Agennya",
+     "start": 518.584,
+     "end": 518.99,
+     "source": "whisper"
+    },
+    {
+     "word": "selamat,",
+     "start": 518.99,
+     "end": 519.45,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 520.01,
+     "end": 520.39,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 520.39,
+     "end": 520.91,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 520.91,
+     "end": 521.13,
+     "source": "whisper"
+    },
+    {
+     "word": "lolos",
+     "start": 521.13,
+     "end": 521.59,
+     "source": "whisper"
+    },
+    {
+     "word": "begitu",
+     "start": 521.59,
+     "end": 521.81,
+     "source": "whisper"
+    },
+    {
+     "word": "saja.",
+     "start": 521.81,
+     "end": 522.23,
+     "source": "whisper"
+    },
+    {
+     "word": "Bulan",
+     "start": 523.01,
+     "end": 523.37,
+     "source": "whisper"
+    },
+    {
+     "word": "depan",
+     "start": 523.37,
+     "end": 523.75,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 523.91,
+     "end": 524.05,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 524.05,
+     "end": 524.27,
+     "source": "whisper"
+    },
+    {
+     "word": "berdiri",
+     "start": 524.27,
+     "end": 524.63,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi",
+     "start": 524.63,
+     "end": 525.03,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 525.03,
+     "end": 525.19,
+     "source": "whisper"
+    },
+    {
+     "word": "depan",
+     "start": 525.19,
+     "end": 525.39,
+     "source": "whisper"
+    },
+    {
+     "word": "ruangan",
+     "start": 525.39,
+     "end": 525.65,
+     "source": "whisper"
+    },
+    {
+     "word": "ini,",
+     "start": 525.65,
+     "end": 525.99,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 526.41,
+     "end": 526.63,
+     "source": "whisper"
+    },
+    {
+     "word": "kali",
+     "start": 526.63,
+     "end": 526.85,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 526.85,
+     "end": 527.17,
+     "source": "whisper"
+    },
+    {
+     "word": "semua",
+     "start": 527.49,
+     "end": 527.77,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 527.77,
+     "end": 528.13,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 528.13,
+     "end": 528.37,
+     "source": "whisper"
+    },
+    {
+     "word": "menunggu",
+     "start": 528.37,
+     "end": 528.93,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 528.93,
+     "end": 529.11,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara.",
+     "start": 529.11,
+     "end": 529.51,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 72,
+   "role": "Narasi",
+   "start": 530.124,
+   "end": 537.724,
+   "text": "Aku duduk lagi pelan-pelan. Tanganku masih gemetar, tapi kali ini bukan karena aku tidak tahu harus bilang apa.",
+   "words": [
+    {
+     "word": "Aku",
+     "start": 530.124,
+     "end": 530.41,
+     "source": "whisper"
+    },
+    {
+     "word": "duduk",
+     "start": 530.41,
+     "end": 530.71,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi",
+     "start": 530.71,
+     "end": 531.13,
+     "source": "whisper"
+    },
+    {
+     "word": "pelan-pelan.",
+     "start": 531.13,
+     "end": 532.53,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Tanganku",
+     "start": 532.53,
+     "end": 532.93,
+     "source": "whisper"
+    },
+    {
+     "word": "masih",
+     "start": 532.93,
+     "end": 533.15,
+     "source": "whisper"
+    },
+    {
+     "word": "gemetar,",
+     "start": 533.15,
+     "end": 533.71,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 534.19,
+     "end": 534.59,
+     "source": "whisper"
+    },
+    {
+     "word": "kali",
+     "start": 534.59,
+     "end": 535.09,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 535.09,
+     "end": 535.37,
+     "source": "whisper"
+    },
+    {
+     "word": "bukan",
+     "start": 535.37,
+     "end": 535.61,
+     "source": "whisper"
+    },
+    {
+     "word": "karena",
+     "start": 535.61,
+     "end": 535.93,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 535.93,
+     "end": 536.15,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 536.15,
+     "end": 536.33,
+     "source": "whisper"
+    },
+    {
+     "word": "tahu",
+     "start": 536.33,
+     "end": 536.73,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 536.73,
+     "end": 536.95,
+     "source": "whisper"
+    },
+    {
+     "word": "bilang",
+     "start": 536.95,
+     "end": 537.15,
+     "source": "whisper"
+    },
+    {
+     "word": "apa.",
+     "start": 537.15,
+     "end": 537.53,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 73,
+   "role": "Raka",
+   "start": 538.274,
+   "end": 542.652,
+   "text": "Tol, di rapat Senin aku kelewatan ngomongnya. Maaf, ya.",
+   "words": [
+    {
+     "word": "Tol,",
+     "start": 538.274,
+     "end": 538.93,
+     "source": "gap-fill"
+    },
+    {
+     "word": "di",
+     "start": 538.93,
+     "end": 539.45,
+     "source": "whisper"
+    },
+    {
+     "word": "rapat",
+     "start": 539.45,
+     "end": 539.75,
+     "source": "whisper"
+    },
+    {
+     "word": "Senin",
+     "start": 539.75,
+     "end": 539.93,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 540.37,
+     "end": 540.83,
+     "source": "whisper"
+    },
+    {
+     "word": "kelewatan",
+     "start": 540.83,
+     "end": 541.33,
+     "source": "whisper"
+    },
+    {
+     "word": "ngomongnya.",
+     "start": 541.33,
+     "end": 541.77,
+     "source": "whisper"
+    },
+    {
+     "word": "Maaf,",
+     "start": 542.09,
+     "end": 542.51,
+     "source": "whisper"
+    },
+    {
+     "word": "ya.",
+     "start": 542.51,
+     "end": 542.652,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 74,
+   "role": "Dontol",
+   "start": 543.202,
+   "end": 547.252,
+   "text": "Tidak apa-apa. Aku juga memang lama kalau disuruh jawab langsung.",
+   "words": [
+    {
+     "word": "Tidak",
+     "start": 543.23,
+     "end": 543.47,
+     "source": "whisper"
+    },
+    {
+     "word": "apa-apa.",
+     "start": 543.47,
+     "end": 544.43,
+     "source": "gap-fill"
+    },
+    {
+     "word": "Aku",
+     "start": 544.43,
+     "end": 544.83,
+     "source": "whisper"
+    },
+    {
+     "word": "juga",
+     "start": 544.83,
+     "end": 545.07,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 545.07,
+     "end": 545.25,
+     "source": "whisper"
+    },
+    {
+     "word": "lama",
+     "start": 545.25,
+     "end": 545.67,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 545.67,
+     "end": 546.03,
+     "source": "whisper"
+    },
+    {
+     "word": "disuruh",
+     "start": 546.03,
+     "end": 546.37,
+     "source": "whisper"
+    },
+    {
+     "word": "jawab",
+     "start": 546.37,
+     "end": 546.59,
+     "source": "whisper"
+    },
+    {
+     "word": "langsung.",
+     "start": 546.59,
+     "end": 547.05,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 75,
+   "role": "Narasi",
+   "start": 547.802,
+   "end": 554.532,
+   "text": "Raka tetap paling cepat bicara di kantor kami. Aku tetap menulis dulu di buku kecilku sebelum berani menjawab.",
+   "words": [
+    {
+     "word": "Raka",
+     "start": 547.802,
+     "end": 548.17,
+     "source": "whisper"
+    },
+    {
+     "word": "tetap",
+     "start": 548.17,
+     "end": 548.63,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 548.63,
+     "end": 548.83,
+     "source": "whisper"
+    },
+    {
+     "word": "cepat",
+     "start": 548.83,
+     "end": 549.31,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara",
+     "start": 549.31,
+     "end": 549.67,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 549.67,
+     "end": 549.83,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor",
+     "start": 549.83,
+     "end": 550.05,
+     "source": "whisper"
+    },
+    {
+     "word": "kami.",
+     "start": 550.05,
+     "end": 550.37,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 551.03,
+     "end": 551.31,
+     "source": "whisper"
+    },
+    {
+     "word": "tetap",
+     "start": 551.31,
+     "end": 551.61,
+     "source": "whisper"
+    },
+    {
+     "word": "menulis",
+     "start": 551.61,
+     "end": 551.95,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu",
+     "start": 551.95,
+     "end": 552.29,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 552.29,
+     "end": 552.45,
+     "source": "whisper"
+    },
+    {
+     "word": "buku",
+     "start": 552.45,
+     "end": 552.63,
+     "source": "whisper"
+    },
+    {
+     "word": "kecilku",
+     "start": 552.63,
+     "end": 553.21,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 553.21,
+     "end": 553.77,
+     "source": "whisper"
+    },
+    {
+     "word": "berani",
+     "start": 553.77,
+     "end": 554.01,
+     "source": "whisper"
+    },
+    {
+     "word": "menjawab.",
+     "start": 554.01,
+     "end": 554.49,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 76,
+   "role": "Narasi",
+   "start": 557.532,
+   "end": 563.892,
+   "text": "Sebulan kemudian, aku berdiri lagi di ruangan yang sama buat presentasikan laporan agen Sukamaju.",
+   "words": [
+    {
+     "word": "Sebulan",
+     "start": 557.532,
+     "end": 557.97,
+     "source": "whisper"
+    },
+    {
+     "word": "kemudian,",
+     "start": 557.97,
+     "end": 558.49,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 559.03,
+     "end": 559.29,
+     "source": "whisper"
+    },
+    {
+     "word": "berdiri",
+     "start": 559.29,
+     "end": 559.61,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi",
+     "start": 559.61,
+     "end": 560.01,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 560.01,
+     "end": 560.15,
+     "source": "whisper"
+    },
+    {
+     "word": "ruangan",
+     "start": 560.15,
+     "end": 560.41,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 560.41,
+     "end": 560.59,
+     "source": "whisper"
+    },
+    {
+     "word": "sama",
+     "start": 560.59,
+     "end": 560.99,
+     "source": "whisper"
+    },
+    {
+     "word": "buat",
+     "start": 560.99,
+     "end": 561.49,
+     "source": "whisper"
+    },
+    {
+     "word": "presentasikan",
+     "start": 561.49,
+     "end": 562.25,
+     "source": "whisper"
+    },
+    {
+     "word": "laporan",
+     "start": 562.25,
+     "end": 562.77,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 562.77,
+     "end": 563.07,
+     "source": "whisper"
+    },
+    {
+     "word": "Sukamaju.",
+     "start": 563.07,
+     "end": 563.63,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 77,
+   "role": "Bu Sari",
+   "start": 564.442,
+   "end": 567.933,
+   "text": "Dontol, bulan ini agen Sukamaju bagaimana?",
+   "words": [
+    {
+     "word": "Dontol,",
+     "start": 564.442,
+     "end": 565.53,
+     "source": "gap-fill"
+    },
+    {
+     "word": "bulan",
+     "start": 565.53,
+     "end": 565.85,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 565.85,
+     "end": 566.11,
+     "source": "whisper"
+    },
+    {
+     "word": "agen",
+     "start": 566.11,
+     "end": 566.61,
+     "source": "whisper"
+    },
+    {
+     "word": "Sukamaju",
+     "start": 566.61,
+     "end": 567.25,
+     "source": "whisper"
+    },
+    {
+     "word": "bagaimana?",
+     "start": 567.25,
+     "end": 567.79,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 78,
+   "role": "Dontol",
+   "start": 568.483,
+   "end": 573.683,
+   "text": "Bulan ini datanya sudah gabungan, Bu, dan jumlahnya tetap lewat batas sewanya.",
+   "words": [
+    {
+     "word": "Bulan",
+     "start": 568.483,
+     "end": 568.83,
+     "source": "gap-fill"
+    },
+    {
+     "word": "ini",
+     "start": 568.83,
+     "end": 569.15,
+     "source": "whisper"
+    },
+    {
+     "word": "datanya",
+     "start": 569.15,
+     "end": 569.69,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 569.69,
+     "end": 569.91,
+     "source": "whisper"
+    },
+    {
+     "word": "gabungan,",
+     "start": 569.91,
+     "end": 570.51,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu,",
+     "start": 570.51,
+     "end": 570.69,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 570.69,
+     "end": 571.37,
+     "source": "whisper"
+    },
+    {
+     "word": "jumlahnya",
+     "start": 571.37,
+     "end": 571.99,
+     "source": "whisper"
+    },
+    {
+     "word": "tetap",
+     "start": 571.99,
+     "end": 572.53,
+     "source": "whisper"
+    },
+    {
+     "word": "lewat",
+     "start": 572.53,
+     "end": 572.73,
+     "source": "whisper"
+    },
+    {
+     "word": "batas",
+     "start": 572.73,
+     "end": 573.03,
+     "source": "whisper"
+    },
+    {
+     "word": "sewanya.",
+     "start": 573.03,
+     "end": 573.51,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 79,
+   "role": "Raka",
+   "start": 574.233,
+   "end": 579.987,
+   "text": "Datanya sudah aku cek bareng Dontol kemarin, Bu. Kali ini tidak ada kode yang tertinggal.",
+   "words": [
+    {
+     "word": "Datanya",
+     "start": 574.233,
+     "end": 574.89,
+     "source": "whisper"
+    },
+    {
+     "word": "sudah",
+     "start": 574.89,
+     "end": 575.47,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 575.47,
+     "end": 575.85,
+     "source": "whisper"
+    },
+    {
+     "word": "cek",
+     "start": 575.85,
+     "end": 576.15,
+     "source": "whisper"
+    },
+    {
+     "word": "bareng",
+     "start": 576.15,
+     "end": 576.45,
+     "source": "whisper"
+    },
+    {
+     "word": "Dontol",
+     "start": 576.45,
+     "end": 576.79,
+     "source": "whisper"
+    },
+    {
+     "word": "kemarin,",
+     "start": 576.79,
+     "end": 577.25,
+     "source": "whisper"
+    },
+    {
+     "word": "Bu.",
+     "start": 577.25,
+     "end": 577.45,
+     "source": "whisper"
+    },
+    {
+     "word": "Kali",
+     "start": 578.03,
+     "end": 578.29,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 578.29,
+     "end": 578.57,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 578.57,
+     "end": 578.89,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 578.89,
+     "end": 579.09,
+     "source": "whisper"
+    },
+    {
+     "word": "kode",
+     "start": 579.09,
+     "end": 579.29,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 579.29,
+     "end": 579.47,
+     "source": "whisper"
+    },
+    {
+     "word": "tertinggal.",
+     "start": 579.47,
+     "end": 579.95,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 80,
+   "role": "Narasi",
+   "start": 580.537,
+   "end": 589.577,
+   "text": "Raka masih bicara paling cepat di kantor kami, tapi pagi itu dia menunggu sampai aku selesai bicara, dan tidak ada satu orang pun yang ketawa.",
+   "words": [
+    {
+     "word": "Raka",
+     "start": 580.537,
+     "end": 580.85,
+     "source": "whisper"
+    },
+    {
+     "word": "masih",
+     "start": 580.85,
+     "end": 581.11,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara",
+     "start": 581.11,
+     "end": 581.47,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 581.47,
+     "end": 581.91,
+     "source": "whisper"
+    },
+    {
+     "word": "cepat",
+     "start": 581.91,
+     "end": 582.47,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 582.47,
+     "end": 582.61,
+     "source": "whisper"
+    },
+    {
+     "word": "kantor",
+     "start": 582.61,
+     "end": 582.83,
+     "source": "whisper"
+    },
+    {
+     "word": "kami,",
+     "start": 582.83,
+     "end": 583.13,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 583.63,
+     "end": 584.01,
+     "source": "whisper"
+    },
+    {
+     "word": "pagi",
+     "start": 584.01,
+     "end": 584.37,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 584.37,
+     "end": 584.69,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 584.69,
+     "end": 585.03,
+     "source": "whisper"
+    },
+    {
+     "word": "menunggu",
+     "start": 585.03,
+     "end": 585.55,
+     "source": "whisper"
+    },
+    {
+     "word": "sampai",
+     "start": 585.55,
+     "end": 585.81,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 585.81,
+     "end": 586.23,
+     "source": "whisper"
+    },
+    {
+     "word": "selesai",
+     "start": 586.23,
+     "end": 586.59,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara,",
+     "start": 586.59,
+     "end": 586.99,
+     "source": "whisper"
+    },
+    {
+     "word": "dan",
+     "start": 586.99,
+     "end": 587.61,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 587.61,
+     "end": 587.81,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 587.81,
+     "end": 588.03,
+     "source": "whisper"
+    },
+    {
+     "word": "satu",
+     "start": 588.03,
+     "end": 588.49,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 588.49,
+     "end": 588.75,
+     "source": "whisper"
+    },
+    {
+     "word": "pun",
+     "start": 588.75,
+     "end": 588.97,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 588.97,
+     "end": 589.09,
+     "source": "whisper"
+    },
+    {
+     "word": "ketawa.",
+     "start": 589.09,
+     "end": 589.43,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 81,
+   "role": "Narasi",
+   "start": 590.027,
+   "end": 595.747,
+   "text": "Aku tetap menulis dulu sebelum menjawab, karena memang begitu caraku memastikan jawabanku benar.",
+   "words": [
+    {
+     "word": "Aku",
+     "start": 590.027,
+     "end": 590.31,
+     "source": "whisper"
+    },
+    {
+     "word": "tetap",
+     "start": 590.31,
+     "end": 590.61,
+     "source": "whisper"
+    },
+    {
+     "word": "menulis",
+     "start": 590.61,
+     "end": 590.95,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu",
+     "start": 590.95,
+     "end": 591.29,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 591.29,
+     "end": 591.63,
+     "source": "whisper"
+    },
+    {
+     "word": "menjawab,",
+     "start": 591.63,
+     "end": 592.07,
+     "source": "whisper"
+    },
+    {
+     "word": "karena",
+     "start": 592.07,
+     "end": 592.81,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 592.81,
+     "end": 593.05,
+     "source": "whisper"
+    },
+    {
+     "word": "begitu",
+     "start": 593.05,
+     "end": 593.47,
+     "source": "whisper"
+    },
+    {
+     "word": "caraku",
+     "start": 593.47,
+     "end": 594.05,
+     "source": "whisper"
+    },
+    {
+     "word": "memastikan",
+     "start": 594.05,
+     "end": 594.59,
+     "source": "whisper"
+    },
+    {
+     "word": "jawabanku",
+     "start": 594.59,
+     "end": 595.23,
+     "source": "whisper"
+    },
+    {
+     "word": "benar.",
+     "start": 595.23,
+     "end": 595.63,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 82,
+   "role": "Narasi",
+   "start": 596.197,
+   "end": 598.097,
+   "text": "Tong kosong nyaring bunyinya.",
+   "words": [
+    {
+     "word": "Tong",
+     "start": 596.197,
+     "end": 596.563,
+     "source": "gap-fill"
+    },
+    {
+     "word": "kosong",
+     "start": 596.563,
+     "end": 596.93,
+     "source": "gap-fill"
+    },
+    {
+     "word": "nyaring",
+     "start": 596.93,
+     "end": 597.29,
+     "source": "whisper"
+    },
+    {
+     "word": "bunyinya.",
+     "start": 597.29,
+     "end": 598.01,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 83,
+   "role": "Narasi",
+   "start": 598.547,
+   "end": 612.437,
+   "text": "Raka memang paling nyaring di ruangan itu, tapi pagi itu datanya yang kosong. Sedangkan aku yang paling lama bicara, bukan karena kepalaku kosong. Aku cuma harus memeriksa jawabanku dulu sebelum berani mengucapkannya.",
+   "words": [
+    {
+     "word": "Raka",
+     "start": 598.547,
+     "end": 598.97,
+     "source": "whisper"
+    },
+    {
+     "word": "memang",
+     "start": 598.97,
+     "end": 599.17,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 599.17,
+     "end": 599.49,
+     "source": "whisper"
+    },
+    {
+     "word": "nyaring",
+     "start": 599.49,
+     "end": 599.93,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 599.93,
+     "end": 600.13,
+     "source": "whisper"
+    },
+    {
+     "word": "ruangan",
+     "start": 600.13,
+     "end": 600.37,
+     "source": "whisper"
+    },
+    {
+     "word": "itu,",
+     "start": 600.37,
+     "end": 600.69,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 601.21,
+     "end": 601.63,
+     "source": "whisper"
+    },
+    {
+     "word": "pagi",
+     "start": 601.63,
+     "end": 602.05,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 602.05,
+     "end": 602.31,
+     "source": "whisper"
+    },
+    {
+     "word": "datanya",
+     "start": 602.31,
+     "end": 602.97,
+     "source": "gap-fill"
+    },
+    {
+     "word": "yang",
+     "start": 602.97,
+     "end": 603.15,
+     "source": "whisper"
+    },
+    {
+     "word": "kosong.",
+     "start": 603.15,
+     "end": 603.57,
+     "source": "whisper"
+    },
+    {
+     "word": "Sedangkan",
+     "start": 604.21,
+     "end": 604.59,
+     "source": "whisper"
+    },
+    {
+     "word": "aku",
+     "start": 604.59,
+     "end": 604.95,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 604.95,
+     "end": 605.15,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 605.15,
+     "end": 605.47,
+     "source": "whisper"
+    },
+    {
+     "word": "lama",
+     "start": 605.47,
+     "end": 605.65,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara,",
+     "start": 605.65,
+     "end": 606.15,
+     "source": "whisper"
+    },
+    {
+     "word": "bukan",
+     "start": 606.61,
+     "end": 606.93,
+     "source": "whisper"
+    },
+    {
+     "word": "karena",
+     "start": 606.93,
+     "end": 607.19,
+     "source": "whisper"
+    },
+    {
+     "word": "kepalaku",
+     "start": 607.19,
+     "end": 607.61,
+     "source": "whisper"
+    },
+    {
+     "word": "kosong.",
+     "start": 607.61,
+     "end": 608.25,
+     "source": "whisper"
+    },
+    {
+     "word": "Aku",
+     "start": 608.73,
+     "end": 608.95,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 608.95,
+     "end": 609.15,
+     "source": "whisper"
+    },
+    {
+     "word": "harus",
+     "start": 609.15,
+     "end": 609.39,
+     "source": "whisper"
+    },
+    {
+     "word": "memeriksa",
+     "start": 609.39,
+     "end": 609.85,
+     "source": "whisper"
+    },
+    {
+     "word": "jawabanku",
+     "start": 609.85,
+     "end": 610.39,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu",
+     "start": 610.39,
+     "end": 610.71,
+     "source": "whisper"
+    },
+    {
+     "word": "sebelum",
+     "start": 610.71,
+     "end": 611.19,
+     "source": "whisper"
+    },
+    {
+     "word": "berani",
+     "start": 611.19,
+     "end": 611.53,
+     "source": "whisper"
+    },
+    {
+     "word": "mengucapkannya.",
+     "start": 611.53,
+     "end": 612.27,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 84,
+   "role": "Narasi",
+   "start": 612.887,
+   "end": 626.987,
+   "text": "Kalau di sekitarmu ada orang yang lama menjawab, jangan langsung kamu cap dia bodoh. Mungkin kepalanya lagi bekerja, tapi mulutnya belum menyusul. Mungkin dia takut salah, karena sekali dia bicara, orang langsung menertawakannya.",
+   "words": [
+    {
+     "word": "Kalau",
+     "start": 612.887,
+     "end": 613.13,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 613.13,
+     "end": 613.27,
+     "source": "whisper"
+    },
+    {
+     "word": "sekitarmu",
+     "start": 613.27,
+     "end": 613.81,
+     "source": "whisper"
+    },
+    {
+     "word": "ada",
+     "start": 613.81,
+     "end": 613.99,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 613.99,
+     "end": 614.23,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 614.23,
+     "end": 614.41,
+     "source": "whisper"
+    },
+    {
+     "word": "lama",
+     "start": 614.41,
+     "end": 614.77,
+     "source": "whisper"
+    },
+    {
+     "word": "menjawab,",
+     "start": 614.77,
+     "end": 615.41,
+     "source": "whisper"
+    },
+    {
+     "word": "jangan",
+     "start": 615.79,
+     "end": 615.99,
+     "source": "whisper"
+    },
+    {
+     "word": "langsung",
+     "start": 615.99,
+     "end": 616.31,
+     "source": "whisper"
+    },
+    {
+     "word": "kamu",
+     "start": 616.31,
+     "end": 616.51,
+     "source": "whisper"
+    },
+    {
+     "word": "cap",
+     "start": 616.51,
+     "end": 616.77,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 616.77,
+     "end": 616.97,
+     "source": "whisper"
+    },
+    {
+     "word": "bodoh.",
+     "start": 616.97,
+     "end": 617.45,
+     "source": "whisper"
+    },
+    {
+     "word": "Mungkin",
+     "start": 617.95,
+     "end": 618.39,
+     "source": "whisper"
+    },
+    {
+     "word": "kepalanya",
+     "start": 618.39,
+     "end": 618.87,
+     "source": "whisper"
+    },
+    {
+     "word": "lagi",
+     "start": 618.87,
+     "end": 619.07,
+     "source": "whisper"
+    },
+    {
+     "word": "bekerja,",
+     "start": 619.07,
+     "end": 619.63,
+     "source": "whisper"
+    },
+    {
+     "word": "tapi",
+     "start": 620.01,
+     "end": 620.33,
+     "source": "whisper"
+    },
+    {
+     "word": "mulutnya",
+     "start": 620.33,
+     "end": 620.81,
+     "source": "whisper"
+    },
+    {
+     "word": "belum",
+     "start": 620.81,
+     "end": 620.97,
+     "source": "whisper"
+    },
+    {
+     "word": "menyusul.",
+     "start": 620.97,
+     "end": 621.51,
+     "source": "whisper"
+    },
+    {
+     "word": "Mungkin",
+     "start": 621.51,
+     "end": 622.45,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 622.45,
+     "end": 622.61,
+     "source": "whisper"
+    },
+    {
+     "word": "takut",
+     "start": 622.61,
+     "end": 622.91,
+     "source": "whisper"
+    },
+    {
+     "word": "salah,",
+     "start": 622.91,
+     "end": 623.21,
+     "source": "whisper"
+    },
+    {
+     "word": "karena",
+     "start": 623.67,
+     "end": 623.89,
+     "source": "whisper"
+    },
+    {
+     "word": "sekali",
+     "start": 623.89,
+     "end": 624.15,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 624.15,
+     "end": 624.43,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara,",
+     "start": 624.43,
+     "end": 624.85,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 625.19,
+     "end": 625.47,
+     "source": "whisper"
+    },
+    {
+     "word": "langsung",
+     "start": 625.47,
+     "end": 626.03,
+     "source": "whisper"
+    },
+    {
+     "word": "menertawakannya.",
+     "start": 626.03,
+     "end": 626.83,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 85,
+   "role": "Narasi",
+   "start": 627.437,
+   "end": 633.577,
+   "text": "Dia bukan tidak punya jawaban. Dia cuma butuh waktu yang tidak pernah dikasih orang-orang di sekitarnya.",
+   "words": [
+    {
+     "word": "Dia",
+     "start": 627.45,
+     "end": 627.73,
+     "source": "whisper"
+    },
+    {
+     "word": "bukan",
+     "start": 627.73,
+     "end": 627.95,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 627.95,
+     "end": 628.21,
+     "source": "whisper"
+    },
+    {
+     "word": "punya",
+     "start": 628.21,
+     "end": 628.45,
+     "source": "whisper"
+    },
+    {
+     "word": "jawaban.",
+     "start": 628.45,
+     "end": 629.03,
+     "source": "whisper"
+    },
+    {
+     "word": "Dia",
+     "start": 629.79,
+     "end": 629.95,
+     "source": "whisper"
+    },
+    {
+     "word": "cuma",
+     "start": 629.95,
+     "end": 630.13,
+     "source": "whisper"
+    },
+    {
+     "word": "butuh",
+     "start": 630.13,
+     "end": 630.45,
+     "source": "whisper"
+    },
+    {
+     "word": "waktu",
+     "start": 630.45,
+     "end": 630.81,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 630.81,
+     "end": 631.07,
+     "source": "whisper"
+    },
+    {
+     "word": "tidak",
+     "start": 631.07,
+     "end": 631.43,
+     "source": "whisper"
+    },
+    {
+     "word": "pernah",
+     "start": 631.43,
+     "end": 631.83,
+     "source": "whisper"
+    },
+    {
+     "word": "dikasih",
+     "start": 631.83,
+     "end": 632.25,
+     "source": "whisper"
+    },
+    {
+     "word": "orang-orang",
+     "start": 632.25,
+     "end": 632.73,
+     "source": "gap-fill"
+    },
+    {
+     "word": "di",
+     "start": 632.73,
+     "end": 632.93,
+     "source": "whisper"
+    },
+    {
+     "word": "sekitarnya.",
+     "start": 632.93,
+     "end": 633.39,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 86,
+   "role": "Narasi",
+   "start": 634.027,
+   "end": 646.897,
+   "text": "Besok kalau kamu ketemu orang seperti aku, tunggu sampai dia selesai bicara. Jangan dipotong, jangan diketawain. Kalau dia kelihatan bingung, tanya saja pelan-pelan, \\\"Kamu mau nulis dulu?\\\"",
+   "words": [
+    {
+     "word": "Besok",
+     "start": 634.027,
+     "end": 634.43,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 634.67,
+     "end": 634.83,
+     "source": "whisper"
+    },
+    {
+     "word": "kamu",
+     "start": 634.83,
+     "end": 635.11,
+     "source": "whisper"
+    },
+    {
+     "word": "ketemu",
+     "start": 635.11,
+     "end": 635.37,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 635.37,
+     "end": 635.63,
+     "source": "whisper"
+    },
+    {
+     "word": "seperti",
+     "start": 635.63,
+     "end": 635.85,
+     "source": "whisper"
+    },
+    {
+     "word": "aku,",
+     "start": 635.85,
+     "end": 636.33,
+     "source": "whisper"
+    },
+    {
+     "word": "tunggu",
+     "start": 636.87,
+     "end": 637.23,
+     "source": "whisper"
+    },
+    {
+     "word": "sampai",
+     "start": 637.23,
+     "end": 637.51,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 637.51,
+     "end": 637.77,
+     "source": "whisper"
+    },
+    {
+     "word": "selesai",
+     "start": 637.77,
+     "end": 638.11,
+     "source": "whisper"
+    },
+    {
+     "word": "bicara.",
+     "start": 638.11,
+     "end": 638.53,
+     "source": "whisper"
+    },
+    {
+     "word": "Jangan",
+     "start": 639.13,
+     "end": 639.37,
+     "source": "whisper"
+    },
+    {
+     "word": "dipotong,",
+     "start": 639.37,
+     "end": 639.97,
+     "source": "whisper"
+    },
+    {
+     "word": "jangan",
+     "start": 640.21,
+     "end": 640.63,
+     "source": "whisper"
+    },
+    {
+     "word": "diketawain.",
+     "start": 640.63,
+     "end": 641.39,
+     "source": "whisper"
+    },
+    {
+     "word": "Kalau",
+     "start": 641.95,
+     "end": 642.25,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 642.25,
+     "end": 642.43,
+     "source": "whisper"
+    },
+    {
+     "word": "kelihatan",
+     "start": 642.43,
+     "end": 642.83,
+     "source": "whisper"
+    },
+    {
+     "word": "bingung,",
+     "start": 642.83,
+     "end": 643.21,
+     "source": "whisper"
+    },
+    {
+     "word": "tanya",
+     "start": 643.61,
+     "end": 643.83,
+     "source": "whisper"
+    },
+    {
+     "word": "saja",
+     "start": 643.83,
+     "end": 644.15,
+     "source": "whisper"
+    },
+    {
+     "word": "pelan-pelan,",
+     "start": 644.15,
+     "end": 645.35,
+     "source": "gap-fill"
+    },
+    {
+     "word": "\\\"Kamu",
+     "start": 645.35,
+     "end": 645.65,
+     "source": "whisper"
+    },
+    {
+     "word": "mau",
+     "start": 645.65,
+     "end": 646.11,
+     "source": "whisper"
+    },
+    {
+     "word": "nulis",
+     "start": 646.11,
+     "end": 646.41,
+     "source": "whisper"
+    },
+    {
+     "word": "dulu?\\\"",
+     "start": 646.41,
+     "end": 646.69,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 87,
+   "role": "Narasi",
+   "start": 647.347,
+   "end": 650.897,
+   "text": "Kadang satu kalimat itu cukup buat bikin dia berani menjawab.",
+   "words": [
+    {
+     "word": "Kadang",
+     "start": 647.37,
+     "end": 647.63,
+     "source": "whisper"
+    },
+    {
+     "word": "satu",
+     "start": 647.63,
+     "end": 647.85,
+     "source": "whisper"
+    },
+    {
+     "word": "kalimat",
+     "start": 647.85,
+     "end": 648.17,
+     "source": "whisper"
+    },
+    {
+     "word": "itu",
+     "start": 648.17,
+     "end": 648.61,
+     "source": "whisper"
+    },
+    {
+     "word": "cukup",
+     "start": 648.61,
+     "end": 649.27,
+     "source": "whisper"
+    },
+    {
+     "word": "buat",
+     "start": 649.27,
+     "end": 649.49,
+     "source": "whisper"
+    },
+    {
+     "word": "bikin",
+     "start": 649.49,
+     "end": 649.79,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 649.79,
+     "end": 649.93,
+     "source": "whisper"
+    },
+    {
+     "word": "berani",
+     "start": 649.93,
+     "end": 650.41,
+     "source": "whisper"
+    },
+    {
+     "word": "menjawab.",
+     "start": 650.41,
+     "end": 650.87,
+     "source": "whisper"
+    }
+   ]
+  },
+  {
+   "idx": 88,
+   "role": "Narasi",
+   "start": 651.347,
+   "end": 666.617,
+   "text": "Di sekitarmu, siapa orang yang paling sering dibilang lemot padahal belum tentu dia bodoh? Tulis di komentar. Dan kalau kamu kenal orang yang selalu lama menjawab, kirim cerita ini ke dia. Biar dia tahu, diamnya bukan berarti kosong.",
+   "words": [
+    {
+     "word": "Di",
+     "start": 651.347,
+     "end": 651.55,
+     "source": "gap-fill"
+    },
+    {
+     "word": "sekitarmu,",
+     "start": 651.55,
+     "end": 652.13,
+     "source": "whisper"
+    },
+    {
+     "word": "siapa",
+     "start": 652.65,
+     "end": 652.95,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 652.95,
+     "end": 653.17,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 653.17,
+     "end": 653.39,
+     "source": "whisper"
+    },
+    {
+     "word": "paling",
+     "start": 653.39,
+     "end": 653.79,
+     "source": "whisper"
+    },
+    {
+     "word": "sering",
+     "start": 653.79,
+     "end": 654.15,
+     "source": "whisper"
+    },
+    {
+     "word": "dibilang",
+     "start": 654.15,
+     "end": 654.51,
+     "source": "whisper"
+    },
+    {
+     "word": "lemot",
+     "start": 654.51,
+     "end": 654.91,
+     "source": "whisper"
+    },
+    {
+     "word": "padahal",
+     "start": 654.91,
+     "end": 655.59,
+     "source": "whisper"
+    },
+    {
+     "word": "belum",
+     "start": 655.59,
+     "end": 655.79,
+     "source": "whisper"
+    },
+    {
+     "word": "tentu",
+     "start": 655.79,
+     "end": 656.23,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 656.23,
+     "end": 656.41,
+     "source": "whisper"
+    },
+    {
+     "word": "bodoh?",
+     "start": 656.41,
+     "end": 656.83,
+     "source": "whisper"
+    },
+    {
+     "word": "Tulis",
+     "start": 657.17,
+     "end": 657.47,
+     "source": "whisper"
+    },
+    {
+     "word": "di",
+     "start": 657.47,
+     "end": 657.59,
+     "source": "whisper"
+    },
+    {
+     "word": "komentar.",
+     "start": 657.59,
+     "end": 658.01,
+     "source": "whisper"
+    },
+    {
+     "word": "Dan",
+     "start": 658.63,
+     "end": 658.77,
+     "source": "whisper"
+    },
+    {
+     "word": "kalau",
+     "start": 658.77,
+     "end": 659.05,
+     "source": "whisper"
+    },
+    {
+     "word": "kamu",
+     "start": 659.05,
+     "end": 659.27,
+     "source": "whisper"
+    },
+    {
+     "word": "kenal",
+     "start": 659.27,
+     "end": 659.67,
+     "source": "whisper"
+    },
+    {
+     "word": "orang",
+     "start": 659.67,
+     "end": 659.91,
+     "source": "whisper"
+    },
+    {
+     "word": "yang",
+     "start": 659.91,
+     "end": 660.09,
+     "source": "whisper"
+    },
+    {
+     "word": "selalu",
+     "start": 660.09,
+     "end": 660.67,
+     "source": "whisper"
+    },
+    {
+     "word": "lama",
+     "start": 660.67,
+     "end": 660.83,
+     "source": "whisper"
+    },
+    {
+     "word": "menjawab,",
+     "start": 660.83,
+     "end": 661.47,
+     "source": "whisper"
+    },
+    {
+     "word": "kirim",
+     "start": 661.79,
+     "end": 662.07,
+     "source": "whisper"
+    },
+    {
+     "word": "cerita",
+     "start": 662.07,
+     "end": 662.39,
+     "source": "whisper"
+    },
+    {
+     "word": "ini",
+     "start": 662.39,
+     "end": 662.55,
+     "source": "whisper"
+    },
+    {
+     "word": "ke",
+     "start": 662.55,
+     "end": 662.67,
+     "source": "whisper"
+    },
+    {
+     "word": "dia.",
+     "start": 662.67,
+     "end": 662.87,
+     "source": "whisper"
+    },
+    {
+     "word": "Biar",
+     "start": 663.39,
+     "end": 663.57,
+     "source": "whisper"
+    },
+    {
+     "word": "dia",
+     "start": 663.57,
+     "end": 663.69,
+     "source": "whisper"
+    },
+    {
+     "word": "tahu,",
+     "start": 663.69,
+     "end": 664.07,
+     "source": "whisper"
+    },
+    {
+     "word": "diamnya",
+     "start": 664.51,
+     "end": 665.07,
+     "source": "whisper"
+    },
+    {
+     "word": "bukan",
+     "start": 665.07,
+     "end": 665.43,
+     "source": "whisper"
+    },
+    {
+     "word": "berarti",
+     "start": 665.43,
+     "end": 665.85,
+     "source": "whisper"
+    },
+    {
+     "word": "kosong.",
+     "start": 665.85,
+     "end": 666.49,
+     "source": "whisper"
+    }
+   ]
+  }
+ ]
+}
