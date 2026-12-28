@@ -135,8 +135,8 @@ export class Actor {
     const step = p.phase * Math.PI * 2;
     for (const L of this.layers) {
       let rz = 0;
-      if (L.name === "legs") rz = p.walk ? -Math.sin(step) * 0.035 : 0;
-      else if (L.name === "arms") rz = (p.walk ? Math.sin(step) * 0.05 : 0) + Math.sin(p.t * 1.6 + p.ph) * 0.012 * (1 + p.energy);
+      if (L.name === "legs") rz = p.walk ? -Math.sin(step) * 0.045 : 0;
+      else if (L.name === "arms") rz = (p.walk ? Math.sin(step) * 0.075 : 0) + Math.sin(p.t * 1.6 + p.ph) * 0.012 * (1 + p.energy);
       else if (L.name === "head") rz = Math.sin(p.t * 1.4 + p.ph) * 0.012 + (p.speaking ? Math.sin(p.t * 5.2 + p.ph) * 0.015 * p.energy : p.react * 0.02);
       else if (L.name === "hair" || L.name === "face") rz = Math.sin(p.t * 1.4 + p.ph) * 0.012 + (p.speaking ? Math.sin(p.t * 5.2 + p.ph) * 0.015 * p.energy : p.react * 0.02);
       L.mesh.rotation.z = rz;
@@ -364,14 +364,37 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
       }
       return cache[k];
     };
+    // v18: profil samping (bodySide) untuk aktor front-view yang menoleh
+    // atau berjalan menyamping. Kartu tidak lagi diputar miring sampai
+    // memipih; gambar profil sungguhan yang ditukar (mirror via scale.x).
+    const sideCache = (a.mesh.userData._sc ??= {}) as Record<string, THREE.CanvasTexture>;
+    const sideTex = (mode: SideOpts["mode"], phase: number, expr: string, open: boolean, pose: number, hand?: [number, number], blinkV = 0): THREE.CanvasTexture => {
+      const qp = ((Math.round(phase * 16) % 16) + 16) % 16 / 16;
+      const k = `${mode}|${qp}|${expr}|${open ? 1 : 0}|${pose}|${hand ? hand.join(",") : ""}|${blinkV}`;
+      if (!sideCache[k]) {
+        if (Object.keys(sideCache).length >= 36) {
+          for (const key of Object.keys(sideCache)) { sideCache[key].dispose(); delete sideCache[key]; }
+        }
+        const cv = document.createElement("canvas"); cv.width = 420; cv.height = 700;
+        const g = cv.getContext("2d")!; g.setTransform(0.7, 0, 0, 0.7, 0, 0);
+        bodySide(new Pen(g), c.o, { mode, phase: qp, expr: expr as Expr, mouthOpen: open, pose, hand, seed: c.seed, blink: blinkV });
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        sideCache[k] = tex;
+      }
+      return sideCache[k];
+    };
+    a.mesh.userData.profileTex = (mode: SideOpts["mode"], phase: number, expr: string, open: boolean, pose: number, blinkV = 0) =>
+      sideTex(mode, phase, expr, open, pose, undefined, blinkV);
     // Tahap 5 anim-v3: varian tekstur walk cycle per phase (kuantisasi 1/16
     // siklus, cache per tokoh): front stroll / side march rig CAS yang ada,
     // ekspresi + tangan pegangan dipertahankan sesuai hand mode, mulut sinkron.
-    a.mesh.userData.walkTex = (phase: number, dir: number, open: boolean, hand: string) => {
+    a.mesh.userData.walkTex = (phase: number, dir: number, open: boolean, hand: string, sideMode?: string) => {
       const cache = (a.mesh.userData._wt ??= {}) as Record<string, THREE.CanvasTexture>;
       const q = ((Math.round(phase * 16) % 16) + 16) % 16;
-      const k = `${q}|${dir}|${open ? 1 : 0}|${hand}`;
+      const k = `${q}|${dir}|${open ? 1 : 0}|${hand}|${sideMode ?? ""}`;
       if (layered) {
+        // v18: jalan menyamping / naik motor memakai profil march/ride
+        if (sideMode) return sideTex(sideMode as SideOpts["mode"], q / 16, fo.expr ?? "neutral", open, sideMode === "ride" ? 0.7 : 0.5);
         const fo2: FrontOpts = { ...fo, mode: "stroll", phase: q / 16, facing: (dir < 0 ? -1 : 1) as -1 | 1,
           pose: hand === "down" ? undefined : fo.pose, mouthOpen: open };
         if (hand === "down") { delete fo2.handL; delete fo2.handR; }

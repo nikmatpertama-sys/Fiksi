@@ -1692,19 +1692,12 @@ export class World {
     const t = f / 30;
     const energy = (ENERGY.charCodeAt(Math.min(f, ENERGY.length - 1)) - 48) / 9; // 0..1 RMS VO frame ini
     const speaking = t >= seg.start && t <= seg.end && energy > 0.12;
-    // Kamera CAS: creep push-in 0,15%/frame maks 60 frame (faktor kumulatif <1,20),
-    // lalu glide smootherstep 30 frame kembali. Antar framing satu lokasi
-    // (frasa/walk/hold): glide smootherstep 24 frame; cut hanya pindah lokasi.
-    const creepDist = (ff: number) => {
-      const cyc = ((ff % 90) + 90) % 90;
-      if (cyc < 60) return Math.pow(1 - 0.0015, cyc);
-      return Math.pow(1 - 0.0015, 60) + (1 - Math.pow(1 - 0.0015, 60)) * glide((cyc - 60) / 30);
-    };
-    const framing = (st: typeof still, ff: number) => {
+    // v18: kamera statis per still (framing animasi 1,14x lebih lebar dari
+    // still supaya kepala/teks tidak terpotong). Creep push-in 90 frame dan
+    // goyang sinus dihapus: keduanya zoom/pan tanpa alasan cerita.
+    const framing = (st: typeof still, _ff: number) => {
       const look = new THREE.Vector3(...st.look);
-      const pos = look.clone().add(new THREE.Vector3(...st.cam).sub(look).multiplyScalar(creepDist(ff) * 1.14)); // framing animasi lebih lebar dari still: kepala/teks tidak kepotong creep
-      pos.x += Math.sin((ff / 30) * 0.35) * 0.05;
-      pos.y += Math.sin((ff / 30) * 0.27 + 1.3) * 0.02;
+      const pos = look.clone().add(new THREE.Vector3(...st.cam).sub(look).multiplyScalar(1.14));
       return { pos, look, fov: st.fov };
     };
     const fr = framing(still, f);
@@ -1766,7 +1759,7 @@ export class World {
     for (const m of blobs) { const b = m.userData.animBase as Base; m.position.set(b.x, b.y, b.z); m.visible = true; }
 
     // --- keadaan walk per tokoh frame ini ---
-    type WalkState = { a: WalkActor; pos: THREE.Vector3; dir: THREE.Vector3; phase: number; active: boolean; holdUntil: number; travelled: number };
+    type WalkState = { a: WalkActor; pos: THREE.Vector3; dir: THREE.Vector3; phase: number; phaseSide: number; active: boolean; holdUntil: number; travelled: number };
     const walkState = new Map<string, WalkState>();
     const hiddenPre = new Set<string>();
     const pathOf = (a: WalkActor) => [a.from, ...(a.via ?? []), a.to].map((p) => new THREE.Vector3(...p));
@@ -1813,7 +1806,7 @@ export class World {
         // phase anti-selip: 1 siklus = 2 langkah; side march CAS 1,6 m x scale,
         // front stroll 1,4 m x scale; phase dari jarak tempuh nyata di path.
         const cycle = (actorMesh?.userData.isSide ? 1.6 : 1.4) * sc;
-        walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, active: u > 0 && u < 1, holdUntil: w.end /* posisi akhir persisten; pose dinamis sesudah tiba */, travelled });
+        walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, phaseSide: travelled / (1.6 * sc), active: u > 0 && u < 1, holdUntil: w.end /* posisi akhir persisten; pose dinamis sesudah tiba */, travelled });
         // item pegangan ikut tokoh: delta dari posisi base aktor di scene
         // (item di tangan/tujuan tetap relatif ke tokoh; di titik from item
         // sudah terbawa), kecuali itemsFrom yang diambil di titik from.
@@ -2360,17 +2353,28 @@ export class World {
         // supaya tidak memipih jadi garis.
         const stepPh = ws.phase * Math.PI * 2;
         const bob = ws.a.ride ? Math.sin(t * 22) * 0.004 : Math.abs(Math.sin(stepPh)) * 0.021;
-        const yawWalk = m.userData.isSide ? 0 : ws.dir.x * 0.3;
+        // v18: aktor front-view yang berjalan menyamping atau naik motor
+        // memakai gambar profil (side march/ride), bukan kartu depan diputar
+        // miring lalu dipipihkan dengan kompensasi scale.
+        const walkLayered = !!((m.userData.layers as unknown[] | undefined)?.length);
+        const sideWalk = !m.userData.isSide && walkLayered && (ws.a.ride || Math.abs(ws.dir.x) > 0.55);
+        const yawWalk = m.userData.isSide || sideWalk ? 0 : Math.max(-0.26, Math.min(0.26, ws.dir.x * 0.3));
         m.position.set(ws.pos.x, ws.pos.y + bob, ws.pos.z);
         m.rotation.y = b.ry + yawWalk;
         m.rotation.z = b.rz + (ws.a.ride ? Math.sin(stepPh) * 0.01 : ws.dir.x * 0.055 + Math.sin(stepPh) * 0.022);
         if (m.userData.isSide && !ws.a.ride) m.scale.x = dirSign * Math.abs(b.sx);
-        else m.scale.x = b.sx * Math.min(1.3, 1 / Math.cos(Math.min(1.05, Math.abs(yawWalk))));
+        else if (sideWalk) m.scale.x = dirSign * Math.abs(b.sx);
+        else m.scale.x = b.sx * Math.min(1.08, 1 / Math.cos(Math.min(0.3, Math.abs(yawWalk))));
         const walkHand = pst?.prim === "pocketIn" ? "pocket" : ws.a.ride ? "ride" : ws.a.hand ?? "keep"; // v9 A250: memasukkan buku ke saku sambil tetap berjalan
-        const texKey = `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${walkHand}`;
+        const sideMode = sideWalk ? (ws.a.ride ? "ride" : "march") : undefined;
+        const texKey = sideWalk
+          ? `walkside|${sideMode}|${Math.round(ws.phaseSide * 16)}|${dirSign}|${mouthOpen ? 1 : 0}`
+          : `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${walkHand}`;
         if (m.userData.texKey !== texKey && m.userData.walkTex) {
           m.userData.texKey = texKey;
-          const tex = m.userData.walkTex(ws.phase, dirSign, mouthOpen, walkHand);
+          const tex = sideWalk
+            ? m.userData.walkTex(ws.phaseSide, dirSign, mouthOpen, walkHand, sideMode)
+            : m.userData.walkTex(ws.phase, dirSign, mouthOpen, walkHand);
           if (m.userData.applyTex) m.userData.applyTex(tex);
           else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
         }
@@ -2382,19 +2386,36 @@ export class World {
           bl.visible = m.visible;
         }
       } else {
-        m.scale.x = b.sx;
         // Tekstur pose dinamis: tangan/ekspresi/facing/mode dari primitive
         // motion aksi; mulut pembicara tetap sinkron energi VO.
         const bs = m.userData.baseSpec as { mode: string; expr: string; facing: number; headTilt: number; handL?: [number, number]; handR?: [number, number] } | undefined;
-        if (bs && m.userData.poseTex) {
-          const q = (v: number, step: number) => Math.round(v / step) * step;
+        const q = (v: number, step: number) => Math.round(v / step) * step;
+        // v16: kedip alami per aktor (~3,4 dtk, 2-2-1 frame) supaya wajah
+        // tidak membeku terbuka sepanjang shot; kuantisasi 0 / 0,5 / 1.
+        const blinkPhase = (f + b.i * 37) % 101;
+        const blinkV = blinkPhase < 2 ? 0.5 : blinkPhase < 4 ? 1 : blinkPhase < 6 ? 0.5 : 0;
+        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((seg.idx + b.i) % 2 === 0 ? 0.05 : -0.04);
+        const yawOff = turn + (pst?.rotY ?? 0);
+        // v18: menoleh = ganti tampilan ke profil samping (bodySide). Kartu
+        // tidak diputar miring > 18 derajat, jadi tidak ada siluet gepeng lagi.
+        const layeredActor = !!((m.userData.layers as unknown[] | undefined)?.length);
+        const modeNow = pst?.mode ?? bs?.mode ?? "stand";
+        const wantProfile = layeredActor && !!m.userData.profileTex && modeNow !== "sit" && modeNow !== "crouch" && Math.abs(yawOff) > 0.38;
+        if (wantProfile) {
+          const pmode = (modeNow === "stroll" || modeNow === "march" ? "march" : "stand") as "march" | "stand";
+          const pphase = pmode === "march" ? (f / 16) % 1 : 0;
+          const pexpr = pst?.expr ?? bs?.expr ?? "neutral";
+          const texKey = `profile|${pmode}|${q(pphase, 1 / 16)}|${pexpr}|${mouthOpen ? 1 : 0}|${blinkV}`;
+          if (m.userData.texKey !== texKey) {
+            m.userData.texKey = texKey;
+            const tex = m.userData.profileTex(pmode, q(pphase, 1 / 16), pexpr, mouthOpen, 0.5, blinkV);
+            if (m.userData.applyTex) m.userData.applyTex(tex);
+            else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
+          }
+        } else if (bs && m.userData.poseTex) {
           const defL: [number, number] = bs.handL ?? [-95, bs.mode === "sit" ? 345 : 360];
           const defR: [number, number] = bs.handR ?? [95, bs.mode === "sit" ? 345 : 360];
           const ov: Record<string, unknown> = { mouthOpen };
-          // v16: kedip alami per aktor (~3,4 dtk, 2-2-1 frame) supaya wajah
-          // tidak membeku terbuka sepanjang shot; kuantisasi 0 / 0,5 / 1.
-          const blinkPhase = (f + b.i * 37) % 101;
-          const blinkV = blinkPhase < 2 ? 0.5 : blinkPhase < 4 ? 1 : blinkPhase < 6 ? 0.5 : 0;
           if (blinkV) ov.blink = blinkV;
           if (pst?.expr) ov.expr = pst.expr;
           if (pst?.facing != null) ov.facing = pst.facing;
@@ -2438,12 +2459,14 @@ export class World {
         m.position.y = basePos.y + (pst?.body[1] ?? 0) + Math.abs(Math.sin(t * 2.8 + ph)) * 0.007 * amp + (speaker ? energy * 0.006 : react * 0.02);
         m.position.z = basePos.z + (pst?.body[2] ?? 0);
         m.rotation.z = b.rz + (pst?.tilt ?? 0) + Math.sin(t * 1.9 + ph) * 0.008 * amp + poseEnv * 0.008 + (speaker ? Math.sin(t * 5.2 + ph) * 0.012 * energy : react * 0.02 * Math.sin(ph));
-        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((seg.idx + b.i) % 2 === 0 ? 0.05 : -0.04);
-        const yawOff = turn + (pst?.rotY ?? 0);
-        m.rotation.y = b.ry + yawOff;
-        // v16: kompensasi lebar kartu saat menoleh (1/cos yaw, maks 1,32x)
-        // supaya karakter tidak berubah tipis/edge-on di puncak rotasi.
-        m.scale.x = b.sx * Math.min(1.32, 1 / Math.cos(Math.min(1.05, Math.abs(yawOff))));
+        if (wantProfile) {
+          m.rotation.y = b.ry + Math.max(-0.1, Math.min(0.1, turn));
+          m.scale.x = (yawOff >= 0 ? 1 : -1) * Math.abs(b.sx);
+        } else {
+          const yawClamped = Math.max(-0.32, Math.min(0.32, yawOff));
+          m.rotation.y = b.ry + yawClamped;
+          m.scale.x = b.sx * Math.min(1.06, 1 / Math.cos(Math.abs(yawClamped)));
+        }
         for (const bl of blobs) if (bl.userData.blobFor === who) {
           bl.visible = m.visible;
           const bb = bl.userData.animBase as Base;
@@ -2452,11 +2475,13 @@ export class World {
       }
       if (m.userData.layerPose) m.userData.layerPose({ t, phase: ws ? ws.phase : 0, walk: !!(ws && ws.active), energy, speaking: speaker && speaking, ph, react });
     }
-    // ===== Kamera director per aksi (animatic v6) =====
-    // Setiap aksi membawa camDist + fokus aktor/prop dari action-events.json.
-    // Kamera tiba sebelum kontak, tahan sampai akhir aksi, glide ke aksi
-    // berikutnya satu lokasi; establishing wide hanya di awal lokasi.
-    // Jarak dipilih supaya tangan/prop/kontak/ekspresi/teks terbaca 640x360.
+    // ===== Kamera director per aksi (v18: hanya untuk informasi visual) =====
+    // v17 menggerakkan kamera di hampir semua 250 aksi (249 kunci) + creep
+    // zoom 90 frame, jadi kamera terus zoom/pan tanpa alasan cerita.
+    // v18: default kamera STATIS di framing still; kamera director hanya untuk
+    // aksi yang membawa informasi visual: close-up teks (prim camera),
+    // establishing lokasi, atau kontak tangan-prop (camAlt/gripDots/handTo/
+    // propTo). Aksi dialog/pose/ekspresi tetap di framing tetap.
     let camFocus: THREE.Vector3 | null = null;
     {
       type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean; off?: [number, number, number] };
@@ -2464,6 +2489,9 @@ export class World {
       for (const act of CONTRACT_ACTIONS) {
         const mo = act.motion as MotionPrim | undefined;
         if (!mo?.camDist) continue;
+        const infoCam = mo.prim === "camera" || mo.prim === "establishing" || !!mo.camAlt?.length || !!mo.gripDots?.length ||
+          !!mo.handToLProp || !!mo.handToRProp || !!mo.handToLTo || !!mo.handToRTo || !!mo.handToLFrom || !!mo.handToRFrom || !!mo.propTo;
+        if (!infoCam) continue;
         if (mo.camAlt?.length) {
           for (const seg of mo.camAlt) keys.push({ start: seg.from, end: seg.to, dist: seg.dist,
             who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off });
@@ -2511,41 +2539,59 @@ export class World {
         else if (k.end < f) { if (!prev || k.end > prev.end || (k.end === prev.end && k.dist < prev.dist)) prev = k; }
         else if (k.start > f) { if (!next || k.start < next.start) next = k; }
       }
-      const LEAD = 24;
-      let focus: THREE.Vector3, dist: number;
+      const LEAD = 18;
+      // Kamera statis (framing still) adalah default. Glide selesai TEPAT di
+      // awal kunci (v17 belum sampai di contact_frame), lalu kembali ke
+      // framing still dalam 18 frame sesudah kunci berakhir. Tidak ada
+      // push-in per aksi dan tidak ada kamera yang mengejar antar-aksi.
+      const basePos = fr.pos.clone(), baseLook = fr.look.clone();
+      const keyCam = (k: CamKey) => {
+        const focus = focusOf(k);
+        const dirV = new THREE.Vector3(...still.cam).sub(new THREE.Vector3(...still.look)).normalize();
+        dirV.y = Math.max(dirV.y, 0.22); dirV.normalize();
+        const pos = focus.clone().add(dirV.multiplyScalar(k.dist));
+        pos.y = Math.min(2.75, Math.max(0.55, pos.y));
+        pos.x = Math.min(4.55, Math.max(-4.55, pos.x));
+        pos.z = Math.min(3.35, pos.z);
+        return { pos, focus };
+      };
+      let camPos = basePos.clone(), lookAtPt = baseLook.clone();
       if (cur) {
-        // glide masuk dari kunci sebelumnya yang berakhir sebelum cur mulai
+        const kc = keyCam(cur);
+        // sibling camAlt berurutan (mis. A161): glide pendek dari segmen sebelumnya
         const p = keys.filter((k) => k.end < cur!.start).sort((a, b) => b.end - a.end || a.dist - b.dist)[0];
-        const glideU = p && cur.start - p.end < 400 ? glide((f - (cur.start - LEAD)) / (LEAD + 12)) : 1;
-        if (p && glideU < 1 && f >= cur.start - LEAD) {
-          focus = focusOf(p).lerp(focusOf(cur), glideU);
-          dist = p.dist + (cur.dist - p.dist) * glideU;
-        } else { focus = focusOf(cur); dist = cur.dist; }
-        // Push-in pelan mengikuti panjang aksi, bukan mentok di 90 frame:
-        // A027 (mendekat ke layar lalu menahan tulisan terbaca) tetap
-        // bergerak halus sampai akhir jendela aksinya, jadi hold baca bukan
-        // freeze teknis utuh >=4 frame. Aksi pendek tetap memakai 90 frame.
-        const span = Math.max(90, cur.end - cur.start);
-        dist *= 1 - 0.035 * Math.min(1, (f - cur.start) / span);
-      } else if (next && prev && f >= next.start - LEAD) {
-        const u = glide((f - (next.start - LEAD)) / (LEAD + 12));
-        focus = focusOf(prev).lerp(focusOf(next), u);
-        dist = prev.dist + (next.dist - prev.dist) * u;
-      } else if (prev) { focus = focusOf(prev); dist = prev.dist; }
-      else if (next) { focus = focusOf(next); dist = next.dist; }
-      else { focus = new THREE.Vector3(...still.look); dist = 6; }
-      const dirV = new THREE.Vector3(...still.cam).sub(new THREE.Vector3(...still.look)).normalize();
-      dirV.y = Math.max(dirV.y, 0.22); dirV.normalize();
-      camera.position.copy(focus).add(dirV.multiplyScalar(dist));
-      camera.position.y = Math.min(2.75, Math.max(0.55, camera.position.y));
-      camera.position.x = Math.min(4.55, Math.max(-4.55, camera.position.x)); // kamera tidak menembus dinding saat tokoh keluar ruangan
-      camera.position.z = Math.min(3.35, camera.position.z);
-      camera.lookAt(focus);
+        if (p && cur.start - p.end <= 3) {
+          const u = glide((f - cur.start) / 8);
+          const kp = keyCam(p);
+          camPos = kp.pos.clone().lerp(kc.pos, u); lookAtPt = kp.focus.clone().lerp(kc.focus, u);
+        } else { camPos = kc.pos; lookAtPt = kc.focus; }
+      } else if (next && f >= next.start - LEAD) {
+        const u = glide((f - (next.start - LEAD)) / LEAD);
+        const kn = keyCam(next);
+        camPos = basePos.clone().lerp(kn.pos, u); lookAtPt = baseLook.clone().lerp(kn.focus, u);
+      } else if (prev && f <= prev.end + LEAD) {
+        const u = 1 - glide((f - prev.end) / LEAD);
+        const kp = keyCam(prev);
+        camPos = basePos.clone().lerp(kp.pos, u); lookAtPt = baseLook.clone().lerp(kp.focus, u);
+      }
+      camera.position.copy(camPos);
+      camera.lookAt(lookAtPt);
       camera.fov = still.fov; camera.updateProjectionMatrix();
-      // Fokus DOF mengikuti titik yang benar-benar dilihat kamera director
-      // (sebelumnya return update() = still.look jauh: subjek yang dibingkai
-      // director, mis. label A161, jatuh di luar bidang fokus dan buram).
-      camFocus = focus;
+      // Fokus DOF mengikuti titik yang benar-benar dilihat kamera frame ini.
+      camFocus = lookAtPt.clone();
+    }
+    // v18: pindah lokasi/waktu ditandai dip-hitam singkat 8 frame di cut still
+    // (tambahan dari fade naskah V007/V013 yang tetap dipertahankan).
+    if (f > 0) {
+      for (let k = -4; k <= 4; k++) {
+        const tt = f + k;
+        if (tt <= 0) continue;
+        const s1 = contractStillAt(tt), s0 = contractStillAt(tt - 1);
+        if (s1 === s0) continue;
+        const loc1 = LOC[s1] ?? STILLS[s1].scene, loc0 = LOC[s0] ?? STILLS[s0].scene;
+        if (loc1 === loc0 && STILLS[s1].scene === STILLS[s0].scene) continue;
+        fadeOpacity = Math.max(fadeOpacity, Math.max(0, 1 - Math.abs(k) / 4) * 0.9);
+      }
     }
     // Fade transisi naskah (V007/V013): quad hitam depan kamera.
     let fadeMesh = grp.userData.fadeMesh as THREE.Mesh | undefined;
