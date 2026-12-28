@@ -48,3 +48,22 @@ SHA256 decoded (base64 → file) dan kemasan `.b64` tercatat di
 `episode/qc/qc-gates.json`; `tools/write-qc-gates.py` menghitung ulang dari file
 nyata. VO hasil decode = `episode/vo-final/vo-dontol-rakitan-v3.mp3`
 (`5762df08…901455`).
+
+## v17 — SFX dibangun ulang dari contact_frame (update)
+
+- Alat: `tools/sfx_gate6_rebuild.py` (sintesis numpy orisinal, ffmpeg Vorbis),
+  audit sinyal `tools/sfx_audit_v17.py`.
+- 250 aksi diperiksa: **129 berbunyi** dijadwalkan, **121 senyap wajar**
+  (state awal, ekspresi, menoleh, kamera, establishing, transisi).
+- **275 event foley** dijadwalkan; **129/129 aksi berbunyi punya event tepat di
+  `contact_frame`** (satu event per aksi minimum di contact; langkah kaki
+  mengisi seluruh window jalan dengan salah satu langkah di contact).
+- Event audio nyata (OGG decode → RMS 5 ms): **129/129 lolos** deteksi onset
+  dalam ±1 frame; lag median **3,3 ms**, maks **31,7 ms**. Duplikat kategori
+  sama pada frame sama: 6 (A081/A082/A083 makan serentak di meja yang sama).
+- Loudness `-32,3 LUFS`, true peak `-6,3 dBFS` (di bawah VO −21,3 LUFS);
+  ambience tetap file lama (tidak diubah), tanpa musik.
+- SHA256 `sfx.ogg` v17 = `b49a9a4dacdeac39ef3abcd005e7526567db74016dd1764add11939e937da5f5`.
+- **Uji dengar manusia belum dilakukan** (tidak ada pemutaran audio di
+  lingkungan ini) dan verifier independen belum ada → **Gate 6 tetap
+  UNVERIFIED**, walau sinkronisasi sinyal sekarang terukur 129/129.
