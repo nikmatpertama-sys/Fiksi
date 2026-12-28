@@ -4,9 +4,9 @@
   "episode": "dontol2",
   "composition": "Dontol2Anim",
   "total_frames": 20014,
-  "chunk_frames": 225,
+  "chunk_frames": 450,
   "still_frames": "0",
   "only_chunk": "",
-  "release_tag": "dontol2-animatic-rcfix2",
-  "trigger": 2
+  "release_tag": "dontol2-animatic-rcfix2b",
+  "trigger": 3
 }
