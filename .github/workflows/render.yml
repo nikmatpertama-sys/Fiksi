@@ -329,7 +329,10 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # Final Tahap 8 TIDAK pernah dipublikasikan otomatis ke release publik:
+      # hanya artifact terautentikasi. Publikasi final butuh persetujuan eksplisit user.
       - name: Publish merged output as public release asset
+        if: needs.prepare.outputs.merge_mode != 'final'
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
