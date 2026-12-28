@@ -5,27 +5,27 @@
  "gates": {
   "gate5": {
    "status": "UNVERIFIED",
-   "implementer": "freebuff2",
-   "verifier": "freebuff-qc",
-   "evidence": "menunggu QC animatic v16"
+   "implementer": "freebuff2-session",
+   "verifier": "belum-ada-verifier-terpisah",
+   "evidence": "episode/qc/qc-anim-v16/VERIFIER-ANIMATIC.md (self-QC PASS; verifier independen belum ada)"
   },
   "gate6": {
    "status": "UNVERIFIED",
-   "implementer": "freebuff2",
-   "verifier": "freebuff-qc",
-   "evidence": "belum diuji dengar"
+   "implementer": "freebuff2-session",
+   "verifier": "belum-ada-verifier-terpisah",
+   "evidence": "episode/qc/AUDIO-GATE6-AUDIT.md + episode/qc/audio-gate6-audit.json"
   },
   "gate7": {
-   "status": "PASS",
-   "implementer": "freebuff2",
-   "verifier": "freebuff-qc",
-   "evidence": "episode/vo-final/alignment-report-v16.json"
+   "status": "UNVERIFIED",
+   "implementer": "freebuff2-session",
+   "verifier": "belum-ada-verifier-terpisah",
+   "evidence": "episode/vo-final/alignment-report-v16.json (self-check PASS; verifier independen belum ada)"
   },
   "gate8": {
    "status": "BLOCKED",
-   "implementer": "freebuff2",
-   "verifier": "freebuff-qc",
-   "evidence": ""
+   "implementer": "freebuff2-session",
+   "verifier": "belum-ada-verifier-terpisah",
+   "evidence": "menunggu Gate 5/6/7 PASS independen"
   }
  },
  "final_inputs": {
@@ -63,6 +63,6 @@
    "decoded_bytes": 1355380
   }
  },
- "notes": "v16 - QC animatic sedang berjalan",
+ "notes": "v16 animatic run 9 52303651094 commit 9488bdf2; Gate 5/6/7 belum diverifikasi terpisah; final belum dibuat",
  "final_merge_guard": "merge-final.sh mode final menolak merge bila Gate 5/6/7 bukan PASS, verifier == implementer, manifest hilang, atau SHA256 input tidak cocok"
 }

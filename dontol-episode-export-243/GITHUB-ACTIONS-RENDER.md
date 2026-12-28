@@ -87,3 +87,10 @@ GET https://api.github.com/repos/nikmatpertama-sys/Fiksi/actions/runs/<run_id>/j
 
 Atau dari skill: `REPO=nikmatpertama-sys/Fiksi bash fiksiGPT/references/github-render/scripts/github-render.sh progress <run_id>`
 (butuh `gh` untuk helper; tanpa `gh` pakai API di atas).
+
+## Riwayat run v16 (branch validasi/dontol-rick-clips-dadcda38)
+
+- Run 7 `52295279729` (trigger 2, source `18950136`): 89 chunk sukses; job 56 tertahan lama di checkout lalu selesai; release `dontol2-animatic-rcfix2-run7` (layout POV lama, tidak dipakai).
+- Run 8 `52299809864` (trigger 3, chunk 450, source `34d13f26`): sukses; QC frame menemukan teks kedua POV tertutup kolom balasan.
+- Run 9 `52303651094` (trigger 4, source `9488bdf2`, chunk 225): 89/89 chunk + merge sukses, verify-chunks lolos. Release PUBLIK tag validasi `dontol2-animatic-rcfix2c-run9`: https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-rcfix2c-run9/dontol2-animatic.mp4 (23.914.504 byte, sha256 `7c5570be…f7f9a6`, 640x360, 30 fps, 20.014 frame, silent). QC self: `episode/qc/qc-anim-v16/VERIFIER-ANIMATIC.md`.
+- Full 1280x720 Tahap 5 dan final Tahap 8 BELUM dirender: Gate 5/6/7 belum PASS independen; `merge-final.sh` final sekarang fail-closed lewat `episode/qc/qc-gates.json`, dan workflow tidak memublikasikan final otomatis.

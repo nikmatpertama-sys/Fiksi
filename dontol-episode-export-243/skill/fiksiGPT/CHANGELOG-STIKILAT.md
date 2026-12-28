@@ -194,3 +194,11 @@ Perbaikan terfokus atas revisi sebelumnya; commit awal `de01c12`, dikerjakan lan
 - Kontrak teknis dipertahankan: skema data, action-events, scene-sequence, facing sync, timing/frame, registry pixel default opsional, animatic full, subtitle word-aligned, ambience tanpa musik, geometri interior, efek bersumber terlihat, dan QC teknis.
 - Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan `fiksi1.zip`; checker integritas + uji negatif dijalankan.
 - Tidak diubah: naskah, narasi, scene data, aset, source/animatic/render Dontol, `dontol-episode-export-243-upload.zip`, workflow GitHub Actions (tidak dijalankan).
+
+## Eksekusi v16 Dontol (28 Desember 2026, branch validasi)
+
+- POV informasi HP (V028–V030): komponen overlay layar penuh `PhonePov.tsx` (chat Grup Kantor/Raka, teks persis naskah, bubble masuk, sorot kalimat perintah, jempol berhenti di atas kolom balasan tanpa mengetik), potong balik ke 3D untuk reaksi (A140+). Prinsip sama berlaku untuk angka/laptop/buku/papan.
+- Gerak: bob+lean langkah sinkron phase, kompensasi lebar kartu saat menoleh (tidak memipih), roda motor berputar sesuai jarak tempuh, kedip alami. Bukan klaim setara Rick Clips.
+- Tahap 8: word alignment whisper + cocok karakter teks terkunci (99,6% langsung, 5 gap-fill dari energi, ditandai uncertain); subtitle 239 frasa 0 overlap, batas ditempel onset/offset energi (drift energi maks 0,20 dtk, 0 di atas 0,2; 13 batas ucapan kontinu dari kata).
+- Penjaga final fail-closed di `merge-final.sh`: mode final menolak bila manifest `episode/qc/qc-gates.json` hilang, Gate 5/6/7 bukan PASS, verifier = implementer, atau SHA256 subtitle/VO/SFX/ambience/logo tidak cocok. Workflow tidak lagi memublikasikan final otomatis ke release publik.
+- Pelajaran: SFX kandidat hanya 45/132 event dekat batas aksi -> Gate 6 tetap UNVERIFIED tanpa uji dengar; verifier gate harus terpisah; job chunk GitHub Actions bisa tertahan lama di checkout (picu ulang dengan tag baru, jangan ubah release lama).
