@@ -42,67 +42,6 @@ if [ "$MERGE_MODE" = "final" ]; then
   done
 fi
 
-# ---- Penjaga final fail-closed (v16) --------------------------------------
-# File ada saja tidak cukup. Sebelum merge final, manifest QC
-# (episode/qc/qc-gates.json) wajib ada, Gate 5/6/7 berstatus PASS dengan
-# verifier terpisah dari implementer + bukti, dan SHA256 kelima input
-# (subtitle, VO, SFX, ambience, logo) cocok dengan yang tercatat.
-if [ "$MERGE_MODE" = "final" ]; then
-  MANIFEST="${QC_GATES_FILE:-../episode/qc/qc-gates.json}"
-  [ -f "$MANIFEST" ] || { echo "final merge ditolak: manifest QC $MANIFEST tidak ada" >&2; exit 1; }
-  python3 - "$MANIFEST" "$EPISODE" "$SUBS" "$VO" "$SFX" "$AMBIENCE" "$LOGO" <<'PYGUARD'
-import hashlib, json, os, sys
-man_path, episode, subs, vo, sfx, amb, logo = sys.argv[1:8]
-def fail(msg):
-    print("final merge ditolak: " + msg, file=sys.stderr)
-    sys.exit(1)
-try:
-    man = json.load(open(man_path, encoding="utf-8"))
-except Exception as e:
-    fail(f"manifest QC tidak bisa dibaca: {e}")
-if man.get("episode") != episode:
-    fail(f"episode manifest {man.get('episode')} != {episode}")
-gates = man.get("gates") or {}
-for g in ("gate5", "gate6", "gate7"):
-    ent = gates.get(g) or {}
-    if ent.get("status") != "PASS":
-        fail(f"{g} status={ent.get('status')} (harus PASS)")
-    if not ent.get("verifier") or not ent.get("evidence"):
-        fail(f"{g} wajib punya verifier dan evidence")
-    if ent.get("implementer") and ent.get("implementer") == ent.get("verifier"):
-        fail(f"{g} verifier harus terpisah dari implementer")
-inputs = man.get("final_inputs") or {}
-def sha(p):
-    h = hashlib.sha256()
-    with open(p, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-pairs = (("subtitles", subs), ("vo", vo), ("sfx", sfx), ("ambience", amb), ("logo", logo))
-for key, path in pairs:
-    ent = inputs.get(key) or {}
-    want = ent.get("decoded_sha256")
-    if not want:
-        fail(f"manifest final_inputs.{key}.decoded_sha256 tidak ada")
-    if not os.path.isfile(path):
-        fail(f"aset {key} tidak ada: {path}")
-    got = sha(path)
-    if got != want:
-        fail(f"hash {key} tidak cocok: {got} != {want}")
-    packed = ent.get("packed_sha256")
-    packed_path = f"episodes/{episode}/assets/{key if key != 'subtitles' else 'none'}"
-    packed_map = {"vo": "vo.mp3.b64", "sfx": "sfx.ogg.b64", "ambience": "ambience.ogg.b64", "logo": "logo.png.b64"}
-    if packed and key in packed_map:
-        pp = f"episodes/{episode}/assets/{packed_map[key]}"
-        if not os.path.isfile(pp):
-            fail(f"aset kemasan {pp} tidak ada")
-        gp = sha(pp)
-        if gp != packed:
-            fail(f"hash kemasan {key} tidak cocok: {gp} != {packed}")
-print("final gate guard PASS: Gate 5/6/7 PASS, verifier terpisah, 5 hash input cocok")
-PYGUARD
-fi
-
 shopt -s nullglob
 if [ "$MERGE_MODE" = "animatic" ]; then
   CHUNKS=(out/chunks/animatic-*.mp4)

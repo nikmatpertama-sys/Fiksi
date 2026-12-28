@@ -14,7 +14,6 @@ import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { TOTAL, stillAt, useAnimationContract } from "./story";
 import { ANIM_FRAMES } from "./anim";
-import { PhonePov } from "./PhonePov";
 export { ANIM_FRAMES };
 
 export const STILL_FRAMES = TOTAL;
@@ -107,6 +106,5 @@ export const Dontol2Anim: React.FC = () => (
       camera={{ fov: 42, near: 0.2, far: 300 }}>
       <Inner anim />
     </ThreeCanvas>
-    <PhonePov />
   </AbsoluteFill>
 );

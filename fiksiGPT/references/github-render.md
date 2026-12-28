@@ -28,41 +28,11 @@ membuat repo, dan token yang bocor ke chat/repo.
 - **Mikir, menilai, dan VO tetap lokal di agent:** naskah, kode animasi,
   verifier/QC visual, generate VO, subtitle word alignment, caption.
   GitHub tidak mempercepat itu dan tidak boleh memegang API key-nya.
-- **Template repo render: hanya `workflow_dispatch`** (manual/API), tidak
-  pernah dari push. Loop perbaikan QC jalan terus, termasuk render ulang
-  animatic full setiap putaran, tanpa menunggu perintah user tiap putaran;
-  gate laporan progres asli render di SKILL.md (chunk selesai/total, tahap
+- Workflow hanya dipicu `workflow_dispatch` (manual/API), tidak pernah
+  dari push. Loop perbaikan QC jalan terus, termasuk render ulang animatic
+  full setiap putaran, tanpa menunggu perintah user tiap putaran; gate
+  laporan progres asli render di SKILL.md (chunk selesai/total, tahap
   berjalan, tanpa estimasi durasi) tetap berlaku selama render berjalan.
-- **Repo episode (varian Fiksi): `workflow_dispatch` + push-request
-  eksplisit.** Perbedaan nyata ini tidak disembunyikan: lihat bagian
-  "Varian repo episode: push-request" di bawah. Push kode biasa tetap tidak
-  pernah memicu render.
-
-## Varian repo episode: push-request
-
-Repo episode (mis. `nikmatpertama-sys/Fiksi`, workflow
-`.github/workflows/render.yml`) menyalin template ini lalu menambah satu
-pintu masuk agar agen tanpa token GitHub bisa meminta render. Bedanya dengan
-template repo render:
-
-- **`workflow_dispatch`** tetap cara manual/API dengan input yang sama
-  seperti template, ditambah `release_tag` (prefix tag release hasil merge).
-- **Push-request** hanya terpicu oleh `push` ke branch **`main` atau
-  `validation/**`** yang mengubah **satu file**:
-  `dontol-episode-export-243/render-request.json`. Push ke file lain atau
-  branch lain tidak memicu render; tidak ada render otomatis per push kode.
-- **Field request yang dibaca** (saat event push): `mode`, `merge_mode`,
-  `episode`, `composition`, `total_frames`, `chunk_frames`, `still_frames`,
-  `only_chunk`, `release_tag`. Aturan validasinya sama dengan input
-  `workflow_dispatch` (mis. `mode=animatic` wajib `merge_mode=animatic`;
-  `mode=render` wajib `merge_mode=animation` atau `final`).
-- **Efek samping publikasi:** job merge varian ini membuat GitHub Release
-  dengan tag `<release_tag>-run<run_number>` dan mengunggah hasil gabungan
-  sebagai asset. Bila repo publik, asset itu **dapat diakses publik** tanpa
-  login dan tetap ada sesudah run. Ini disengaja untuk serah terima hasil ke
-  user, tetapi harus disebutkan sebelum memicu release baru.
-- **Repo render khusus tetap memakai template manual-only**; jangan menyalin
-  trigger push-request ke repo render khusus.
 
 ## Setup sekali (agent baru / mesin baru)
 
@@ -200,11 +170,7 @@ yang sama. Token tidak dicetak ke log/chat dalam bentuk apa pun.
 Setiap kali skill ini membawa revisi pada workflow atau skrip render,
 agent wajib memperbarui hanya file yang relevan di repo render dari paket
 skill: `.github/workflows/render.yml` dari `references/github-render.yml`
-dan file-file yang disebut pada daftar setup di atas. Untuk repo episode
-yang memakai varian push-request, komentar workflow episode dan dokumen ini
-harus sama-sama menyebut: `workflow_dispatch` (manual/API), push-request
-(branch `main`/`validation/**`, hanya file request), field request yang
-dibaca, dan efek samping release asset publik. Jangan menimpa kode
+dan file-file yang disebut pada daftar setup di atas. Jangan menimpa kode
 episode, aset, secrets, atau workflow lain. Verifikasi `git diff` agar
 perubahan terbatas pada template render terkait; commit/push ke branch
 `main`, lalu pastikan workflow `render.yml` terbaru terdaftar sebelum
