@@ -2371,8 +2371,8 @@ export class World {
         if (m.userData.texKey !== texKey && m.userData.walkTex) {
           m.userData.texKey = texKey;
           const tex = m.userData.walkTex(ws.phase, dirSign, mouthOpen, walkHand);
-          (m.material as THREE.MeshLambertMaterial).map = tex;
-          if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
+          if (m.userData.applyTex) m.userData.applyTex(tex);
+          else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
         }
         // bayangan kontak di bawah kaki tokoh yang berjalan
         for (const bl of blobs) {
@@ -2410,16 +2410,16 @@ export class World {
           if (m.userData.texKey !== texKey) {
             m.userData.texKey = texKey;
             const tex = m.userData.poseTex(ov);
-            (m.material as THREE.MeshLambertMaterial).map = tex;
-            if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
+            if (m.userData.applyTex) m.userData.applyTex(tex);
+            else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
           }
         } else {
           const texKey = `mouth|${mouthOpen ? 1 : 0}`;
           if (m.userData.texKey !== texKey && m.userData.mouthTex) {
             m.userData.texKey = texKey;
             const tex = m.userData.mouthTex(mouthOpen);
-            (m.material as THREE.MeshLambertMaterial).map = tex;
-            if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
+            if (m.userData.applyTex) m.userData.applyTex(tex);
+            else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
           }
         }
         // Pose/state aksi aktif dari action-events.json (poseByWho):
@@ -2450,6 +2450,7 @@ export class World {
           bl.position.set(bb.x + (basePos.x - b.x) + (pst?.body[0] ?? 0), bb.y, bb.z + (basePos.z - b.z) + (pst?.body[2] ?? 0));
         }
       }
+      if (m.userData.layerPose) m.userData.layerPose({ t, phase: ws ? ws.phase : 0, walk: !!(ws && ws.active), energy, speaking: speaker && speaking, ph, react });
     }
     // ===== Kamera director per aksi (animatic v6) =====
     // Setiap aksi membawa camDist + fokus aktor/prop dari action-events.json.

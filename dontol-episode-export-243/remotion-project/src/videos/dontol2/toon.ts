@@ -574,6 +574,10 @@ export type FrontOpts = {
   hideArmR?: boolean; hideArmL?: boolean;
   /** Tahap 5: mulut terbuka sinkron kata (mata/alis ekspresi tetap) */
   mouthOpen?: boolean;
+  /** v17 layered character: draw only selected 2.5D parts (default all).
+   *  Each part is rendered in the same 600x1000 design space so the layers
+   *  composite identically; cast.ts puts them on separate planes with pivots. */
+  parts?: { legs?: boolean; torso?: boolean; arms?: boolean; head?: boolean; hair?: boolean; face?: boolean };
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -597,7 +601,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, mode === "sit" || mode === "crouch" ? 0.18 : 0.45), armCol = mix(o.jacket, INK, 0.16), footCol = o.boots; // Gate3-v12: sleeve digelapkan 50% = batang hitam/ungu tak terbaca warna baju
   const legW = 7.6 * u, footW = 8.5 * u;
+  const PT = { legs: true, torso: true, arms: true, head: true, hair: true, face: true, ...(opts.parts ?? {}) };
   // ---- legs + feet (not rotated) ----
+  if (PT.legs) {
   p.rot = null;
   if (mode === "crouch" || mode === "sit") {
     // kaki duduk/jongkok digambar SETELAH torso (lihat drawSeatLegs di bawah):
@@ -632,6 +638,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.stroke([[fx - 19, sole - 4], [fx + side * 5 + 22, sole - 4]], 3.2 * u, "#e8dcc2");
       } else footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
     }
+  }
   }
   // ---- upper body: rotates about the hips (tilt + a small weight-shift sway on every step) ----
   const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : 0;
@@ -732,8 +739,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const s0: P2 = [tcx - 0.75 * T.a, torsoBot - 0.2 * HH];
     p.band([s0, [s0[0] - Math.sin(rad(25)) * 0.8 * HH, s0[1] + Math.cos(rad(25)) * 0.8 * HH]], "#c9ccd2", 3 * u, 1.2 * u, "round");
   }
-  for (const a of arms) if (!a.front) drawArm(a);
+  if (PT.arms) for (const a of arms) if (!a.front) drawArm(a);
   // torso / dress: shaded fill -> clothing clipped to it -> thick-thin ink ring
+  if (PT.torso) {
   if (dress) {
     const D: Blob = { a: 0.5 * W * 0.98, b: 0.5 * ((sole - 0.35 * HH) - (chin - 0.2 * HH)), nTop: 2.0, nBot: 3.0, egg: 0.35, asym: 0.03 * facing, rot: 0, noise: 0.006, seed: seed + 9 };
     const dp = blobPts(300, sole - 0.35 * HH - D.b, D);
@@ -772,6 +780,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
+  }
   // Gate3-v15 kaki duduk/jongkok/berdiri-rok: paha tebal mendatar (duduk)
   // atau naik ke lutut lebar-tinggi (jongkok), betis keluar dari hem,
   // dua telapak sepatu elips + sol terang rata di lantai. Digambar sesudah
@@ -799,14 +808,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.stroke([top, cuff], legW * 1.9, INK); p.stroke([top, cuff], legW * 1.5, thighCol); }
     shoe(ank[0], side);
   };
-  if (mode === "sit" || mode === "crouch") {
+  if (PT.legs && (mode === "sit" || mode === "crouch")) {
     const keepRot = p.rot; p.rot = null;
     for (const side of [-1, 1]) seatLeg(side, false);
     p.rot = keepRot;
   }
   // lower garment (fiksi): hem over upper legs, stick legs below
   const keepRotSkirt = p.rot; if (mode === "crouch") p.rot = null; // Gate3-v17: rok/sarung jongkok jatuh tegak, tidak ikut miring badan
-  if (o.lower && mode !== "fall" && !dress) {
+  if (PT.torso && o.lower && mode !== "fall" && !dress) {
     const lc = o.lowerCol ?? o.pants, lc2 = o.lowerCol2 ?? shade(lc, 0.75);
     if (o.lower === "sarung" || o.lower === "skirt") {
       // Gate3-v15: hem duduk tepat di atas lutut (betis kulit keluar di
@@ -841,11 +850,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
   }
   p.rot = keepRotSkirt;
-  if (mode === "sit" || mode === "crouch") {
+  if (PT.legs && (mode === "sit" || mode === "crouch")) {
     const keepRot2 = p.rot; p.rot = null;
     for (const side of [-1, 1]) seatLeg(side, true); // betis+telapak di depan hem, dua kaki selalu terbaca
     p.rot = keepRot2;
-  } else if ((o.lower === "skirt" || o.lower === "sarung") && mode !== "fall" && !dress) {
+  } else if (PT.legs && (o.lower === "skirt" || o.lower === "sarung") && mode !== "fall" && !dress) {
     // Gate3-v15 berdiri rok/sarung: dua betis kulit keluar hem + sepatu
     // elips napak lantai (Bu Lastri/Pak Darma/warga tidak lagi tanpa kaki).
     const keepRot3 = p.rot; p.rot = null;
@@ -862,7 +871,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.rot = keepRot3;
   }
   // in front of the body: hands holding props
-  for (const a of arms) if (a.front) {
+  if (PT.arms) for (const a of arms) if (a.front) {
     drawArm(a); if (opts.pose) {
       if (opts.pose === "point" && a.pts[2][0] > 300) p.stroke([[a.pts[2][0] + 6 * u, a.pts[2][1] - 2 * u], [a.pts[2][0] + 24 * u, a.pts[2][1] - 4 * u]], 4.5 * u); }
     const [hx, hy] = a.pts[2];
@@ -885,26 +894,49 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.dot(hx, hy, 5.5 * u);
   }
   // ---- head: rotates with the body, plus its own tilt about the chin ----
+  if (PT.head || PT.hair || PT.face) {
   const Ah = A + headTilt, [cpx, cpy] = rotAbout([300, chin], rad(A), [300, hipY]);
   p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
-  hatBehind(p, o, H, 300, hc, light, thick, ow, false);
+  if (PT.hair) hatBehind(p, o, H, 300, hc, light, thick, ow, false);
   const hp = blobPts(300, hc, H);
-  p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
-  p.inkRing(hp, ow, thick);
-  hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
+  if (PT.head) {
+    p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
+    p.inkRing(hp, ow, thick);
+  }
+  if (PT.hair) hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "peci" && o.hat !== "hijab";
   if (opts.back) {
     // back of head: hair / hijab / peci covers, no face
+    if (PT.head || PT.hair) {
     const bc = o.hat === "hijab" ? o.cap! : o.hat === "peci" ? skin : (o.hair ?? "#2a201a");
     if (o.hat !== "peci") { const bp = blobPts(300, hc, { ...H, a: H.a * 1.01, b: H.b * 1.01 }); p.shadedFill(bp, bc, mul(bc, SH_CLOTH), light, H.a); p.inkRing(bp, ow, thick); hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
       if (o.hat === "hair") { const u3 = W / 100; for (const dx of [-24, 0, 24]) p.arc(300 + dx * u3, hc + 6 * u3, 20 * u3, 34 * u3, 200, 340, 2.2 * u3, "#4a3826"); } }
+    }
   } else {
+    if (PT.face) {
     faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", seed, opts.mouthOpen ?? false);
     const u2 = W / 100, fx2 = 300 + 7 * u2 * facing;
     if (o.beard) { p.arc(fx2, hc + 26 * u2, 26 * u2, 20 * u2, 15, 165, 7 * u2, o.beard); p.arc(fx2, hc + 30 * u2, 20 * u2, 15 * u2, 20, 160, 5 * u2, o.beard); }
     if (o.glasses) { for (const sd of [-1, 1]) { p.ell(fx2 + sd * 14 * u2, hc, 15 * u2, 13 * u2, null, 3.6 * u2); p.stroke([[fx2 + sd * 29 * u2, hc - 3 * u2], [fx2 + sd * 46 * u2, hc - 6 * u2]], 3 * u2); } p.stroke([[fx2 - 3 * u2, hc - 4 * u2], [fx2 + 3 * u2, hc - 4 * u2]], 3.4 * u2); }
+    }
   }
   p.rot = null;
+  }
+};
+
+/** v17: pivot points (design coords, y down) for layered front-view planes.
+ *  Matches bodyFront geometry: head/hair/face rotate about the chin, torso and
+ *  legs about the hip, arms about each shoulder. */
+export const layerPivots = (o: Outfit, mode: FrontOpts["mode"] = "stand", seed = 1) => {
+  const Bd = BUILD[o.build ?? "adult"], H = headBlob(seed, Bd.a, 0), HH = 2 * H.b, W = 2 * H.a, sole = 975;
+  const torsoBot = mode === "sit" ? sole - 0.72 * HH : mode === "crouch" ? sole - 0.42 * HH : sole - Bd.legs * HH;
+  const chin = torsoBot - Bd.torso * HH, hipY = torsoBot - 0.12 * HH;
+  const T_a = ((Bd.tw / 2) * W) / 1.06 * 1.02;
+  return {
+    legs: [300, hipY] as [number, number], torso: [300, hipY] as [number, number],
+    head: [300, chin] as [number, number], hair: [300, chin] as [number, number], face: [300, chin] as [number, number],
+    armL: [300 - 0.85 * T_a, chin + 0.12 * HH] as [number, number], armR: [300 + 0.85 * T_a, chin + 0.12 * HH] as [number, number],
+  };
 };
 
 export type SideOpts = {
