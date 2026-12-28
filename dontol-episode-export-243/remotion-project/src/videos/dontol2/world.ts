@@ -1766,7 +1766,7 @@ export class World {
     for (const m of blobs) { const b = m.userData.animBase as Base; m.position.set(b.x, b.y, b.z); m.visible = true; }
 
     // --- keadaan walk per tokoh frame ini ---
-    type WalkState = { a: WalkActor; pos: THREE.Vector3; dir: THREE.Vector3; phase: number; active: boolean; holdUntil: number };
+    type WalkState = { a: WalkActor; pos: THREE.Vector3; dir: THREE.Vector3; phase: number; active: boolean; holdUntil: number; travelled: number };
     const walkState = new Map<string, WalkState>();
     const hiddenPre = new Set<string>();
     const pathOf = (a: WalkActor) => [a.from, ...(a.via ?? []), a.to].map((p) => new THREE.Vector3(...p));
@@ -1813,7 +1813,7 @@ export class World {
         // phase anti-selip: 1 siklus = 2 langkah; side march CAS 1,6 m x scale,
         // front stroll 1,4 m x scale; phase dari jarak tempuh nyata di path.
         const cycle = (actorMesh?.userData.isSide ? 1.6 : 1.4) * sc;
-        walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, active: u > 0 && u < 1, holdUntil: w.end /* posisi akhir persisten; pose dinamis sesudah tiba */ });
+        walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, active: u > 0 && u < 1, holdUntil: w.end /* posisi akhir persisten; pose dinamis sesudah tiba */, travelled });
         // item pegangan ikut tokoh: delta dari posisi base aktor di scene
         // (item di tangan/tujuan tetap relatif ke tokoh; di titik from item
         // sudah terbawa), kecuali itemsFrom yang diambil di titik from.
@@ -2323,6 +2323,24 @@ export class World {
       });
     }
 
+    // v16: roda motor berputar sesuai jarak tempuh (sebelumnya motor meluncur
+    // tanpa roda bergerak). Anak roda = torus radius 0,3 m; sudut = jarak/r.
+    {
+      const rideWs = Array.from(walkState.values()).find((s) => s.a.ride);
+      for (const o of items) {
+        if (o.name !== "motor") continue;
+        o.traverse((c) => {
+          const cm = c as THREE.Mesh;
+          const geo = cm.geometry as unknown as { parameters?: { radius?: number } } | undefined;
+          if (!cm.isMesh || geo?.parameters?.radius == null || Math.abs(geo.parameters.radius - 0.3) > 0.02) return;
+          const base = cm.userData.wheelRz0 as number | undefined;
+          if (base == null) cm.userData.wheelRz0 = cm.rotation.z;
+          const r0 = (cm.userData.wheelRz0 as number) ?? 0;
+          cm.rotation.z = r0 - (rideWs ? rideWs.travelled / 0.3 : 0);
+        });
+      }
+    }
+
     let speakerTaken = false;
     for (const m of actors) {
       const who = m.userData.who as string;
@@ -2336,11 +2354,18 @@ export class World {
       m.visible = !hidden.has(who) && !(pst?.hide);
       if (ws && (ws.active || f <= ws.holdUntil)) {
         const dirSign = ws.dir.x < -0.05 ? -1 : 1;
-        m.position.set(ws.pos.x, ws.pos.y + (ws.a.ride ? Math.sin(t * 22) * 0.004 : 0), ws.pos.z);
-        m.rotation.y = b.ry + (m.userData.isSide ? 0 : ws.dir.x * 0.3);
-        m.rotation.z = b.rz + (ws.a.ride ? 0 : ws.dir.x * 0.025);
+        // v16 lokomosi: bob & ayun badan sinkron phase langkah (tumpuan
+        // terasa, bukan translasi kaku), lean mengikuti arah jalan; motor
+        // memakai suspensi kecil. Kartu yang menoleh dikompensasi lebarnya
+        // supaya tidak memipih jadi garis.
+        const stepPh = ws.phase * Math.PI * 2;
+        const bob = ws.a.ride ? Math.sin(t * 22) * 0.004 : Math.abs(Math.sin(stepPh)) * 0.021;
+        const yawWalk = m.userData.isSide ? 0 : ws.dir.x * 0.3;
+        m.position.set(ws.pos.x, ws.pos.y + bob, ws.pos.z);
+        m.rotation.y = b.ry + yawWalk;
+        m.rotation.z = b.rz + (ws.a.ride ? Math.sin(stepPh) * 0.01 : ws.dir.x * 0.055 + Math.sin(stepPh) * 0.022);
         if (m.userData.isSide && !ws.a.ride) m.scale.x = dirSign * Math.abs(b.sx);
-        else m.scale.x = b.sx;
+        else m.scale.x = b.sx * Math.min(1.3, 1 / Math.cos(Math.min(1.05, Math.abs(yawWalk))));
         const walkHand = pst?.prim === "pocketIn" ? "pocket" : ws.a.ride ? "ride" : ws.a.hand ?? "keep"; // v9 A250: memasukkan buku ke saku sambil tetap berjalan
         const texKey = `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${walkHand}`;
         if (m.userData.texKey !== texKey && m.userData.walkTex) {
@@ -2366,6 +2391,11 @@ export class World {
           const defL: [number, number] = bs.handL ?? [-95, bs.mode === "sit" ? 345 : 360];
           const defR: [number, number] = bs.handR ?? [95, bs.mode === "sit" ? 345 : 360];
           const ov: Record<string, unknown> = { mouthOpen };
+          // v16: kedip alami per aktor (~3,4 dtk, 2-2-1 frame) supaya wajah
+          // tidak membeku terbuka sepanjang shot; kuantisasi 0 / 0,5 / 1.
+          const blinkPhase = (f + b.i * 37) % 101;
+          const blinkV = blinkPhase < 2 ? 0.5 : blinkPhase < 4 ? 1 : blinkPhase < 6 ? 0.5 : 0;
+          if (blinkV) ov.blink = blinkV;
           if (pst?.expr) ov.expr = pst.expr;
           if (pst?.facing != null) ov.facing = pst.facing;
           if (pst?.look != null) ov.look = q(pst.look, 0.25);
@@ -2409,7 +2439,11 @@ export class World {
         m.position.z = basePos.z + (pst?.body[2] ?? 0);
         m.rotation.z = b.rz + (pst?.tilt ?? 0) + Math.sin(t * 1.9 + ph) * 0.008 * amp + poseEnv * 0.008 + (speaker ? Math.sin(t * 5.2 + ph) * 0.012 * energy : react * 0.02 * Math.sin(ph));
         const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((seg.idx + b.i) % 2 === 0 ? 0.05 : -0.04);
-        m.rotation.y = b.ry + turn + (pst?.rotY ?? 0);
+        const yawOff = turn + (pst?.rotY ?? 0);
+        m.rotation.y = b.ry + yawOff;
+        // v16: kompensasi lebar kartu saat menoleh (1/cos yaw, maks 1,32x)
+        // supaya karakter tidak berubah tipis/edge-on di puncak rotasi.
+        m.scale.x = b.sx * Math.min(1.32, 1 / Math.cos(Math.min(1.05, Math.abs(yawOff))));
         for (const bl of blobs) if (bl.userData.blobFor === who) {
           bl.visible = m.visible;
           const bb = bl.userData.animBase as Base;
