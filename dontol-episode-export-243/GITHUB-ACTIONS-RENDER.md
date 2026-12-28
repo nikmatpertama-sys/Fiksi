@@ -94,3 +94,9 @@ Atau dari skill: `REPO=nikmatpertama-sys/Fiksi bash fiksiGPT/references/github-r
 - Run 8 `52299809864` (trigger 3, chunk 450, source `34d13f26`): sukses; QC frame menemukan teks kedua POV tertutup kolom balasan.
 - Run 9 `52303651094` (trigger 4, source `9488bdf2`, chunk 225): 89/89 chunk + merge sukses, verify-chunks lolos. Release PUBLIK tag validasi `dontol2-animatic-rcfix2c-run9`: https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-rcfix2c-run9/dontol2-animatic.mp4 (23.914.504 byte, sha256 `7c5570be…f7f9a6`, 640x360, 30 fps, 20.014 frame, silent). QC self: `episode/qc/qc-anim-v16/VERIFIER-ANIMATIC.md`.
 - Full 1280x720 Tahap 5 dan final Tahap 8 BELUM dirender: Gate 5/6/7 belum PASS independen; `merge-final.sh` final sekarang fail-closed lewat `episode/qc/qc-gates.json`, dan workflow tidak memublikasikan final otomatis.
+
+## Riwayat run v17 (branch validasi/dontol-rick-clips-dadcda38)
+
+- Run 10 `52313605536` (trigger 5, source `be5ea1e2`, chunk 225): 91/91 job sukses (89 chunk + merge + verify-chunks). Release PUBLIK tag validasi `dontol2-animatic-rcfix2d-run10`: https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-rcfix2d-run10/dontol2-animatic.mp4 (24.086.172 byte, sha256 `d4f2cfab…8b4e8`, 640x360, 30 fps, 20.014 frame, silent). Isi: layered 2.5D character views + UI POV tetap.
+- SFX v17 (`sfx.ogg.b64`) belum masuk animatic (internal silent); mix final belum dibuat.
+- Full 1280x720 Tahap 5 dan final Tahap 8 BELUM dirender: Gate 5/6/7 belum PASS independen; verifier independen belum tersedia.

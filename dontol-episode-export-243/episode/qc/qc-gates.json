@@ -7,13 +7,13 @@
    "status": "UNVERIFIED",
    "implementer": "freebuff2-session",
    "verifier": "belum-ada-verifier-terpisah",
-   "evidence": "episode/qc/qc-anim-v16/VERIFIER-ANIMATIC.md (self-QC PASS; verifier independen belum ada)"
+   "evidence": "episode/qc/qc-anim-v17/VERIFIER-ANIMATIC-v17.md + evidence/ (self-QC PASS run 10; verifier independen belum ada)"
   },
   "gate6": {
    "status": "UNVERIFIED",
    "implementer": "freebuff2-session",
    "verifier": "belum-ada-verifier-terpisah",
-   "evidence": "episode/qc/AUDIO-GATE6-AUDIT.md + episode/qc/audio-gate6-audit.json"
+   "evidence": "episode/qc/SFX-SYNC-AUDIT-v17.md + sfx-signal-audit-v17.json (129/129 onset pass; belum uji dengar)"
   },
   "gate7": {
    "status": "UNVERIFIED",
@@ -43,10 +43,10 @@
   },
   "sfx": {
    "path": "episodes/dontol2/assets/sfx.ogg.b64",
-   "packed_sha256": "bcdf72d5157e6dfc62bd8fb20e3bd1df6a293b40bf1061c9acb9fc4952b43181",
+   "packed_sha256": "06ca229692adabd22980bb2b485bc86396ba7a8ea55fd66a057d634c90a18177",
    "decoded_name": "sfx.ogg",
-   "decoded_sha256": "423d3eca78b9cdac077e9063d4ea7299c7ee61d061dfbb7a4aa8950c0dfdfd03",
-   "decoded_bytes": 476621
+   "decoded_sha256": "b49a9a4dacdeac39ef3abcd005e7526567db74016dd1764add11939e937da5f5",
+   "decoded_bytes": 526175
   },
   "ambience": {
    "path": "episodes/dontol2/assets/ambience.ogg.b64",
@@ -63,6 +63,6 @@
    "decoded_bytes": 1355380
   }
  },
- "notes": "v16 animatic run 9 52303651094 commit 9488bdf2; Gate 5/6/7 belum diverifikasi terpisah; final belum dibuat",
+ "notes": "v17 layered 2.5D + SFX contact-anchored; run 10 52313605536; Gate 5/6/7 belum diverifikasi terpisah",
  "final_merge_guard": "merge-final.sh mode final menolak merge bila Gate 5/6/7 bukan PASS, verifier == implementer, manifest hilang, atau SHA256 input tidak cocok"
 }
