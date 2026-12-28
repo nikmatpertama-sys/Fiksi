@@ -1,0 +1,68 @@
+{
+ "schema_version": 1,
+ "episode": "dontol2",
+ "script_sha256": "c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4",
+ "gates": {
+  "gate5": {
+   "status": "UNVERIFIED",
+   "implementer": "freebuff2",
+   "verifier": "freebuff-qc",
+   "evidence": "menunggu QC animatic v16"
+  },
+  "gate6": {
+   "status": "UNVERIFIED",
+   "implementer": "freebuff2",
+   "verifier": "freebuff-qc",
+   "evidence": "belum diuji dengar"
+  },
+  "gate7": {
+   "status": "PASS",
+   "implementer": "freebuff2",
+   "verifier": "freebuff-qc",
+   "evidence": "episode/vo-final/alignment-report-v16.json"
+  },
+  "gate8": {
+   "status": "BLOCKED",
+   "implementer": "freebuff2",
+   "verifier": "freebuff-qc",
+   "evidence": ""
+  }
+ },
+ "final_inputs": {
+  "subtitles": {
+   "path": "episodes/dontol2/subtitles.ass",
+   "decoded_name": "subtitles.ass",
+   "decoded_sha256": "ad240b240a4769c337edac9fa3def86a097addda94d3442666382e1683ccf635"
+  },
+  "vo": {
+   "path": "episodes/dontol2/assets/vo.mp3.b64",
+   "packed_sha256": "182394e435ec2c8ec72c4a708bbe7326e192d1dd43e43626a8525eef077adbd5",
+   "decoded_name": "vo.mp3",
+   "decoded_sha256": "5762df08ec44f4c81a28cb32f82c07cf349ea9aef3b4738ba774bffe62901455",
+   "decoded_bytes": 5957925
+  },
+  "sfx": {
+   "path": "episodes/dontol2/assets/sfx.ogg.b64",
+   "packed_sha256": "bcdf72d5157e6dfc62bd8fb20e3bd1df6a293b40bf1061c9acb9fc4952b43181",
+   "decoded_name": "sfx.ogg",
+   "decoded_sha256": "423d3eca78b9cdac077e9063d4ea7299c7ee61d061dfbb7a4aa8950c0dfdfd03",
+   "decoded_bytes": 476621
+  },
+  "ambience": {
+   "path": "episodes/dontol2/assets/ambience.ogg.b64",
+   "packed_sha256": "453a31cade733300b71a171073f498346d087b3fadda22d35e103e8996915b48",
+   "decoded_name": "ambience.ogg",
+   "decoded_sha256": "ca1882b5d2c7c90b5ab62686303ff46a22bffdc150768c28121a4e46a5a589c0",
+   "decoded_bytes": 10282789
+  },
+  "logo": {
+   "path": "episodes/dontol2/assets/logo.png.b64",
+   "packed_sha256": "22cad74d31e5135dcadbebe5cb356d88d5e69e10ce51632dfb7a5d15cc9a6c11",
+   "decoded_name": "logo.png",
+   "decoded_sha256": "8baef64d909a4c56ad2a77abacceba4cb1b0ddf6a82a1abd6d46a31574c5be71",
+   "decoded_bytes": 1355380
+  }
+ },
+ "notes": "v16 - QC animatic sedang berjalan",
+ "final_merge_guard": "merge-final.sh mode final menolak merge bila Gate 5/6/7 bukan PASS, verifier == implementer, manifest hilang, atau SHA256 input tidak cocok"
+}
