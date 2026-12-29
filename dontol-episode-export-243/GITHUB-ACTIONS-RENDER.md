@@ -100,3 +100,13 @@ Atau dari skill: `REPO=nikmatpertama-sys/Fiksi bash fiksiGPT/references/github-r
 - Run 10 `52313605536` (trigger 5, source `be5ea1e2`, chunk 225): 91/91 job sukses (89 chunk + merge + verify-chunks). Release PUBLIK tag validasi `dontol2-animatic-rcfix2d-run10`: https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-rcfix2d-run10/dontol2-animatic.mp4 (24.086.172 byte, sha256 `d4f2cfab…8b4e8`, 640x360, 30 fps, 20.014 frame, silent). Isi: layered 2.5D character views + UI POV tetap.
 - SFX v17 (`sfx.ogg.b64`) belum masuk animatic (internal silent); mix final belum dibuat.
 - Full 1280x720 Tahap 5 dan final Tahap 8 BELUM dirender: Gate 5/6/7 belum PASS independen; verifier independen belum tersedia.
+
+## Riwayat run v18 (branch validation/dontol-rick-clips-dadcda38)
+
+- Run 10 `52313605536` (trigger 5, source `be5ea1e2`): baseline v17, 91/91 job sukses.
+- Insiden: push v18 pertama (`cloud_git push` tanpa parameter branch) mendorong `776a42e7` ke `main`. Mitigasi: commit `39b47f6a` di-push ke `main` dengan tree identik `dadcda38` (`f5b8acf0…`); SHA main sekarang `39b47f6a` + 2 commit tambahan. Maintainer perlu force-reset main ke `dadcda38` (lihat `episode/qc/VALIDATION-LEDGER-FREEBUFF6.md` §3).
+- Run 11 `52348714407` (main, source `776a42e7`): sukses; efek samping insiden, tidak dipakai.
+- Run 12 `52349049561` (validasi, source `776a42e7`, trigger 6, chunk 225): sukses. Release `dontol2-animatic-v18-run12`: https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-v18-run12/dontol2-animatic.mp4 (12.712.703 byte, sha256 `dd78d683…d3ee81`, 640×360, 30 fps, 20.014 frame, silent). Inspeksi frame: A161 label masih tertutup sebagian → v18b.
+- Run 13 `52349560457` (main, source `39b47f6a`): sukses; efek samping insiden (kode = isi dadcda38), release `dontol2-animatic-rcfix2d-run13` tidak dipakai.
+- Run 14 `52362963701` (validasi, source `37446a57`, trigger 7, chunk 225): **91/91 job sukses** (job 84 tertahan lama di apt-get lalu selesai). Release `dontol2-animatic-v18-run14`: https://github.com/nikmatpertama-sys/Fiksi/releases/download/dontol2-animatic-v18-run14/dontol2-animatic.mp4 — 12.715.137 byte, sha256 `13a8837c62df482bef93265b7eca919a7553106af25d7fd1549edb780f4e8e9b`, 640×360, 30 fps, 20.014 frame, silent. Inspeksi frame: A161 masih FAIL (label terpotong tepi bawah); A118 PARTIAL.
+- Full 1280×720 Tahap 5 dan final Tahap 8 BELUM dirender: Gate 5/6/7 belum PASS independen; `merge-final.sh` fail-closed; verifier independen belum tersedia.

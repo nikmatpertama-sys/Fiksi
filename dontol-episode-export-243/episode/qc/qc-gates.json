@@ -5,27 +5,27 @@
  "gates": {
   "gate5": {
    "status": "UNVERIFIED",
-   "implementer": "freebuff2-session",
+   "implementer": "freebuff-v18-session",
    "verifier": "belum-ada-verifier-terpisah",
-   "evidence": "episode/qc/qc-anim-v17/VERIFIER-ANIMATIC-v17.md + evidence/ (self-QC PASS run 10; verifier independen belum ada)"
+   "evidence": "episode/qc/qc-anim-v18/VERIFIER-ANIMATIC-v18.md + evidence/ (self-QC run 14; A161 FAIL, A118 PARTIAL; verifier independen belum ada)"
   },
   "gate6": {
    "status": "UNVERIFIED",
-   "implementer": "freebuff2-session",
+   "implementer": "freebuff-v18-session",
    "verifier": "belum-ada-verifier-terpisah",
-   "evidence": "episode/qc/SFX-SYNC-AUDIT-v17.md + sfx-signal-audit-v17.json (129/129 onset pass; belum uji dengar)"
+   "evidence": "episode/qc/SFX-SYNC-AUDIT-v17.md + sfx-signal-audit-v17.json (129/129 onset pass; animatic v18 silent; belum uji dengar, mix final belum dibuat)"
   },
   "gate7": {
    "status": "UNVERIFIED",
-   "implementer": "freebuff2-session",
+   "implementer": "freebuff-v18-session",
    "verifier": "belum-ada-verifier-terpisah",
    "evidence": "episode/vo-final/alignment-report-v16.json (self-check PASS; verifier independen belum ada)"
   },
   "gate8": {
    "status": "BLOCKED",
-   "implementer": "freebuff2-session",
+   "implementer": "freebuff-v18-session",
    "verifier": "belum-ada-verifier-terpisah",
-   "evidence": "menunggu Gate 5/6/7 PASS independen"
+   "evidence": "menunggu Gate 5/6/7 PASS independen; A161 masih FAIL"
   }
  },
  "final_inputs": {
@@ -63,6 +63,6 @@
    "decoded_bytes": 1355380
   }
  },
- "notes": "v17 layered 2.5D + SFX contact-anchored; run 10 52313605536; Gate 5/6/7 belum diverifikasi terpisah",
+ "notes": "v18 run 14 commit 37446a57; Gate 5/6/7 UNVERIFIED, Gate 8 BLOCKED; lihat episode/qc/VALIDATION-LEDGER-FREEBUFF6.md",
  "final_merge_guard": "merge-final.sh mode final menolak merge bila Gate 5/6/7 bukan PASS, verifier == implementer, manifest hilang, atau SHA256 input tidak cocok"
 }

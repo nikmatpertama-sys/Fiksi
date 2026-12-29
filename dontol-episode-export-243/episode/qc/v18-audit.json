@@ -1,0 +1,1826 @@
+{
+ "schema": "v18-audit",
+ "camera": {
+  "actions_total": 250,
+  "v17_camdist_actions": 249,
+  "v17_camera_segments": 266,
+  "v18_camdist_actions": 45,
+  "v18_camera_segments": 62,
+  "reduction_pct": 76.7,
+  "v18_keyed_actions": [
+   {
+    "id": "A002",
+    "scene": "S001",
+    "prim": "state",
+    "dist": 4.0,
+    "frames": [
+     0,
+     13
+    ]
+   },
+   {
+    "id": "A007",
+    "scene": "S001",
+    "prim": "state",
+    "dist": 4.0,
+    "frames": [
+     0,
+     13
+    ]
+   },
+   {
+    "id": "A009",
+    "scene": "S001",
+    "prim": "camera",
+    "dist": 3.1,
+    "frames": [
+     13,
+     53
+    ]
+   },
+   {
+    "id": "A010",
+    "scene": "S001",
+    "prim": "camera",
+    "dist": 1.85,
+    "frames": [
+     53,
+     93
+    ]
+   },
+   {
+    "id": "A027",
+    "scene": "S005",
+    "prim": "camera",
+    "dist": 2.7,
+    "frames": [
+     1848,
+     1986
+    ]
+   },
+   {
+    "id": "A028",
+    "scene": "S005",
+    "prim": "camera",
+    "dist": 2.1,
+    "frames": [
+     1986,
+     2055
+    ]
+   },
+   {
+    "id": "A042",
+    "scene": "S007",
+    "prim": "state",
+    "dist": 2.1,
+    "frames": [
+     3160,
+     3226
+    ]
+   },
+   {
+    "id": "A073",
+    "scene": "S014",
+    "prim": "lean",
+    "dist": 2.4,
+    "frames": [
+     5111,
+     5161
+    ]
+   },
+   {
+    "id": "A074",
+    "scene": "S014",
+    "prim": "stand",
+    "dist": 2.4,
+    "frames": [
+     5161,
+     5210
+    ]
+   },
+   {
+    "id": "A075",
+    "scene": "S014",
+    "prim": "reach",
+    "dist": 2.2,
+    "frames": [
+     5210,
+     5260
+    ]
+   },
+   {
+    "id": "A079",
+    "scene": "S014",
+    "prim": "state",
+    "dist": 3.9,
+    "frames": [
+     5359,
+     5384
+    ]
+   },
+   {
+    "id": "A086",
+    "scene": "S016",
+    "prim": "place",
+    "dist": 1.45,
+    "frames": [
+     6524,
+     6575
+    ]
+   },
+   {
+    "id": "A097",
+    "scene": "S019",
+    "prim": "place",
+    "dist": 1.85,
+    "frames": [
+     7612,
+     7634
+    ]
+   },
+   {
+    "id": "A102",
+    "scene": "S020",
+    "prim": "camera",
+    "dist": 1.05,
+    "frames": [
+     7755,
+     7848
+    ]
+   },
+   {
+    "id": "A107",
+    "scene": "S021",
+    "prim": "gaze",
+    "dist": 2.7,
+    "frames": [
+     8043,
+     8150
+    ]
+   },
+   {
+    "id": "A108",
+    "scene": "S021",
+    "prim": "closeBook",
+    "dist": 2.7,
+    "frames": [
+     8043,
+     8150
+    ]
+   },
+   {
+    "id": "A113",
+    "scene": "S022",
+    "prim": "state",
+    "dist": 1.9,
+    "frames": [
+     8401,
+     8473
+    ]
+   },
+   {
+    "id": "A118",
+    "scene": "S024",
+    "prim": "type",
+    "dist": 2.35,
+    "frames": [
+     9042,
+     9125
+    ]
+   },
+   {
+    "id": "A120",
+    "scene": "S024",
+    "prim": "camera",
+    "dist": 0.78,
+    "frames": [
+     9077,
+     9125
+    ]
+   },
+   {
+    "id": "A125",
+    "scene": "S026",
+    "prim": "gaze",
+    "dist": 2.5,
+    "frames": [
+     9674,
+     9754
+    ]
+   },
+   {
+    "id": "A129",
+    "scene": "S027",
+    "prim": "place",
+    "dist": 1.25,
+    "frames": [
+     9916,
+     9981
+    ]
+   },
+   {
+    "id": "A134",
+    "scene": "S028",
+    "prim": "pocketOut",
+    "dist": 1.85,
+    "frames": [
+     10102,
+     10148
+    ]
+   },
+   {
+    "id": "A135",
+    "scene": "S028",
+    "prim": "camera",
+    "dist": 1.15,
+    "frames": [
+     10148,
+     10240
+    ]
+   },
+   {
+    "id": "A145",
+    "scene": "S031",
+    "prim": "establishing",
+    "dist": 7.0,
+    "frames": [
+     10875,
+     10947
+    ]
+   },
+   {
+    "id": "A147",
+    "scene": "S031",
+    "prim": "state",
+    "dist": 1.8,
+    "frames": [
+     10947,
+     10983
+    ]
+   },
+   {
+    "id": "A148",
+    "scene": "S031",
+    "prim": "state",
+    "dist": 3.4,
+    "frames": [
+     10947,
+     10983
+    ]
+   },
+   {
+    "id": "A150",
+    "scene": "S031",
+    "prim": "place",
+    "dist": 2.4,
+    "frames": [
+     10983,
+     11054
+    ]
+   },
+   {
+    "id": "A156",
+    "scene": "S031",
+    "prim": "openLaptop",
+    "dist": 2.2,
+    "frames": [
+     11234,
+     11306
+    ]
+   },
+   {
+    "id": "A158",
+    "scene": "S032",
+    "prim": "turn",
+    "dist": 2.3,
+    "frames": [
+     11480,
+     11537
+    ]
+   },
+   {
+    "id": "A161",
+    "scene": "S033",
+    "prim": "attach",
+    "dist": 2.05,
+    "frames": [
+     11658,
+     11739
+    ]
+   },
+   {
+    "id": "A162",
+    "scene": "S033",
+    "prim": "slide",
+    "dist": 1.95,
+    "frames": [
+     11739,
+     11819
+    ]
+   },
+   {
+    "id": "A163",
+    "scene": "S033",
+    "prim": "slide",
+    "dist": 1.9,
+    "frames": [
+     11819,
+     11939
+    ]
+   },
+   {
+    "id": "A164",
+    "scene": "S034",
+    "prim": "pageflip",
+    "dist": 2.3,
+    "frames": [
+     12094,
+     12449
+    ]
+   },
+   {
+    "id": "A165",
+    "scene": "S034",
+    "prim": "camera",
+    "dist": 1.6,
+    "frames": [
+     12094,
+     12449
+    ]
+   },
+   {
+    "id": "A169",
+    "scene": "S035",
+    "prim": "attach",
+    "dist": 2.2,
+    "frames": [
+     12760,
+     12850
+    ]
+   },
+   {
+    "id": "A172",
+    "scene": "S036",
+    "prim": "establishing",
+    "dist": 3.8,
+    "frames": [
+     12950,
+     13040
+    ]
+   },
+   {
+    "id": "A175",
+    "scene": "S036",
+    "prim": "place",
+    "dist": 2.2,
+    "frames": [
+     13356,
+     13447
+    ]
+   },
+   {
+    "id": "A179",
+    "scene": "S038",
+    "prim": "establishing",
+    "dist": 6.2,
+    "frames": [
+     13609,
+     13778
+    ]
+   },
+   {
+    "id": "A196",
+    "scene": "S041",
+    "prim": "tap",
+    "dist": 1.6,
+    "frames": [
+     14501,
+     14540
+    ]
+   },
+   {
+    "id": "A197",
+    "scene": "S041",
+    "prim": "camera",
+    "dist": 2.9,
+    "frames": [
+     14513,
+     14590
+    ]
+   },
+   {
+    "id": "A198",
+    "scene": "S041",
+    "prim": "camera",
+    "dist": 2.9,
+    "frames": [
+     14590,
+     14608
+    ]
+   },
+   {
+    "id": "A214",
+    "scene": "S046",
+    "prim": "place",
+    "dist": 1.8,
+    "frames": [
+     16011,
+     16091
+    ]
+   },
+   {
+    "id": "A225",
+    "scene": "S048",
+    "prim": "closeBook",
+    "dist": 1.35,
+    "frames": [
+     16497,
+     16557
+    ]
+   },
+   {
+    "id": "A228",
+    "scene": "S049",
+    "prim": "establishing",
+    "dist": 6.2,
+    "frames": [
+     16636,
+     16755
+    ]
+   },
+   {
+    "id": "A245",
+    "scene": "S052",
+    "prim": "gather",
+    "dist": 1.9,
+    "frames": [
+     18530,
+     18726
+    ]
+   }
+  ],
+  "removed": "creep push-in 90f cycle, sinusoidal drift, per-action push-in, 24f glide straddling contact",
+  "glide": "18f, completes at key start; returns to still framing 18f after key end"
+ },
+ "transitions": [
+  {
+   "scene": "S007",
+   "frame": 3061,
+   "from_still": 0,
+   "to_still": 2,
+   "from_scene": "rapat-senin",
+   "to_scene": "halaman-flashback",
+   "from_loc": "rapat",
+   "to_loc": "halaman",
+   "dip_v18": true
+  },
+  {
+   "scene": "S013",
+   "frame": 4985,
+   "from_still": 2,
+   "to_still": 42,
+   "from_scene": "halaman-flashback",
+   "to_scene": "perjalanan-motor",
+   "from_loc": "halaman",
+   "to_loc": "motor",
+   "dip_v18": true
+  },
+  {
+   "scene": "S014",
+   "frame": 5335,
+   "from_still": 42,
+   "to_still": 3,
+   "from_scene": "perjalanan-motor",
+   "to_scene": "meja-makan",
+   "from_loc": "motor",
+   "to_loc": "rumah",
+   "dip_v18": true
+  },
+  {
+   "scene": "S022",
+   "frame": 8150,
+   "from_still": 3,
+   "to_still": 43,
+   "from_scene": "meja-makan",
+   "to_scene": "masuk-kantor",
+   "from_loc": "rumah",
+   "to_loc": "meja-nadia",
+   "dip_v18": true
+  },
+  {
+   "scene": "S022",
+   "frame": 8366,
+   "from_still": 43,
+   "to_still": 4,
+   "from_scene": "masuk-kantor",
+   "to_scene": "meja-nadia",
+   "from_loc": "meja-nadia",
+   "to_loc": "meja-nadia",
+   "dip_v18": true
+  },
+  {
+   "scene": "S031",
+   "frame": 10875,
+   "from_still": 4,
+   "to_still": 5,
+   "from_scene": "meja-nadia",
+   "to_scene": "agen-sore",
+   "from_loc": "meja-nadia",
+   "to_loc": "agen",
+   "dip_v18": true
+  },
+  {
+   "scene": "S036",
+   "frame": 12950,
+   "from_still": 5,
+   "to_still": 25,
+   "from_scene": "agen-sore",
+   "to_scene": "teh-antar",
+   "from_loc": "agen",
+   "to_loc": "teras",
+   "dip_v18": true
+  },
+  {
+   "scene": "S038",
+   "frame": 13609,
+   "from_still": 25,
+   "to_still": 1,
+   "from_scene": "teh-antar",
+   "to_scene": "rapat-rabu",
+   "from_loc": "teras",
+   "to_loc": "rapat",
+   "dip_v18": true
+  },
+  {
+   "scene": "S049",
+   "frame": 16636,
+   "from_still": 1,
+   "to_still": 44,
+   "from_scene": "rapat-rabu",
+   "to_scene": "presentasi-sebulan",
+   "from_loc": "rapat",
+   "to_loc": "rapat",
+   "dip_v18": true
+  }
+ ],
+ "walks": [
+  {
+   "id": "A031",
+   "scene": "S006",
+   "who": "Raka",
+   "frames": [
+    2902,
+    2922
+   ],
+   "ride": false,
+   "dx": 0.0,
+   "dz": 0.57,
+   "view_v18": "front-stroll"
+  },
+  {
+   "id": "A046",
+   "scene": "S009",
+   "who": "DontolKid",
+   "frames": [
+    3626,
+    3708
+   ],
+   "ride": false,
+   "dx": 1.61,
+   "dz": 0.0,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A050",
+   "scene": "S009",
+   "who": "DontolKid",
+   "frames": [
+    3770,
+    3831
+   ],
+   "ride": false,
+   "dx": -2.5,
+   "dz": 0.08,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A060",
+   "scene": "S011",
+   "who": "PakDarma",
+   "frames": [
+    4336,
+    4380
+   ],
+   "ride": false,
+   "dx": -0.11,
+   "dz": 0.98,
+   "view_v18": "front-stroll"
+  },
+  {
+   "id": "A062",
+   "scene": "S011",
+   "who": "PakDarma",
+   "frames": [
+    4409,
+    4453
+   ],
+   "ride": false,
+   "dx": -0.16,
+   "dz": -0.78,
+   "view_v18": "front-stroll"
+  },
+  {
+   "id": "A069",
+   "scene": "S012",
+   "who": "extraKid:0",
+   "frames": [
+    4826,
+    4967
+   ],
+   "ride": false,
+   "dx": -0.9,
+   "dz": 3.32,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A069",
+   "scene": "S012",
+   "who": "extraKid:1",
+   "frames": [
+    4826,
+    4967
+   ],
+   "ride": false,
+   "dx": -1.1,
+   "dz": 3.47,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A069",
+   "scene": "S012",
+   "who": "extraKid:2",
+   "frames": [
+    4826,
+    4967
+   ],
+   "ride": false,
+   "dx": -1.3,
+   "dz": 3.62,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A071",
+   "scene": "S013",
+   "who": "Dontol",
+   "frames": [
+    4985,
+    5012
+   ],
+   "ride": true,
+   "dx": 0.63,
+   "dz": 0.0,
+   "view_v18": "ride-profile"
+  },
+  {
+   "id": "A072",
+   "scene": "S014",
+   "who": "Dontol",
+   "frames": [
+    5012,
+    5111
+   ],
+   "ride": true,
+   "dx": 2.29,
+   "dz": 0.0,
+   "view_v18": "ride-profile"
+  },
+  {
+   "id": "A076",
+   "scene": "S014",
+   "who": "Dontol",
+   "frames": [
+    5260,
+    5334
+   ],
+   "ride": false,
+   "dx": 0.5,
+   "dz": -3.57,
+   "view_v18": "front-stroll"
+  },
+  {
+   "id": "A109",
+   "scene": "S022",
+   "who": "Dontol",
+   "frames": [
+    8150,
+    8258
+   ],
+   "ride": false,
+   "dx": -2.35,
+   "dz": 2.8,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A110",
+   "scene": "S022",
+   "who": "Dontol",
+   "frames": [
+    8258,
+    8365
+   ],
+   "ride": false,
+   "dx": -0.97,
+   "dz": -0.32,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A143",
+   "scene": "S030",
+   "who": "Dontol",
+   "frames": [
+    10798,
+    10856
+   ],
+   "ride": false,
+   "dx": 2.12,
+   "dz": 1.37,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A153",
+   "scene": "S031",
+   "who": "extra:23",
+   "frames": [
+    11054,
+    11126
+   ],
+   "ride": false,
+   "dx": 2.14,
+   "dz": 1.35,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A154",
+   "scene": "S031",
+   "who": "Dontol",
+   "frames": [
+    11126,
+    11234
+   ],
+   "ride": false,
+   "dx": 4.3,
+   "dz": -1.43,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A155",
+   "scene": "S031",
+   "who": "Nadia",
+   "frames": [
+    11126,
+    11234
+   ],
+   "ride": false,
+   "dx": 5.15,
+   "dz": -0.65,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A168",
+   "scene": "S035",
+   "who": "extra:21",
+   "frames": [
+    12668,
+    12760
+   ],
+   "ride": false,
+   "dx": -2.98,
+   "dz": 1.34,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A168",
+   "scene": "S035",
+   "who": "extra:22",
+   "frames": [
+    12668,
+    12760
+   ],
+   "ride": false,
+   "dx": -4.18,
+   "dz": 1.17,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A174",
+   "scene": "S036",
+   "who": "BuLastri",
+   "frames": [
+    13221,
+    13356
+   ],
+   "ride": false,
+   "dx": -1.8,
+   "dz": 0.83,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A218",
+   "scene": "S047",
+   "who": "Raka",
+   "frames": [
+    16160,
+    16280
+   ],
+   "ride": false,
+   "dx": 2.47,
+   "dz": -0.25,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A223",
+   "scene": "S048",
+   "who": "Raka",
+   "frames": [
+    16437,
+    16497
+   ],
+   "ride": false,
+   "dx": -2.47,
+   "dz": 0.25,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A224",
+   "scene": "S048",
+   "who": "extra:0",
+   "frames": [
+    16497,
+    16557
+   ],
+   "ride": false,
+   "dx": 6.4,
+   "dz": 2.57,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A224",
+   "scene": "S048",
+   "who": "extra:1",
+   "frames": [
+    16497,
+    16557
+   ],
+   "ride": false,
+   "dx": 5.1,
+   "dz": 2.39,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A243",
+   "scene": "S052",
+   "who": "extra:0",
+   "frames": [
+    17943,
+    18530
+   ],
+   "ride": false,
+   "dx": 4.8,
+   "dz": 2.45,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A243",
+   "scene": "S052",
+   "who": "extra:1",
+   "frames": [
+    17943,
+    18530
+   ],
+   "ride": false,
+   "dx": 3.25,
+   "dz": 2.25,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A246",
+   "scene": "S052",
+   "who": "Raka",
+   "frames": [
+    18726,
+    19020
+   ],
+   "ride": false,
+   "dx": 3.2,
+   "dz": -0.3,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A250",
+   "scene": "S052",
+   "who": "Dontol",
+   "frames": [
+    19411,
+    19999
+   ],
+   "ride": false,
+   "dx": 1.55,
+   "dz": 2.45,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A250",
+   "scene": "S052",
+   "who": "Raka",
+   "frames": [
+    19411,
+    19999
+   ],
+   "ride": false,
+   "dx": 1.85,
+   "dz": 2.1,
+   "view_v18": "march-profile"
+  },
+  {
+   "id": "A250",
+   "scene": "S052",
+   "who": "Nadia",
+   "frames": [
+    19411,
+    19999
+   ],
+   "ride": false,
+   "dx": 2.85,
+   "dz": 1.65,
+   "view_v18": "march-profile"
+  }
+ ],
+ "turns": [
+  {
+   "id": "A022",
+   "scene": "S004",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.62,
+   "prim": "gaze",
+   "frames": [
+    1443,
+    1467,
+    1491
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A024",
+   "scene": "S004",
+   "who": [
+    "extra:1"
+   ],
+   "rotY": 0.72,
+   "prim": "turn",
+   "frames": [
+    1538,
+    1550,
+    1562
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A025",
+   "scene": "S004",
+   "who": [
+    "Raka"
+   ],
+   "rotY": 0.15,
+   "prim": "fold",
+   "frames": [
+    1538,
+    1550,
+    1562
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A045",
+   "scene": "S008",
+   "who": [
+    "DontolKid"
+   ],
+   "rotY": 0.7,
+   "prim": "turn",
+   "frames": [
+    3326,
+    3375,
+    3425
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A056",
+   "scene": "S010",
+   "who": [
+    "BuLastri"
+   ],
+   "rotY": -0.55,
+   "prim": "turn",
+   "frames": [
+    4100,
+    4130,
+    4160
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A058",
+   "scene": "S011",
+   "who": [
+    "DontolKid"
+   ],
+   "rotY": 0.45,
+   "prim": "nod",
+   "frames": [
+    4307,
+    4314,
+    4322
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A068",
+   "scene": "S012",
+   "who": [
+    "BuLastri"
+   ],
+   "rotY": -0.72,
+   "prim": "expr",
+   "frames": [
+    4826,
+    4896,
+    4967
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A084",
+   "scene": "S015",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": 0.4,
+   "prim": "lean",
+   "frames": [
+    5812,
+    5897,
+    5983
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A087",
+   "scene": "S016",
+   "who": [
+    "BuLastri"
+   ],
+   "rotY": 0.65,
+   "prim": "gaze",
+   "frames": [
+    6575,
+    6587,
+    6600
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A090",
+   "scene": "S017",
+   "who": [
+    "PakDarma"
+   ],
+   "rotY": 0.5,
+   "prim": "gaze",
+   "frames": [
+    6969,
+    7043,
+    7117
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A096",
+   "scene": "S018",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.5,
+   "prim": "turn",
+   "frames": [
+    7580,
+    7595,
+    7611
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A114",
+   "scene": "S022",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0.55,
+   "prim": "turn",
+   "frames": [
+    8473,
+    8491,
+    8509
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A116",
+   "scene": "S023",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0.7,
+   "prim": "turn",
+   "frames": [
+    8800,
+    8835,
+    8870
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A117",
+   "scene": "S023",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0,
+   "prim": "hold",
+   "frames": [
+    8870,
+    8894,
+    8920
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A119",
+   "scene": "S024",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": 0,
+   "prim": "hold",
+   "frames": [
+    9042,
+    9059,
+    9077
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A122",
+   "scene": "S025",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0,
+   "prim": "reach",
+   "frames": [
+    9463,
+    9498,
+    9533
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A125",
+   "scene": "S026",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.5,
+   "prim": "gaze",
+   "frames": [
+    9674,
+    9714,
+    9754
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A127",
+   "scene": "S026",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": 0,
+   "prim": "grip",
+   "frames": [
+    9795,
+    9835,
+    9876
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A129",
+   "scene": "S027",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0,
+   "prim": "place",
+   "frames": [
+    9916,
+    9948,
+    9981
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A130",
+   "scene": "S027",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0,
+   "prim": "turn",
+   "frames": [
+    9981,
+    10013,
+    10046
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A138",
+   "scene": "S029",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": 0,
+   "prim": "hold",
+   "frames": [
+    10309,
+    10417,
+    10525
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A140",
+   "scene": "S029",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0.55,
+   "prim": "gaze",
+   "frames": [
+    10669,
+    10705,
+    10741
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A152",
+   "scene": "S031",
+   "who": [
+    "extra:23"
+   ],
+   "rotY": -0.65,
+   "prim": "point",
+   "frames": [
+    10983,
+    11018,
+    11054
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A157",
+   "scene": "S032",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": 0.6,
+   "prim": "nod",
+   "frames": [
+    11429,
+    11454,
+    11480
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A158",
+   "scene": "S032",
+   "who": [
+    "extra:22"
+   ],
+   "rotY": -0.65,
+   "prim": "turn",
+   "frames": [
+    11480,
+    11508,
+    11537
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A159",
+   "scene": "S033",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": -0.6,
+   "prim": "nod",
+   "frames": [
+    11538,
+    11558,
+    11578
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A161",
+   "scene": "S033",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": 0,
+   "prim": "attach",
+   "frames": [
+    11658,
+    11698,
+    11739
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A162",
+   "scene": "S033",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": 0,
+   "prim": "slide",
+   "frames": [
+    11739,
+    11779,
+    11819
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A163",
+   "scene": "S033",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": 0,
+   "prim": "slide",
+   "frames": [
+    11819,
+    11879,
+    11939
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A167",
+   "scene": "S034",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": 0.45,
+   "prim": "serve",
+   "frames": [
+    12450,
+    12557,
+    12667
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A169",
+   "scene": "S035",
+   "who": [
+    "Dimas"
+   ],
+   "rotY": 0,
+   "prim": "attach",
+   "frames": [
+    12760,
+    12805,
+    12850
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A171",
+   "scene": "S035",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": 0.72,
+   "prim": "closeBook",
+   "frames": [
+    12910,
+    12930,
+    12949
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A177",
+   "scene": "S037",
+   "who": [
+    "BuLastri"
+   ],
+   "rotY": -0.55,
+   "prim": "gaze",
+   "frames": [
+    13555,
+    13582,
+    13609
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A190",
+   "scene": "S039",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.65,
+   "prim": "gaze",
+   "frames": [
+    14170,
+    14190,
+    14210
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A193",
+   "scene": "S040",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.7,
+   "prim": "turn",
+   "frames": [
+    14258,
+    14279,
+    14300
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A195",
+   "scene": "S040",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.65,
+   "prim": "gaze",
+   "frames": [
+    14360,
+    14390,
+    14420
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A196",
+   "scene": "S041",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0,
+   "prim": "tap",
+   "frames": [
+    14501,
+    14520,
+    14540
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A199",
+   "scene": "S041",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.55,
+   "prim": "lean",
+   "frames": [
+    14609,
+    14644,
+    14680
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A200",
+   "scene": "S041",
+   "who": [
+    "Raka"
+   ],
+   "rotY": 0.72,
+   "prim": "gaze",
+   "frames": [
+    14609,
+    14644,
+    14680
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A201",
+   "scene": "S042",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.55,
+   "prim": "lean",
+   "frames": [
+    14740,
+    14784,
+    14828
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A202",
+   "scene": "S042",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.55,
+   "prim": "turn",
+   "frames": [
+    14828,
+    14850,
+    14872
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A207",
+   "scene": "S043",
+   "who": [
+    "Raka"
+   ],
+   "rotY": -0.55,
+   "prim": "gaze",
+   "frames": [
+    15028,
+    15039,
+    15051
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A208",
+   "scene": "S044",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.55,
+   "prim": "nod",
+   "frames": [
+    15052,
+    15084,
+    15120
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A209",
+   "scene": "S044",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.72,
+   "prim": "gaze",
+   "frames": [
+    15120,
+    15167,
+    15220
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A210",
+   "scene": "S044",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.45,
+   "prim": "gaze",
+   "frames": [
+    15220,
+    15280,
+    15340
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A212",
+   "scene": "S045",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0.55,
+   "prim": "expr",
+   "frames": [
+    15541,
+    15715,
+    15890
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A214",
+   "scene": "S046",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": 0,
+   "prim": "place",
+   "frames": [
+    16011,
+    16051,
+    16091
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A221",
+   "scene": "S047",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.55,
+   "prim": "turn",
+   "frames": [
+    16360,
+    16387,
+    16417
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A226",
+   "scene": "S048",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": 0,
+   "prim": "pocketIn",
+   "frames": [
+    16557,
+    16576,
+    16596
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A236",
+   "scene": "S050",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": -0.65,
+   "prim": "gaze",
+   "frames": [
+    17220,
+    17248,
+    17280
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A239",
+   "scene": "S051",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.45,
+   "prim": "nod",
+   "frames": [
+    17400,
+    17445,
+    17490
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A240",
+   "scene": "S051",
+   "who": [
+    "Raka"
+   ],
+   "rotY": 0.62,
+   "prim": "nod",
+   "frames": [
+    17490,
+    17580,
+    17671
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A241",
+   "scene": "S051",
+   "who": [
+    "Dontol"
+   ],
+   "rotY": 0.2,
+   "prim": "closeBook",
+   "frames": [
+    17671,
+    17761,
+    17852
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A244",
+   "scene": "S052",
+   "who": [
+    "Nadia"
+   ],
+   "rotY": 0,
+   "prim": "closeLaptop",
+   "frames": [
+    18530,
+    18628,
+    18726
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  },
+  {
+   "id": "A245",
+   "scene": "S052",
+   "who": [
+    "BuSari"
+   ],
+   "rotY": 0.2,
+   "prim": "gather",
+   "frames": [
+    18530,
+    18628,
+    18726
+   ],
+   "view_v18": "profile-swap if standing (|yaw|>0.38); sit/crouch clamps yaw <=0.32 rad"
+  }
+ ],
+ "residual_risk_v17": 38,
+ "residual_risk_ids": [
+  "A001",
+  "A003",
+  "A006",
+  "A008",
+  "A033",
+  "A038",
+  "A039",
+  "A040",
+  "A041",
+  "A043",
+  "A055",
+  "A077",
+  "A078",
+  "A089",
+  "A118",
+  "A120",
+  "A131",
+  "A136",
+  "A141",
+  "A146",
+  "A149",
+  "A157",
+  "A161",
+  "A162",
+  "A163",
+  "A169",
+  "A176",
+  "A180",
+  "A181",
+  "A184",
+  "A192",
+  "A195",
+  "A196",
+  "A199",
+  "A214",
+  "A217",
+  "A229",
+  "A231"
+ ]
+}
