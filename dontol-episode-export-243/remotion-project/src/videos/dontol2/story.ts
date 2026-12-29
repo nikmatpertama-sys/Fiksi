@@ -222,6 +222,17 @@ export type MotionPrim = {
   handToLProp?: string; handToLOff?: [number, number, number];
   /** v15: rotasi prop sumbu X (label tegak menempel paket). */
   propRotX?: number; propRotXSpan?: [number, number];
+  /** v18b A161: rentang waktu yaw prop (rotasi Z pada card tegak). */
+  propRotZSpan?: [number, number];
+  /** v18b A161: rentang interpolasi propFrom->propTo eksplisit (sampai contact). */
+  propSpan?: [number, number];
+  /** v18b A161: titik antara lintasan propFrom->propTo (hover di depan muka paket). */
+  propVia?: [number, number, number]; propViaAt?: number;
+  /** v18b A161: rentang interpolasi skala prop eksplisit. */
+  propScaleSpan?: [number, number];
+  /** v18b A161: setelah kontak prop ikut tangan aktor lain (pemilik paket). */
+  attachWhoB?: string; attachHandB?: "R" | "L" | "both"; attachOffB?: [number, number, number];
+  attachScaleB?: number; attachFromB?: number; attachUntilB?: number;
   /** v15: geser aktor non-utama (extra) / prop bertahap, state persisten. */
   stageMove?: { who: string; from?: [number, number, number]; to: [number, number, number]; span?: [number, number] }[];
   propMoves?: { name: string; from?: [number, number, number]; to: [number, number, number]; span?: [number, number] }[];

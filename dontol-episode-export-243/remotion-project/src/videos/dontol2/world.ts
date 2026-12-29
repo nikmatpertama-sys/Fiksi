@@ -1948,19 +1948,25 @@ export class World {
         const pTo = isSecond && mo.prop2To ? mo.prop2To : mo.propTo;
         const pFrom = isSecond && mo.prop2From ? mo.prop2From : mo.propFrom;
         if (pTo) {
-          const k = mo.prim === "reach" || mo.prim === "lift" ? ss(u, 0.2, 0.9)
+          const k = mo.propSpan ? ss(u, mo.propSpan[0], mo.propSpan[1])
+            : mo.prim === "reach" || mo.prim === "lift" ? ss(u, 0.2, 0.9)
             : mo.prim === "pocketIn" ? ss(u, 0.15, 0.85)
             : mo.prim === "pocketOut" || mo.prim === "handOver" || mo.prim === "receive" ? ss(u, 0.2, 0.85)
             : mo.attachHand && ["attach", "slide", "stack", "place", "gather", "serve"].includes(mo.prim)
               ? ss(u, mo.attachFrom ?? 0, mo.attachUntil ?? 0.92) // v11: prop bergerak hanya selama tangan menempel
             : ss(u, 0, 0.72);
           const from = pFrom ?? [0, 0, 0];
-          st.off = [lerp(from[0], pTo[0], k), lerp(from[1], pTo[1], k), lerp(from[2], pTo[2], k)];
+          if (mo.propVia) {
+            const va = mo.propViaAt ?? 0.6;
+            const k1 = Math.min(1, k / Math.max(0.001, va)), k2 = Math.max(0, (k - va) / Math.max(0.001, 1 - va));
+            const a = k <= va ? from : mo.propVia, b = k <= va ? mo.propVia : pTo;
+            st.off = [lerp(a[0], b[0], k <= va ? k1 : k2), lerp(a[1], b[1], k <= va ? k1 : k2), lerp(a[2], b[2], k <= va ? k1 : k2)];
+          } else st.off = [lerp(from[0], pTo[0], k), lerp(from[1], pTo[1], k), lerp(from[2], pTo[2], k)];
         }
-        if (mo.propRotZ) st.rotZ = mo.propRotZ * ss(u, 0.1, 0.9);
+        if (mo.propRotZ) st.rotZ = mo.propRotZ * ss(u, mo.propRotZSpan?.[0] ?? 0.1, mo.propRotZSpan?.[1] ?? 0.9);
         if (mo.propRotX) st.rotX = mo.propRotX * ss(u, mo.propRotXSpan?.[0] ?? 0.1, mo.propRotXSpan?.[1] ?? 0.9);
         if (mo.rotY && name === mo.prop) st.rotY = mo.rotY * ss(u, 0, 0.7);
-        if (mo.propScale) st.scale = lerp(1, mo.propScale, ss(u, 0.1, 0.9));
+        if (mo.propScale) st.scale = lerp(1, mo.propScale, ss(u, mo.propScaleSpan?.[0] ?? 0.1, mo.propScaleSpan?.[1] ?? 0.9));
         // v13 A127: grip mengerat -> sampul buku menekuk (menyempit sumbu-x
         // mengikuti genggaman dua tangan); prim grip hanya dipakai A127.
         if (mo.prim === "grip" && !isSwap) st.scaleX = lerp(1, 0.68, ss(u, 0.1, 0.6));
@@ -2188,7 +2194,7 @@ export class World {
       }
       for (const act of CONTRACT_ACTIONS) {
         const mo = act.motion as MotionPrim | undefined;
-        if (!mo?.attachHand && !mo?.attach2Hand) continue;
+        if (!mo?.attachHand && !mo?.attach2Hand && !mo?.attachWhoB) continue;
         if (mo.stills && !mo.stills.includes(effStill)) continue;
         const active = f >= act.start_frame && f <= act.end_frame;
         const persistUntil = mo.persistUntil ?? (SCENE_RANGE_BY_VISUAL[act.source_visual_id]?.[1] ?? act.end_frame);
@@ -2198,10 +2204,10 @@ export class World {
         const who = mo.attachWho ?? act.actor_who[0];
         if (!who) continue;
         const put = (name: string | undefined, side: "R" | "L" | "both" | undefined,
-                     off?: [number, number, number], rotZ?: number, scale?: number) => {
+                     off?: [number, number, number], rotZ?: number, scale?: number, whoOver?: string) => {
           if (!name || !side) return;
           if ((latestTouch.get(name) ?? -1) > act.start_frame) return; // disentuh aksi lebih baru
-          const hp = handWorldOf(who, side);
+          const hp = handWorldOf(whoOver ?? who, side);
           if (!hp) return;
           if (off) hp.add(new THREE.Vector3(off[0], off[1], off[2]));
           attachBy.set(name, { pos: hp, rotZ: rotZ ?? 0, scale: scale ?? 1 });
@@ -2213,6 +2219,9 @@ export class World {
         }
         if (u >= (mo.attach2From ?? mo.attachFrom ?? 0) && u <= (mo.attach2Until ?? mo.attachUntil ?? 1.01))
           put(mo.prop2, mo.attach2Hand, mo.attach2Off, mo.attach2RotZ, mo.attachScale);
+        // v18b A161: prop utama pindah ke tangan aktor lain (pemilik paket) setelah kontak
+        if (mo.attachWhoB && u >= (mo.attachFromB ?? 0) && u <= (mo.attachUntilB ?? 1.01))
+          put(mo.prop, mo.attachHandB ?? "both", mo.attachOffB, undefined, mo.attachScaleB, mo.attachWhoB);
       }
     }
     // prop bernama (descendant) + base transform
