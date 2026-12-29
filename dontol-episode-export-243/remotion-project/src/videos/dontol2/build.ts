@@ -1708,11 +1708,12 @@ export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number
   return grp;
 };
 /** paket baju belum ditutup: kotak terbuka + baju anak terlipat di atasnya */
-export const d2ClothesPackage = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
+export const d2ClothesPackage = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, flapFrontRx = 0.7) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "paket-baju"; p.add(grp);
   d2Box(grp, 0.48, 0.3, 0.38, 0, 0.15, 0, "#c49a68", 0, rep(planksHD(), 0.28, 0.2));
   const flapL = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, -0.22, "#a87f52"); flapL.rotation.x = -0.7;
-  const flapR = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, 0.22, "#a87f52"); flapR.rotation.x = 0.7;
+  // flapFrontRx: bukaan flap depan; -0.7 = flap berdiri ke atas (cermin flap belakang), tidak menggantung menutupi muka paket
+  const flapR = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, 0.22, "#a87f52"); flapR.rotation.x = flapFrontRx;
   // baju anak terlipat di atas paket: tumpukan tinggi kontras (Gate3-v5: nyaris
   // tidak terbaca) — baju biru + lapisan pink + kerah putih + lengan terlipat
   d2Box(grp, 0.42, 0.13, 0.32, 0, 0.365, 0, "#4a9ad4");

@@ -691,7 +691,7 @@ const setAgen = (r: G, cam: V3) => {
   const wargaBaju: CharSpec = { who: "extra:22", x: -0.42, z: -0.62, expr: "smile", facing: -1 };
   wargaBaju.handL = [-132, 400]; wargaBaju.handR = [132, 400]; // Gate3-v15: memegang paket baju di depan badan sejak antre, tangan di sisi luar paket
   const [bx5, by5, bz5] = HW(wargaBaju, [0, 400]);
-  d2ClothesPackage(r, bx5, by5 - 0.24, bz5 + 0.08, -0.06);
+  d2ClothesPackage(r, bx5, by5 - 0.24, bz5 + 0.08, -0.06, -0.7); // A163: flap depan berdiri ke atas, tidak menutupi kartu label SUKAMAJU di muka paket
   handDotAt(r, "extra:22", [bx5 - 0.27, by5 - 0.04, bz5 + 0.3]); handDotAt(r, "extra:22", [bx5 + 0.27, by5 - 0.04, bz5 + 0.3]);
   const wargaTarif: CharSpec = { who: "extra:23", x: 2.56, z: -0.3, expr: "neutral", facing: 1 }; // Gate3-v21: geser kanan 0,16 — batang jari lama melintasi huruf r "Luar kota" px981-987; kini melintasi celah kota/Rp px1014, baris utuh terbaca (5)
   wargaTarif.handL = [-150, 740]; // tangan px1021,279 di dalam muka papan, bebas kepala (pusat px1088)
