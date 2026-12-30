@@ -117,4 +117,4 @@ Tidak tersedia verifier independen non-implementer. Sesuai instruksi, Gate 5 dit
 
 - Branch: `validation/dontol-rick-clips-dadcda38`.
 - Commit source/trigger: `7ce30c9d90e6d79422d8d526234297bf049c4427`.
-- Commit laporan: `lihat commit setelah 7ce30c9d` (ditambahkan bersama laporan, tool QC, diff, dan evidence CI).
+- Commit laporan/bukti CI: `d54b11ff` (ditambahkan bersama laporan, tool QC, diff, dan evidence CI).
