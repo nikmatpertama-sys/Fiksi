@@ -2274,6 +2274,17 @@ export class World {
         }
       }
     }
+    // v18e: close-up Dontol/Nadia (A165, V034, mulai 12088) — tidak boleh ada
+    // kartu putih mengintip di belakang bahu/lengan Nadia. Label A161 yang
+    // menempel di tangan extra:22 (persistUntil 13609) dan layar laptop-nadia
+    // (baru di-hide A164 mulai 12094) dimatikan sejak awal close-up 12088;
+    // laptop-agen-h01 (pembanding) baru tampil saat kameranya menyorot laptop
+    // itu pada 12241. Label tetap tampil di wide sebelum 12088 yang butuh.
+    if (effStill === 5) {
+      if (f >= 12088 && f <= 12120) for (const o of propsAll.get("label") ?? []) o.visible = false;
+      if (f >= 12088 && f < 12094) for (const o of propsAll.get("laptop-nadia") ?? []) o.visible = false;
+      if (f >= 12088 && f < 12241) for (const o of propsAll.get("laptop-agen-h01") ?? []) o.visible = false;
+    }
     // v14 batch2: dot tangan kontak di permukaan prop/keyboard. Prop yang
     // berpindah (label/karung/buku agen/paket/buku kecil) membawa dot-nya
     // (parenting posisi prop + offset tepi), keyboard memakai titik dunia
@@ -2502,8 +2513,18 @@ export class World {
           !!mo.handToLProp || !!mo.handToRProp || !!mo.handToLTo || !!mo.handToRTo || !!mo.handToLFrom || !!mo.handToRFrom || !!mo.propTo;
         if (!infoCam) continue;
         if (mo.camAlt?.length) {
-          for (const seg of mo.camAlt) keys.push({ start: seg.from, end: seg.to, dist: seg.dist,
-            who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off });
+          for (const seg of mo.camAlt) {
+            // v18e: A163 seg2 (11849-11939) — kartu label SUKAMAJU/AGN-SKM-02
+            // terlalu kecil (~45-58 px) di 640x360. Kalibrasi kamera minimal
+            // tanpa mengubah action-events.json: jarak 2.3 -> 1.92 (zoom 1.2x)
+            // dan fokus digeser [-0.41,-0.03,0] agar kartu label ~72 px, tetap
+            // di dalam frame, Dimas/Dontol tetap wajar.
+            const cal = act.id === "A163" && seg.from === 11849
+              ? { dist: 1.92, off: [-0.41, -0.03, 0] as [number, number, number] }
+              : null;
+            keys.push({ start: seg.from, end: seg.to, dist: cal?.dist ?? seg.dist,
+              who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: cal?.off ?? seg.off });
+          }
           continue;
         }
         keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,
