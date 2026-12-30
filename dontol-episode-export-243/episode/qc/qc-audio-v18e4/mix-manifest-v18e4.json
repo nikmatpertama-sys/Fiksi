@@ -1,0 +1,171 @@
+{
+ "schema": "gate6-mix-v18e4",
+ "episode": "dontol2",
+ "mix_version": "v18e4",
+ "animatic": {
+  "version": "v18e4",
+  "run": "52784259898",
+  "trigger": 13,
+  "source_commit": "84581110a9baa55737ba24e2f784347052b3e3e6",
+  "release": "dontol2-animatic-v18e3-run20"
+ },
+ "mix_file": "episode/audio/mix-v18e4.ogg",
+ "mix_sha256": "6070f02486ce26355af4ed21be50e1de7babce48eabafe15a37cb9c382a733d6",
+ "mix_bytes": 12957575,
+ "mix_ffprobe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "vorbis",
+    "sample_rate": "48000",
+    "channels": 2,
+    "bit_rate": "192000"
+   }
+  ],
+  "format": {
+   "duration": "667.133333",
+   "size": "12957575",
+   "bit_rate": "155382"
+  }
+ },
+ "duration_s": 667.133333,
+ "sample_rate": 48000,
+ "channels": 2,
+ "fps": 30,
+ "total_frames": 20014,
+ "music": "tidak ada (sesuai larangan)",
+ "bus_gain_db": {
+  "vo": 0.0,
+  "sfx": -3.0,
+  "ambience": 0.0
+ },
+ "master": {
+  "filter": "ffmpeg loudnorm two-pass",
+  "target_I_LUFS": -15.0,
+  "target_TP_dBTP": -1.8,
+  "LRA": 7,
+  "ogg_codec": "libvorbis",
+  "ogg_quality": 6,
+  "attempts": [
+   {
+    "attempt": 1,
+    "target_I": -15.0,
+    "target_TP": -1.8,
+    "pass1": {
+     "input_i": "-18.31",
+     "input_tp": "-0.63",
+     "input_lra": "2.70",
+     "input_thresh": "-29.00",
+     "output_i": "-15.28",
+     "output_tp": "-1.80",
+     "output_lra": "2.60",
+     "output_thresh": "-25.92",
+     "normalization_type": "dynamic",
+     "target_offset": "0.28"
+    },
+    "pass2": {
+     "input_i": "-18.31",
+     "input_tp": "-0.63",
+     "input_lra": "2.70",
+     "input_thresh": "-29.00",
+     "output_i": "-15.05",
+     "output_tp": "-1.80",
+     "output_lra": "2.50",
+     "output_thresh": "-25.68",
+     "normalization_type": "dynamic",
+     "target_offset": "0.05"
+    },
+    "wav_measured": {
+     "I": -15.0,
+     "LRA": 2.6,
+     "TP": -1.8
+    },
+    "encoded_measured": {
+     "I": -15.0,
+     "LRA": 2.6,
+     "TP": -1.4
+    }
+   }
+  ]
+ },
+ "premix_loudness": {
+  "I": -18.3,
+  "LRA": 2.9,
+  "TP": -0.6
+ },
+ "final_mix_loudness": {
+  "I": -15.0,
+  "LRA": 2.6,
+  "TP": -1.4
+ },
+ "assets": {
+  "vo": {
+   "packed": "remotion-project/episodes/dontol2/assets/vo.mp3.b64",
+   "packed_sha256": "182394e435ec2c8ec72c4a708bbe7326e192d1dd43e43626a8525eef077adbd5",
+   "decoded": "/tmp/dec/vo.mp3",
+   "decoded_sha256": "5762df08ec44f4c81a28cb32f82c07cf349ea9aef3b4738ba774bffe62901455",
+   "decoded_bytes": 5957925
+  },
+  "sfx": {
+   "packed": "remotion-project/episodes/dontol2/assets/sfx.ogg.b64",
+   "packed_sha256": "06ca229692adabd22980bb2b485bc86396ba7a8ea55fd66a057d634c90a18177",
+   "decoded": "/tmp/dec/sfx.ogg",
+   "decoded_sha256": "b49a9a4dacdeac39ef3abcd005e7526567db74016dd1764add11939e937da5f5",
+   "decoded_bytes": 526175
+  },
+  "ambience": {
+   "packed": "remotion-project/episodes/dontol2/assets/ambience.ogg.b64",
+   "packed_sha256": "453a31cade733300b71a171073f498346d087b3fadda22d35e103e8996915b48",
+   "decoded": "/tmp/dec/ambience.ogg",
+   "decoded_sha256": "ca1882b5d2c7c90b5ab62686303ff46a22bffdc150768c28121a4e46a5a589c0",
+   "decoded_bytes": 10282789
+  }
+ },
+ "stems": {
+  "vo_full": {
+   "I": -21.3,
+   "LRA": 2.9,
+   "TP": -0.9
+  },
+  "vo_active_gated": {
+   "I": -21.4,
+   "method": "VO dipotong ke interval kata word-alignment.json lalu diukur ebur128 gated"
+  },
+  "sfx_trimmed": {
+   "I": -35.3,
+   "LRA": 12.2,
+   "TP": -9.3
+  },
+  "ambience_full": {
+   "I": -35.2,
+   "LRA": 5.2,
+   "TP": -21.3
+  }
+ },
+ "gate6_thresholds": {
+  "vo_ref_lufs": -21.4,
+  "ambience_limit_lufs": -33.4,
+  "sfx_during_limit_lufs": -24.4,
+  "sfx_outside_limit_lufs": -18.4,
+  "mix_integrated_range_lufs": [
+   -15.9,
+   -14.1
+  ],
+  "mix_true_peak_max_dbtp": -1.3
+ },
+ "objective_results": {
+  "mix_integrated_pass": true,
+  "mix_true_peak_pass": true,
+  "sync_sounding_actions": 129,
+  "sync_pass": 129,
+  "sync_fail": [],
+  "silent_actions": 121,
+  "scenes_checked": 52,
+  "scenes_fail": [],
+  "all_objective_checks_pass": true
+ },
+ "gate6_status": "UNVERIFIED",
+ "gate6_reason": "Mix dan bukti terukur siap; uji dengar manusia atas mix penuh lawan animasi belum dilakukan dan verifier independen belum ada. Gate 6 belum PASS.",
+ "listening_test": "NOT DONE — diserahkan ke pengguna"
+}

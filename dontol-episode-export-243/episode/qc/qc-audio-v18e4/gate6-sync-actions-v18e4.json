@@ -1,0 +1,2341 @@
+[
+ {
+  "action_id": "A004",
+  "scene": "S001",
+  "actor": "Raka",
+  "verb": "memegang",
+  "contact_frame": 6,
+  "planned_events_frame": [
+   6
+  ],
+  "category": "cloth",
+  "onset_time_s": 0.23,
+  "onset_frame": 6.9,
+  "delta_frames": 0.9,
+  "abs_delta_frames": 0.9,
+  "within_2_frames": true,
+  "rise_over_bed": 44985.99
+ },
+ {
+  "action_id": "A015",
+  "scene": "S002",
+  "actor": "Dontol",
+  "verb": "mengambil",
+  "contact_frame": 230,
+  "planned_events_frame": [
+   230
+  ],
+  "category": "pick",
+  "onset_time_s": 7.675,
+  "onset_frame": 230.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 37757.43
+ },
+ {
+  "action_id": "A016",
+  "scene": "S002",
+  "actor": "Dontol",
+  "verb": "memutar-mutar",
+  "contact_frame": 296,
+  "planned_events_frame": [
+   296
+  ],
+  "category": "pen_spin",
+  "onset_time_s": 9.895,
+  "onset_frame": 296.85,
+  "delta_frames": 0.85,
+  "abs_delta_frames": 0.85,
+  "within_2_frames": true,
+  "rise_over_bed": 11233.2
+ },
+ {
+  "action_id": "A017",
+  "scene": "S003",
+  "actor": "Bu Sari",
+  "verb": "mengambil",
+  "contact_frame": 1032,
+  "planned_events_frame": [
+   1032
+  ],
+  "category": "pick",
+  "onset_time_s": 34.405,
+  "onset_frame": 1032.15,
+  "delta_frames": 0.15,
+  "abs_delta_frames": 0.15,
+  "within_2_frames": true,
+  "rise_over_bed": 30725.59
+ },
+ {
+  "action_id": "A018",
+  "scene": "S003",
+  "actor": "Bu Sari",
+  "verb": "mengetuk pelan",
+  "contact_frame": 1082,
+  "planned_events_frame": [
+   1082,
+   1087
+  ],
+  "category": "tick",
+  "onset_time_s": 36.065,
+  "onset_frame": 1081.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 33600.53
+ },
+ {
+  "action_id": "A025",
+  "scene": "S004",
+  "actor": "Raka",
+  "verb": "melipat tangan menunggu",
+  "contact_frame": 1550,
+  "planned_events_frame": [
+   1550
+  ],
+  "category": "cloth",
+  "onset_time_s": 51.685,
+  "onset_frame": 1550.55,
+  "delta_frames": 0.55,
+  "abs_delta_frames": 0.55,
+  "within_2_frames": true,
+  "rise_over_bed": 65448.82
+ },
+ {
+  "action_id": "A026",
+  "scene": "S005",
+  "actor": "Raka",
+  "verb": "menunjuk",
+  "contact_frame": 1796,
+  "planned_events_frame": [
+   1796
+  ],
+  "category": "tick",
+  "onset_time_s": 59.865,
+  "onset_frame": 1795.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 36770.76
+ },
+ {
+  "action_id": "A029",
+  "scene": "S006",
+  "actor": "Dontol",
+  "verb": "menulis kata \"Jumat\"",
+  "contact_frame": 2880,
+  "planned_events_frame": [
+   2880
+  ],
+  "category": "write",
+  "onset_time_s": 96.03,
+  "onset_frame": 2880.9,
+  "delta_frames": 0.9,
+  "abs_delta_frames": 0.9,
+  "within_2_frames": true,
+  "rise_over_bed": 50449.14
+ },
+ {
+  "action_id": "A031",
+  "scene": "S006",
+  "actor": "Raka",
+  "verb": "kembali berjalan",
+  "contact_frame": 2912,
+  "planned_events_frame": [
+   2912
+  ],
+  "category": "step",
+  "onset_time_s": 97.07,
+  "onset_frame": 2912.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 49779.36
+ },
+ {
+  "action_id": "A032",
+  "scene": "S006",
+  "actor": "Raka",
+  "verb": "menutup",
+  "contact_frame": 2928,
+  "planned_events_frame": [
+   2928
+  ],
+  "category": "paper",
+  "onset_time_s": 97.61,
+  "onset_frame": 2928.3,
+  "delta_frames": 0.3,
+  "abs_delta_frames": 0.3,
+  "within_2_frames": true,
+  "rise_over_bed": 54515.41
+ },
+ {
+  "action_id": "A033",
+  "scene": "S006",
+  "actor": "Rekan kantor (extra kelompok)",
+  "verb": "mulai berdiri",
+  "contact_frame": 2938,
+  "planned_events_frame": [
+   2938
+  ],
+  "category": "stand",
+  "onset_time_s": 97.95,
+  "onset_frame": 2938.5,
+  "delta_frames": 0.5,
+  "abs_delta_frames": 0.5,
+  "within_2_frames": true,
+  "rise_over_bed": 18.87
+ },
+ {
+  "action_id": "A035",
+  "scene": "S006",
+  "actor": "Dontol",
+  "verb": "menutup",
+  "contact_frame": 2947,
+  "planned_events_frame": [
+   2947
+  ],
+  "category": "book_thud",
+  "onset_time_s": 98.235,
+  "onset_frame": 2947.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 13.66
+ },
+ {
+  "action_id": "A036",
+  "scene": "S006",
+  "actor": "Dontol",
+  "verb": "memasukkan",
+  "contact_frame": 2958,
+  "planned_events_frame": [
+   2958
+  ],
+  "category": "pocket",
+  "onset_time_s": 98.615,
+  "onset_frame": 2958.45,
+  "delta_frames": 0.45,
+  "abs_delta_frames": 0.45,
+  "within_2_frames": true,
+  "rise_over_bed": 45300.69
+ },
+ {
+  "action_id": "A044",
+  "scene": "S008",
+  "actor": "Pak Darma",
+  "verb": "menepuk",
+  "contact_frame": 3276,
+  "planned_events_frame": [
+   3276
+  ],
+  "category": "pat",
+  "onset_time_s": 109.2,
+  "onset_frame": 3276.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 105455.91
+ },
+ {
+  "action_id": "A046",
+  "scene": "S009",
+  "actor": "Dontol kecil",
+  "verb": "berjalan pelan menyusuri",
+  "contact_frame": 3667,
+  "planned_events_frame": [
+   3667,
+   3681.0,
+   3695.0,
+   3653.0,
+   3639.0
+  ],
+  "category": "step",
+  "onset_time_s": 122.235,
+  "onset_frame": 3667.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 48080.83
+ },
+ {
+  "action_id": "A048",
+  "scene": "S009",
+  "actor": "Dontol kecil",
+  "verb": "berhenti",
+  "contact_frame": 3728,
+  "planned_events_frame": [
+   3728
+  ],
+  "category": "scuff",
+  "onset_time_s": 124.27,
+  "onset_frame": 3728.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 32359.9
+ },
+ {
+  "action_id": "A052",
+  "scene": "S009",
+  "actor": "Pak Darma",
+  "verb": "menunggu tanpa menyela",
+  "contact_frame": 3759,
+  "planned_events_frame": [
+   3759
+  ],
+  "category": "default",
+  "onset_time_s": 125.3,
+  "onset_frame": 3759.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 99414.12
+ },
+ {
+  "action_id": "A050",
+  "scene": "S009",
+  "actor": "Dontol kecil",
+  "verb": "kembali berjalan",
+  "contact_frame": 3800,
+  "planned_events_frame": [
+   3800,
+   3814.0,
+   3828.0,
+   3786.0,
+   3772.0
+  ],
+  "category": "step",
+  "onset_time_s": 126.67,
+  "onset_frame": 3800.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 53138.1
+ },
+ {
+  "action_id": "A055",
+  "scene": "S010",
+  "actor": "Bu Lastri",
+  "verb": "berdiri",
+  "contact_frame": 4063,
+  "planned_events_frame": [
+   4063
+  ],
+  "category": "stand",
+  "onset_time_s": 135.445,
+  "onset_frame": 4063.35,
+  "delta_frames": 0.35,
+  "abs_delta_frames": 0.35,
+  "within_2_frames": true,
+  "rise_over_bed": 59881.32
+ },
+ {
+  "action_id": "A060",
+  "scene": "S011",
+  "actor": "Pak Darma",
+  "verb": "berjalan",
+  "contact_frame": 4358,
+  "planned_events_frame": [
+   4358,
+   4372.0,
+   4344.0
+  ],
+  "category": "step",
+  "onset_time_s": 145.27,
+  "onset_frame": 4358.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 56587.96
+ },
+ {
+  "action_id": "A061",
+  "scene": "S011",
+  "actor": "Pak Darma",
+  "verb": "mengambil",
+  "contact_frame": 4394,
+  "planned_events_frame": [
+   4394
+  ],
+  "category": "book_thud",
+  "onset_time_s": 146.465,
+  "onset_frame": 4393.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 90530.8
+ },
+ {
+  "action_id": "A062",
+  "scene": "S011",
+  "actor": "Pak Darma",
+  "verb": "kembali berjalan",
+  "contact_frame": 4431,
+  "planned_events_frame": [
+   4431,
+   4445.0,
+   4417.0
+  ],
+  "category": "step",
+  "onset_time_s": 147.7,
+  "onset_frame": 4431.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 58381.24
+ },
+ {
+  "action_id": "A063",
+  "scene": "S011",
+  "actor": "Pak Darma",
+  "verb": "menyerahkan",
+  "contact_frame": 4545,
+  "planned_events_frame": [
+   4545
+  ],
+  "category": "paper",
+  "onset_time_s": 151.53,
+  "onset_frame": 4545.9,
+  "delta_frames": 0.9,
+  "abs_delta_frames": 0.9,
+  "within_2_frames": true,
+  "rise_over_bed": 40462.35
+ },
+ {
+  "action_id": "A064",
+  "scene": "S011",
+  "actor": "Dontol kecil",
+  "verb": "menerima dengan dua tangan",
+  "contact_frame": 4615,
+  "planned_events_frame": [
+   4615
+  ],
+  "category": "paper",
+  "onset_time_s": 153.845,
+  "onset_frame": 4615.35,
+  "delta_frames": 0.35,
+  "abs_delta_frames": 0.35,
+  "within_2_frames": true,
+  "rise_over_bed": 47650.66
+ },
+ {
+  "action_id": "A065",
+  "scene": "S012",
+  "actor": "Dontol kecil",
+  "verb": "membuka",
+  "contact_frame": 4731,
+  "planned_events_frame": [
+   4731
+  ],
+  "category": "book_open",
+  "onset_time_s": 157.72,
+  "onset_frame": 4731.6,
+  "delta_frames": 0.6,
+  "abs_delta_frames": 0.6,
+  "within_2_frames": true,
+  "rise_over_bed": 52391.66
+ },
+ {
+  "action_id": "A066",
+  "scene": "S012",
+  "actor": "Dontol kecil",
+  "verb": "mengambil",
+  "contact_frame": 4802,
+  "planned_events_frame": [
+   4802
+  ],
+  "category": "book_thud",
+  "onset_time_s": 160.075,
+  "onset_frame": 4802.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 80697.75
+ },
+ {
+  "action_id": "A067",
+  "scene": "S012",
+  "actor": "Dontol kecil",
+  "verb": "menulis",
+  "contact_frame": 4896,
+  "planned_events_frame": [
+   4896
+  ],
+  "category": "write",
+  "onset_time_s": 163.2,
+  "onset_frame": 4896.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 55339.01
+ },
+ {
+  "action_id": "A069",
+  "scene": "S012",
+  "actor": "Anak-anak kampung (extra)",
+  "verb": "bubar berjalan pergi",
+  "contact_frame": 4896,
+  "planned_events_frame": [
+   4896,
+   4910.0,
+   4924.0,
+   4938.0,
+   4952.0,
+   4966.0,
+   4882.0,
+   4868.0,
+   4854.0,
+   4840.0
+  ],
+  "category": "step",
+  "onset_time_s": 163.2,
+  "onset_frame": 4896.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 55339.01
+ },
+ {
+  "action_id": "A071",
+  "scene": "S013",
+  "actor": "Dontol dewasa",
+  "verb": "mengendarai motor meninggalkan kota",
+  "contact_frame": 4998,
+  "planned_events_frame": [
+   4998
+  ],
+  "category": "engine",
+  "onset_time_s": 166.63,
+  "onset_frame": 4998.9,
+  "delta_frames": 0.9,
+  "abs_delta_frames": 0.9,
+  "within_2_frames": true,
+  "rise_over_bed": 27405.87
+ },
+ {
+  "action_id": "A072",
+  "scene": "S014",
+  "actor": "Dontol",
+  "verb": "mengendarai motor",
+  "contact_frame": 5061,
+  "planned_events_frame": [
+   5061
+  ],
+  "category": "engine",
+  "onset_time_s": 168.73,
+  "onset_frame": 5061.9,
+  "delta_frames": 0.9,
+  "abs_delta_frames": 0.9,
+  "within_2_frames": true,
+  "rise_over_bed": 27542.45
+ },
+ {
+  "action_id": "A073",
+  "scene": "S014",
+  "actor": "Dontol",
+  "verb": "berhenti",
+  "contact_frame": 5136,
+  "planned_events_frame": [
+   5136
+  ],
+  "category": "scuff",
+  "onset_time_s": 171.2,
+  "onset_frame": 5136.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 38618.95
+ },
+ {
+  "action_id": "A074",
+  "scene": "S014",
+  "actor": "Dontol",
+  "verb": "turun",
+  "contact_frame": 5185,
+  "planned_events_frame": [
+   5185
+  ],
+  "category": "scuff",
+  "onset_time_s": 172.835,
+  "onset_frame": 5185.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 31023.97
+ },
+ {
+  "action_id": "A075",
+  "scene": "S014",
+  "actor": "Dontol",
+  "verb": "melepas helm",
+  "contact_frame": 5235,
+  "planned_events_frame": [
+   5235
+  ],
+  "category": "helmet_off",
+  "onset_time_s": 174.5,
+  "onset_frame": 5235.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 105381.77
+ },
+ {
+  "action_id": "A076",
+  "scene": "S014",
+  "actor": "Dontol",
+  "verb": "masuk berjalan",
+  "contact_frame": 5297,
+  "planned_events_frame": [
+   5297,
+   5311.0,
+   5325.0,
+   5283.0,
+   5269.0
+  ],
+  "category": "step",
+  "onset_time_s": 176.57,
+  "onset_frame": 5297.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 51051.14
+ },
+ {
+  "action_id": "A077",
+  "scene": "S014",
+  "actor": "Dontol",
+  "verb": "duduk",
+  "contact_frame": 5346,
+  "planned_events_frame": [
+   5346
+  ],
+  "category": "chair",
+  "onset_time_s": 178.215,
+  "onset_frame": 5346.45,
+  "delta_frames": 0.45,
+  "abs_delta_frames": 0.45,
+  "within_2_frames": true,
+  "rise_over_bed": 74891.92
+ },
+ {
+  "action_id": "A080",
+  "scene": "S015",
+  "actor": "Dontol",
+  "verb": "mengambil sendok",
+  "contact_frame": 5469,
+  "planned_events_frame": [
+   5469
+  ],
+  "category": "ceramic",
+  "onset_time_s": 182.3,
+  "onset_frame": 5469.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 76182.16
+ },
+ {
+  "action_id": "A081",
+  "scene": "S015",
+  "actor": "Dontol",
+  "verb": "mulai makan",
+  "contact_frame": 5683,
+  "planned_events_frame": [
+   5683,
+   5705,
+   5661
+  ],
+  "category": "eat",
+  "onset_time_s": 189.435,
+  "onset_frame": 5683.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 206195.16
+ },
+ {
+  "action_id": "A082",
+  "scene": "S015",
+  "actor": "Pak Darma",
+  "verb": "makan",
+  "contact_frame": 5683,
+  "planned_events_frame": [
+   5683,
+   5705,
+   5661
+  ],
+  "category": "eat",
+  "onset_time_s": 189.435,
+  "onset_frame": 5683.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 206195.16
+ },
+ {
+  "action_id": "A083",
+  "scene": "S015",
+  "actor": "Bu Lastri",
+  "verb": "makan",
+  "contact_frame": 5683,
+  "planned_events_frame": [
+   5683,
+   5705,
+   5661
+  ],
+  "category": "eat",
+  "onset_time_s": 189.435,
+  "onset_frame": 5683.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 206195.16
+ },
+ {
+  "action_id": "A086",
+  "scene": "S016",
+  "actor": "Bu Lastri",
+  "verb": "meletakkan sendok",
+  "contact_frame": 6549,
+  "planned_events_frame": [
+   6549
+  ],
+  "category": "ceramic",
+  "onset_time_s": 218.3,
+  "onset_frame": 6549.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 76182.16
+ },
+ {
+  "action_id": "A089",
+  "scene": "S017",
+  "actor": "Pak Darma",
+  "verb": "menyandarkan punggung",
+  "contact_frame": 6932,
+  "planned_events_frame": [
+   6932
+  ],
+  "category": "default",
+  "onset_time_s": 231.065,
+  "onset_frame": 6931.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 95374.17
+ },
+ {
+  "action_id": "A092",
+  "scene": "S018",
+  "actor": "Dimas",
+  "verb": "mengambil",
+  "contact_frame": 7402,
+  "planned_events_frame": [
+   7402
+  ],
+  "category": "ceramic",
+  "onset_time_s": 246.735,
+  "onset_frame": 7402.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 70237.45
+ },
+ {
+  "action_id": "A093",
+  "scene": "S018",
+  "actor": "Dimas",
+  "verb": "membuka",
+  "contact_frame": 7473,
+  "planned_events_frame": [
+   7473
+  ],
+  "category": "book_open",
+  "onset_time_s": 249.125,
+  "onset_frame": 7473.75,
+  "delta_frames": 0.75,
+  "abs_delta_frames": 0.75,
+  "within_2_frames": true,
+  "rise_over_bed": 50041.94
+ },
+ {
+  "action_id": "A094",
+  "scene": "S018",
+  "actor": "Dimas",
+  "verb": "membalik halaman-halaman",
+  "contact_frame": 7544,
+  "planned_events_frame": [
+   7544
+  ],
+  "category": "page",
+  "onset_time_s": 251.495,
+  "onset_frame": 7544.85,
+  "delta_frames": 0.85,
+  "abs_delta_frames": 0.85,
+  "within_2_frames": true,
+  "rise_over_bed": 4493.72
+ },
+ {
+  "action_id": "A097",
+  "scene": "S019",
+  "actor": "Dontol",
+  "verb": "meletakkan sendok",
+  "contact_frame": 7623,
+  "planned_events_frame": [
+   7623
+  ],
+  "category": "ceramic",
+  "onset_time_s": 254.1,
+  "onset_frame": 7623.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 76182.16
+ },
+ {
+  "action_id": "A098",
+  "scene": "S019",
+  "actor": "Dontol",
+  "verb": "mengeluarkan",
+  "contact_frame": 7645,
+  "planned_events_frame": [
+   7645
+  ],
+  "category": "write",
+  "onset_time_s": 254.865,
+  "onset_frame": 7645.95,
+  "delta_frames": 0.95,
+  "abs_delta_frames": 0.95,
+  "within_2_frames": true,
+  "rise_over_bed": 47723.7
+ },
+ {
+  "action_id": "A099",
+  "scene": "S019",
+  "actor": "Dontol",
+  "verb": "membuka",
+  "contact_frame": 7661,
+  "planned_events_frame": [
+   7661
+  ],
+  "category": "book_open",
+  "onset_time_s": 255.385,
+  "onset_frame": 7661.55,
+  "delta_frames": 0.55,
+  "abs_delta_frames": 0.55,
+  "within_2_frames": true,
+  "rise_over_bed": 3.46
+ },
+ {
+  "action_id": "A100",
+  "scene": "S019",
+  "actor": "Dontol",
+  "verb": "menulis sambil menatap",
+  "contact_frame": 7683,
+  "planned_events_frame": [
+   7683
+  ],
+  "category": "write",
+  "onset_time_s": 256.13,
+  "onset_frame": 7683.9,
+  "delta_frames": 0.9,
+  "abs_delta_frames": 0.9,
+  "within_2_frames": true,
+  "rise_over_bed": 38349.87
+ },
+ {
+  "action_id": "A101",
+  "scene": "S020",
+  "actor": "Dimas",
+  "verb": "membalik buku ke halaman-halaman depan",
+  "contact_frame": 7727,
+  "planned_events_frame": [
+   7727
+  ],
+  "category": "page",
+  "onset_time_s": 257.595,
+  "onset_frame": 7727.85,
+  "delta_frames": 0.85,
+  "abs_delta_frames": 0.85,
+  "within_2_frames": true,
+  "rise_over_bed": 4255.74
+ },
+ {
+  "action_id": "A105",
+  "scene": "S021",
+  "actor": "Dontol",
+  "verb": "menutup",
+  "contact_frame": 7954,
+  "planned_events_frame": [
+   7954
+  ],
+  "category": "book_thud",
+  "onset_time_s": 265.135,
+  "onset_frame": 7954.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 90621.64
+ },
+ {
+  "action_id": "A106",
+  "scene": "S021",
+  "actor": "Dontol",
+  "verb": "memasukkan",
+  "contact_frame": 8007,
+  "planned_events_frame": [
+   8007
+  ],
+  "category": "pocket",
+  "onset_time_s": 266.915,
+  "onset_frame": 8007.45,
+  "delta_frames": 0.45,
+  "abs_delta_frames": 0.45,
+  "within_2_frames": true,
+  "rise_over_bed": 55130.64
+ },
+ {
+  "action_id": "A108",
+  "scene": "S021",
+  "actor": "Dimas",
+  "verb": "menutup pelan dan meletakkan kembali",
+  "contact_frame": 8096,
+  "planned_events_frame": [
+   8096
+  ],
+  "category": "book_thud",
+  "onset_time_s": 269.875,
+  "onset_frame": 8096.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 79533.83
+ },
+ {
+  "action_id": "A109",
+  "scene": "S022",
+  "actor": "Dontol",
+  "verb": "berjalan masuk kantor membawa buku kecilnya",
+  "contact_frame": 8204,
+  "planned_events_frame": [
+   8204,
+   8218.0,
+   8232.0,
+   8246.0,
+   8190.0,
+   8176.0,
+   8162.0
+  ],
+  "category": "step",
+  "onset_time_s": 273.47,
+  "onset_frame": 8204.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 54679.18
+ },
+ {
+  "action_id": "A110",
+  "scene": "S022",
+  "actor": "Dontol",
+  "verb": "melewati berjalan",
+  "contact_frame": 8311,
+  "planned_events_frame": [
+   8311,
+   8325.0,
+   8339.0,
+   8353.0,
+   8297.0,
+   8283.0,
+   8269.0
+  ],
+  "category": "step",
+  "onset_time_s": 277.035,
+  "onset_frame": 8311.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 50198.15
+ },
+ {
+  "action_id": "A111",
+  "scene": "S022",
+  "actor": "Dontol",
+  "verb": "berhenti",
+  "contact_frame": 8383,
+  "planned_events_frame": [
+   8383
+  ],
+  "category": "scuff",
+  "onset_time_s": 279.435,
+  "onset_frame": 8383.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 28754.81
+ },
+ {
+  "action_id": "A116",
+  "scene": "S023",
+  "actor": "Nadia",
+  "verb": "memutar kursinya menghadap",
+  "contact_frame": 8835,
+  "planned_events_frame": [
+   8835
+  ],
+  "category": "default",
+  "onset_time_s": 294.5,
+  "onset_frame": 8835.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 104341.68
+ },
+ {
+  "action_id": "A119",
+  "scene": "S024",
+  "actor": "Dontol",
+  "verb": "berdiri memegang buku kecil satu tangan",
+  "contact_frame": 9059,
+  "planned_events_frame": [
+   9059
+  ],
+  "category": "cloth",
+  "onset_time_s": 301.985,
+  "onset_frame": 9059.55,
+  "delta_frames": 0.55,
+  "abs_delta_frames": 0.55,
+  "within_2_frames": true,
+  "rise_over_bed": 61692.41
+ },
+ {
+  "action_id": "A118",
+  "scene": "S024",
+  "actor": "Nadia",
+  "verb": "mengetik",
+  "contact_frame": 9082,
+  "planned_events_frame": [
+   9082
+  ],
+  "category": "key_type",
+  "onset_time_s": 302.74,
+  "onset_frame": 9082.2,
+  "delta_frames": 0.2,
+  "abs_delta_frames": 0.2,
+  "within_2_frames": true,
+  "rise_over_bed": 42260.88
+ },
+ {
+  "action_id": "A122",
+  "scene": "S025",
+  "actor": "Nadia",
+  "verb": "mengambil",
+  "contact_frame": 9498,
+  "planned_events_frame": [
+   9498
+  ],
+  "category": "pick",
+  "onset_time_s": 316.6,
+  "onset_frame": 9498.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 26965.63
+ },
+ {
+  "action_id": "A123",
+  "scene": "S025",
+  "actor": "Nadia",
+  "verb": "menunjuk dengan ujung pulpen",
+  "contact_frame": 9568,
+  "planned_events_frame": [
+   9568
+  ],
+  "category": "pick",
+  "onset_time_s": 318.945,
+  "onset_frame": 9568.35,
+  "delta_frames": 0.35,
+  "abs_delta_frames": 0.35,
+  "within_2_frames": true,
+  "rise_over_bed": 31642.99
+ },
+ {
+  "action_id": "A124",
+  "scene": "S025",
+  "actor": "Nadia",
+  "verb": "menunjuk dengan ujung pulpen",
+  "contact_frame": 9638,
+  "planned_events_frame": [
+   9638
+  ],
+  "category": "pick",
+  "onset_time_s": 321.275,
+  "onset_frame": 9638.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 27990.13
+ },
+ {
+  "action_id": "A127",
+  "scene": "S026",
+  "actor": "Dontol",
+  "verb": "menggenggam lebih erat sampai sampul menekuk sedikit",
+  "contact_frame": 9835,
+  "planned_events_frame": [
+   9835
+  ],
+  "category": "cloth",
+  "onset_time_s": 327.86,
+  "onset_frame": 9835.8,
+  "delta_frames": 0.8,
+  "abs_delta_frames": 0.8,
+  "within_2_frames": true,
+  "rise_over_bed": 52818.91
+ },
+ {
+  "action_id": "A129",
+  "scene": "S027",
+  "actor": "Nadia",
+  "verb": "meletakkan kembali pulpennya",
+  "contact_frame": 9948,
+  "planned_events_frame": [
+   9948
+  ],
+  "category": "pick",
+  "onset_time_s": 331.6,
+  "onset_frame": 9948.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 27070.53
+ },
+ {
+  "action_id": "A130",
+  "scene": "S027",
+  "actor": "Nadia",
+  "verb": "tetap duduk dan kembali menghadap laptop terbuka",
+  "contact_frame": 10013,
+  "planned_events_frame": [
+   10013
+  ],
+  "category": "chair",
+  "onset_time_s": 333.785,
+  "onset_frame": 10013.55,
+  "delta_frames": 0.55,
+  "abs_delta_frames": 0.55,
+  "within_2_frames": true,
+  "rise_over_bed": 71105.53
+ },
+ {
+  "action_id": "A131",
+  "scene": "S027",
+  "actor": "Dontol",
+  "verb": "mengangguk sambil tetap memegang buku kecil satu tangan",
+  "contact_frame": 10062,
+  "planned_events_frame": [
+   10062
+  ],
+  "category": "cloth",
+  "onset_time_s": 335.42,
+  "onset_frame": 10062.6,
+  "delta_frames": 0.6,
+  "abs_delta_frames": 0.6,
+  "within_2_frames": true,
+  "rise_over_bed": 60495.77
+ },
+ {
+  "action_id": "A133",
+  "scene": "S028",
+  "actor": "Ponsel Dontol",
+  "verb": "bergetar",
+  "contact_frame": 10091,
+  "planned_events_frame": [
+   10091
+  ],
+  "category": "vibrate",
+  "onset_time_s": 336.37,
+  "onset_frame": 10091.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 75126.32
+ },
+ {
+  "action_id": "A134",
+  "scene": "S028",
+  "actor": "Dontol",
+  "verb": "mengeluarkan ponsel dengan tangan yang bebas",
+  "contact_frame": 10125,
+  "planned_events_frame": [
+   10125
+  ],
+  "category": "phone_pocket",
+  "onset_time_s": 337.51,
+  "onset_frame": 10125.3,
+  "delta_frames": 0.3,
+  "abs_delta_frames": 0.3,
+  "within_2_frames": true,
+  "rise_over_bed": 55288.38
+ },
+ {
+  "action_id": "A136",
+  "scene": "S028",
+  "actor": "Nadia",
+  "verb": "mencondongkan badan ikut membaca",
+  "contact_frame": 10263,
+  "planned_events_frame": [
+   10263
+  ],
+  "category": "phone_pocket",
+  "onset_time_s": 342.11,
+  "onset_frame": 10263.3,
+  "delta_frames": 0.3,
+  "abs_delta_frames": 0.3,
+  "within_2_frames": true,
+  "rise_over_bed": 49591.77
+ },
+ {
+  "action_id": "A138",
+  "scene": "S029",
+  "actor": "Dontol",
+  "verb": "menatap lama",
+  "contact_frame": 10417,
+  "planned_events_frame": [
+   10417
+  ],
+  "category": "phone_pocket",
+  "onset_time_s": 347.245,
+  "onset_frame": 10417.35,
+  "delta_frames": 0.35,
+  "abs_delta_frames": 0.35,
+  "within_2_frames": true,
+  "rise_over_bed": 60700.78
+ },
+ {
+  "action_id": "A141",
+  "scene": "S030",
+  "actor": "Dontol",
+  "verb": "mengangguk",
+  "contact_frame": 10750,
+  "planned_events_frame": [
+   10750
+  ],
+  "category": "default",
+  "onset_time_s": 358.335,
+  "onset_frame": 10750.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 106099.73
+ },
+ {
+  "action_id": "A142",
+  "scene": "S030",
+  "actor": "Dontol",
+  "verb": "memasukkan kembali ponsel",
+  "contact_frame": 10779,
+  "planned_events_frame": [
+   10779
+  ],
+  "category": "pocket",
+  "onset_time_s": 359.315,
+  "onset_frame": 10779.45,
+  "delta_frames": 0.45,
+  "abs_delta_frames": 0.45,
+  "within_2_frames": true,
+  "rise_over_bed": 51664.18
+ },
+ {
+  "action_id": "A143",
+  "scene": "S030",
+  "actor": "Dontol",
+  "verb": "berjalan kembali",
+  "contact_frame": 10827,
+  "planned_events_frame": [
+   10827,
+   10841.0,
+   10855.0,
+   10813.0,
+   10799.0
+  ],
+  "category": "step",
+  "onset_time_s": 360.9,
+  "onset_frame": 10827.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 53130.87
+ },
+ {
+  "action_id": "A144",
+  "scene": "S030",
+  "actor": "Nadia",
+  "verb": "tetap duduk bekerja, laptop masih terbuka",
+  "contact_frame": 10865,
+  "planned_events_frame": [
+   10865
+  ],
+  "category": "chair",
+  "onset_time_s": 362.18,
+  "onset_frame": 10865.4,
+  "delta_frames": 0.4,
+  "abs_delta_frames": 0.4,
+  "within_2_frames": true,
+  "rise_over_bed": 64548.06
+ },
+ {
+  "action_id": "A150",
+  "scene": "S031",
+  "actor": "Warga paling depan (extra)",
+  "verb": "meletakkan",
+  "contact_frame": 11018,
+  "planned_events_frame": [
+   11018
+  ],
+  "category": "bag_thump",
+  "onset_time_s": 367.275,
+  "onset_frame": 11018.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 98558.52
+ },
+ {
+  "action_id": "A151",
+  "scene": "S031",
+  "actor": "Warga berikutnya (extra, pemilik paket baju)",
+  "verb": "memegang",
+  "contact_frame": 11018,
+  "planned_events_frame": [
+   11018
+  ],
+  "category": "cloth",
+  "onset_time_s": 367.275,
+  "onset_frame": 11018.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 98558.52
+ },
+ {
+  "action_id": "A153",
+  "scene": "S031",
+  "actor": "Warga penanya ongkir (extra)",
+  "verb": "berbalik pulang berjalan tanpa membawa paket",
+  "contact_frame": 11090,
+  "planned_events_frame": [
+   11090,
+   11104.0,
+   11118.0,
+   11076.0,
+   11062.0
+  ],
+  "category": "step",
+  "onset_time_s": 369.665,
+  "onset_frame": 11089.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 46762.03
+ },
+ {
+  "action_id": "A154",
+  "scene": "S031",
+  "actor": "Dontol",
+  "verb": "masuk berjalan memegang buku kecil",
+  "contact_frame": 11180,
+  "planned_events_frame": [
+   11180
+  ],
+  "category": "cloth",
+  "onset_time_s": 372.68,
+  "onset_frame": 11180.4,
+  "delta_frames": 0.4,
+  "abs_delta_frames": 0.4,
+  "within_2_frames": true,
+  "rise_over_bed": 57348.04
+ },
+ {
+  "action_id": "A155",
+  "scene": "S031",
+  "actor": "Nadia",
+  "verb": "masuk berjalan membawa laptop",
+  "contact_frame": 11180,
+  "planned_events_frame": [
+   11180,
+   11194.0,
+   11208.0,
+   11222.0,
+   11166.0,
+   11152.0,
+   11138.0
+  ],
+  "category": "step",
+  "onset_time_s": 372.68,
+  "onset_frame": 11180.4,
+  "delta_frames": 0.4,
+  "abs_delta_frames": 0.4,
+  "within_2_frames": true,
+  "rise_over_bed": 57348.04
+ },
+ {
+  "action_id": "A156",
+  "scene": "S031",
+  "actor": "Nadia",
+  "verb": "membuka laptop",
+  "contact_frame": 11270,
+  "planned_events_frame": [
+   11270
+  ],
+  "category": "laptop_open",
+  "onset_time_s": 375.665,
+  "onset_frame": 11269.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 58124.79
+ },
+ {
+  "action_id": "A157",
+  "scene": "S032",
+  "actor": "Dimas",
+  "verb": "mengangguk",
+  "contact_frame": 11454,
+  "planned_events_frame": [
+   11454
+  ],
+  "category": "default",
+  "onset_time_s": 381.8,
+  "onset_frame": 11454.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 90178.66
+ },
+ {
+  "action_id": "A158",
+  "scene": "S032",
+  "actor": "Warga pemilik paket baju (extra)",
+  "verb": "menoleh sambil mengangkat sedikit paket bajunya",
+  "contact_frame": 11508,
+  "planned_events_frame": [
+   11508
+  ],
+  "category": "stack",
+  "onset_time_s": 383.6,
+  "onset_frame": 11508.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 96405.07
+ },
+ {
+  "action_id": "A160",
+  "scene": "S033",
+  "actor": "Dimas",
+  "verb": "mengambil satu label",
+  "contact_frame": 11618,
+  "planned_events_frame": [
+   11618
+  ],
+  "category": "default",
+  "onset_time_s": 387.265,
+  "onset_frame": 11617.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 99690.27
+ },
+ {
+  "action_id": "A161",
+  "scene": "S033",
+  "actor": "Dimas",
+  "verb": "menempel label",
+  "contact_frame": 11698,
+  "planned_events_frame": [
+   11698
+  ],
+  "category": "label",
+  "onset_time_s": 389.945,
+  "onset_frame": 11698.35,
+  "delta_frames": 0.35,
+  "abs_delta_frames": 0.35,
+  "within_2_frames": true,
+  "rise_over_bed": 54399.0
+ },
+ {
+  "action_id": "A162",
+  "scene": "S033",
+  "actor": "Dimas",
+  "verb": "menggeser karung beras warga paling depan",
+  "contact_frame": 11779,
+  "planned_events_frame": [
+   11779
+  ],
+  "category": "bag_drag",
+  "onset_time_s": 392.665,
+  "onset_frame": 11779.95,
+  "delta_frames": 0.95,
+  "abs_delta_frames": 0.95,
+  "within_2_frames": true,
+  "rise_over_bed": 6137.09
+ },
+ {
+  "action_id": "A163",
+  "scene": "S033",
+  "actor": "Dimas",
+  "verb": "menggeser buku catatan agen",
+  "contact_frame": 11879,
+  "planned_events_frame": [
+   11879
+  ],
+  "category": "stack",
+  "onset_time_s": 395.97,
+  "onset_frame": 11879.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 85487.84
+ },
+ {
+  "action_id": "A164",
+  "scene": "S034",
+  "actor": "Nadia",
+  "verb": "membalik halaman pelan-pelan sambil mencocokkan",
+  "contact_frame": 12269,
+  "planned_events_frame": [
+   12269
+  ],
+  "category": "page",
+  "onset_time_s": 408.995,
+  "onset_frame": 12269.85,
+  "delta_frames": 0.85,
+  "abs_delta_frames": 0.85,
+  "within_2_frames": true,
+  "rise_over_bed": 4707.89
+ },
+ {
+  "action_id": "A166",
+  "scene": "S034",
+  "actor": "Dontol",
+  "verb": "mengeluarkan pulpen dari saku dan mencatat di buku kecil",
+  "contact_frame": 12308,
+  "planned_events_frame": [
+   12308
+  ],
+  "category": "write",
+  "onset_time_s": 410.295,
+  "onset_frame": 12308.85,
+  "delta_frames": 0.85,
+  "abs_delta_frames": 0.85,
+  "within_2_frames": true,
+  "rise_over_bed": 49823.97
+ },
+ {
+  "action_id": "A167",
+  "scene": "S034",
+  "actor": "Dimas",
+  "verb": "melayani warga berikutnya",
+  "contact_frame": 12557,
+  "planned_events_frame": [
+   12557
+  ],
+  "category": "default",
+  "onset_time_s": 418.565,
+  "onset_frame": 12556.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 102479.89
+ },
+ {
+  "action_id": "A168",
+  "scene": "S035",
+  "actor": "Antrean warga (extra kelompok)",
+  "verb": "mulai berkurang",
+  "contact_frame": 12714,
+  "planned_events_frame": [
+   12714
+  ],
+  "category": "default",
+  "onset_time_s": 423.8,
+  "onset_frame": 12714.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 102238.78
+ },
+ {
+  "action_id": "A169",
+  "scene": "S035",
+  "actor": "Dimas",
+  "verb": "menumpuk paket terakhir",
+  "contact_frame": 12805,
+  "planned_events_frame": [
+   12805
+  ],
+  "category": "stack",
+  "onset_time_s": 426.835,
+  "onset_frame": 12805.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 87822.02
+ },
+ {
+  "action_id": "A170",
+  "scene": "S035",
+  "actor": "Dontol",
+  "verb": "memasukkan pulpen kembali",
+  "contact_frame": 12880,
+  "planned_events_frame": [
+   12880,
+   12894.0,
+   12908.0,
+   12866.0,
+   12852.0
+  ],
+  "category": "step",
+  "onset_time_s": 429.335,
+  "onset_frame": 12880.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 53801.55
+ },
+ {
+  "action_id": "A171",
+  "scene": "S035",
+  "actor": "Dontol",
+  "verb": "menutup buku kecil dan menatap ragu",
+  "contact_frame": 12930,
+  "planned_events_frame": [
+   12930
+  ],
+  "category": "book_thud",
+  "onset_time_s": 431.0,
+  "onset_frame": 12930.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 76428.95
+ },
+ {
+  "action_id": "A173",
+  "scene": "S036",
+  "actor": "Dontol",
+  "verb": "duduk sendiri membaca berulang-ulang",
+  "contact_frame": 13130,
+  "planned_events_frame": [
+   13130
+  ],
+  "category": "chair",
+  "onset_time_s": 437.68,
+  "onset_frame": 13130.4,
+  "delta_frames": 0.4,
+  "abs_delta_frames": 0.4,
+  "within_2_frames": true,
+  "rise_over_bed": 76903.31
+ },
+ {
+  "action_id": "A174",
+  "scene": "S036",
+  "actor": "Bu Lastri",
+  "verb": "keluar berjalan membawa segelas teh",
+  "contact_frame": 13288,
+  "planned_events_frame": [
+   13288,
+   13302.0,
+   13316.0,
+   13330.0,
+   13344.0,
+   13274.0,
+   13260.0,
+   13246.0,
+   13232.0
+  ],
+  "category": "step",
+  "onset_time_s": 442.935,
+  "onset_frame": 13288.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 48859.07
+ },
+ {
+  "action_id": "A175",
+  "scene": "S036",
+  "actor": "Bu Lastri",
+  "verb": "meletakkan segelas teh",
+  "contact_frame": 13401,
+  "planned_events_frame": [
+   13401
+  ],
+  "category": "default",
+  "onset_time_s": 446.7,
+  "onset_frame": 13401.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 96086.7
+ },
+ {
+  "action_id": "A176",
+  "scene": "S037",
+  "actor": "Bu Lastri",
+  "verb": "duduk",
+  "contact_frame": 13501,
+  "planned_events_frame": [
+   13501
+  ],
+  "category": "chair",
+  "onset_time_s": 450.05,
+  "onset_frame": 13501.5,
+  "delta_frames": 0.5,
+  "abs_delta_frames": 0.5,
+  "within_2_frames": true,
+  "rise_over_bed": 65349.95
+ },
+ {
+  "action_id": "A178",
+  "scene": "S037",
+  "actor": "Dontol",
+  "verb": "masih memegang buku kecil dengan dua tangan",
+  "contact_frame": 13582,
+  "planned_events_frame": [
+   13582
+  ],
+  "category": "cloth",
+  "onset_time_s": 452.755,
+  "onset_frame": 13582.65,
+  "delta_frames": 0.65,
+  "abs_delta_frames": 0.65,
+  "within_2_frames": true,
+  "rise_over_bed": 60560.84
+ },
+ {
+  "action_id": "A187",
+  "scene": "S039",
+  "actor": "Dontol",
+  "verb": "berdiri pelan",
+  "contact_frame": 14013,
+  "planned_events_frame": [
+   14013
+  ],
+  "category": "stand",
+  "onset_time_s": 467.105,
+  "onset_frame": 14013.15,
+  "delta_frames": 0.15,
+  "abs_delta_frames": 0.15,
+  "within_2_frames": true,
+  "rise_over_bed": 54070.43
+ },
+ {
+  "action_id": "A188",
+  "scene": "S039",
+  "actor": "Buku kecil Dontol",
+  "verb": "gemetar sedikit",
+  "contact_frame": 14080,
+  "planned_events_frame": [
+   14080
+  ],
+  "category": "default",
+  "onset_time_s": 469.335,
+  "onset_frame": 14080.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 106979.62
+ },
+ {
+  "action_id": "A189",
+  "scene": "S039",
+  "actor": "Dontol",
+  "verb": "membuka halaman catatannya",
+  "contact_frame": 14133,
+  "planned_events_frame": [
+   14133
+  ],
+  "category": "page",
+  "onset_time_s": 471.13,
+  "onset_frame": 14133.9,
+  "delta_frames": 0.9,
+  "abs_delta_frames": 0.9,
+  "within_2_frames": true,
+  "rise_over_bed": 5274.41
+ },
+ {
+  "action_id": "A191",
+  "scene": "S039",
+  "actor": "Nadia",
+  "verb": "siap dengan laptopnya",
+  "contact_frame": 14231,
+  "planned_events_frame": [
+   14231
+  ],
+  "category": "default",
+  "onset_time_s": 474.365,
+  "onset_frame": 14230.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 88419.62
+ },
+ {
+  "action_id": "A192",
+  "scene": "S039",
+  "actor": "Raka",
+  "verb": "melipat tangan",
+  "contact_frame": 14231,
+  "planned_events_frame": [
+   14231
+  ],
+  "category": "cloth",
+  "onset_time_s": 474.365,
+  "onset_frame": 14230.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 88419.62
+ },
+ {
+  "action_id": "A195",
+  "scene": "S040",
+  "actor": "Dontol",
+  "verb": "kembali menatap tanpa duduk lagi",
+  "contact_frame": 14390,
+  "planned_events_frame": [
+   14390
+  ],
+  "category": "chair",
+  "onset_time_s": 479.675,
+  "onset_frame": 14390.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 56353.8
+ },
+ {
+  "action_id": "A196",
+  "scene": "S041",
+  "actor": "Nadia",
+  "verb": "menekan tombol",
+  "contact_frame": 14520,
+  "planned_events_frame": [
+   14520
+  ],
+  "category": "button",
+  "onset_time_s": 484.0,
+  "onset_frame": 14520.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 74366.68
+ },
+ {
+  "action_id": "A199",
+  "scene": "S041",
+  "actor": "Bu Sari",
+  "verb": "mencondongkan badan membaca",
+  "contact_frame": 14644,
+  "planned_events_frame": [
+   14644
+  ],
+  "category": "default",
+  "onset_time_s": 488.135,
+  "onset_frame": 14644.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 101028.64
+ },
+ {
+  "action_id": "A204",
+  "scene": "S043",
+  "actor": "Raka",
+  "verb": "membuka laptopnya",
+  "contact_frame": 14938,
+  "planned_events_frame": [
+   14938
+  ],
+  "category": "laptop_open",
+  "onset_time_s": 497.935,
+  "onset_frame": 14938.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 52458.4
+ },
+ {
+  "action_id": "A206",
+  "scene": "S043",
+  "actor": "Raka",
+  "verb": "menutup lagi laptopnya",
+  "contact_frame": 15005,
+  "planned_events_frame": [
+   15005
+  ],
+  "category": "laptop_close",
+  "onset_time_s": 500.17,
+  "onset_frame": 15005.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 73722.43
+ },
+ {
+  "action_id": "A213",
+  "scene": "S046",
+  "actor": "Dontol",
+  "verb": "duduk lagi pelan-pelan",
+  "contact_frame": 15951,
+  "planned_events_frame": [
+   15951
+  ],
+  "category": "chair",
+  "onset_time_s": 531.715,
+  "onset_frame": 15951.45,
+  "delta_frames": 0.45,
+  "abs_delta_frames": 0.45,
+  "within_2_frames": true,
+  "rise_over_bed": 59964.75
+ },
+ {
+  "action_id": "A214",
+  "scene": "S046",
+  "actor": "Dontol",
+  "verb": "meletakkan buku kecilnya",
+  "contact_frame": 16051,
+  "planned_events_frame": [
+   16051
+  ],
+  "category": "book_thud",
+  "onset_time_s": 535.035,
+  "onset_frame": 16051.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 105161.02
+ },
+ {
+  "action_id": "A217",
+  "scene": "S047",
+  "actor": "Raka",
+  "verb": "berdiri",
+  "contact_frame": 16145,
+  "planned_events_frame": [
+   16145
+  ],
+  "category": "stand",
+  "onset_time_s": 538.175,
+  "onset_frame": 16145.25,
+  "delta_frames": 0.25,
+  "abs_delta_frames": 0.25,
+  "within_2_frames": true,
+  "rise_over_bed": 55199.48
+ },
+ {
+  "action_id": "A218",
+  "scene": "S047",
+  "actor": "Raka",
+  "verb": "berjalan memutari ujung meja",
+  "contact_frame": 16219,
+  "planned_events_frame": [
+   16219,
+   16233.0,
+   16247.0,
+   16261.0,
+   16275.0,
+   16205.0,
+   16191.0,
+   16177.0,
+   16163.0
+  ],
+  "category": "step",
+  "onset_time_s": 540.635,
+  "onset_frame": 16219.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 45943.91
+ },
+ {
+  "action_id": "A219",
+  "scene": "S047",
+  "actor": "Raka",
+  "verb": "berhenti",
+  "contact_frame": 16289,
+  "planned_events_frame": [
+   16289
+  ],
+  "category": "scuff",
+  "onset_time_s": 542.97,
+  "onset_frame": 16289.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 30011.19
+ },
+ {
+  "action_id": "A220",
+  "scene": "S047",
+  "actor": "Raka",
+  "verb": "menepuk bahu sekali canggung",
+  "contact_frame": 16329,
+  "planned_events_frame": [
+   16329
+  ],
+  "category": "pat",
+  "onset_time_s": 544.3,
+  "onset_frame": 16329.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 107356.13
+ },
+ {
+  "action_id": "A223",
+  "scene": "S048",
+  "actor": "Raka",
+  "verb": "kembali berjalan",
+  "contact_frame": 16467,
+  "planned_events_frame": [
+   16467,
+   16481.0,
+   16495.0,
+   16453.0,
+   16439.0
+  ],
+  "category": "step",
+  "onset_time_s": 548.9,
+  "onset_frame": 16467.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 60246.25
+ },
+ {
+  "action_id": "A224",
+  "scene": "S048",
+  "actor": "Rekan kantor (extra kelompok)",
+  "verb": "mulai berdiri dan keluar ruangan berjalan",
+  "contact_frame": 16527,
+  "planned_events_frame": [
+   16527,
+   16541.0,
+   16555.0,
+   16513.0,
+   16499.0
+  ],
+  "category": "step",
+  "onset_time_s": 550.9,
+  "onset_frame": 16527.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 109497.55
+ },
+ {
+  "action_id": "A225",
+  "scene": "S048",
+  "actor": "Dontol",
+  "verb": "menutup buku tulis kecil sampul cokelatnya",
+  "contact_frame": 16527,
+  "planned_events_frame": [
+   16527
+  ],
+  "category": "book_thud",
+  "onset_time_s": 550.9,
+  "onset_frame": 16527.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 109497.55
+ },
+ {
+  "action_id": "A226",
+  "scene": "S048",
+  "actor": "Dontol",
+  "verb": "memasukkan buku ke saku kemeja",
+  "contact_frame": 16576,
+  "planned_events_frame": [
+   16576
+  ],
+  "category": "pocket",
+  "onset_time_s": 552.55,
+  "onset_frame": 16576.5,
+  "delta_frames": 0.5,
+  "abs_delta_frames": 0.5,
+  "within_2_frames": true,
+  "rise_over_bed": 52483.46
+ },
+ {
+  "action_id": "A227",
+  "scene": "S048",
+  "actor": "Nadia",
+  "verb": "menutup laptopnya",
+  "contact_frame": 16616,
+  "planned_events_frame": [
+   16616
+  ],
+  "category": "laptop_close",
+  "onset_time_s": 553.87,
+  "onset_frame": 16616.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 72600.02
+ },
+ {
+  "action_id": "A234",
+  "scene": "S050",
+  "actor": "Dontol",
+  "verb": "membuka buku kecilnya",
+  "contact_frame": 17076,
+  "planned_events_frame": [
+   17076
+  ],
+  "category": "book_open",
+  "onset_time_s": 569.22,
+  "onset_frame": 17076.6,
+  "delta_frames": 0.6,
+  "abs_delta_frames": 0.6,
+  "within_2_frames": true,
+  "rise_over_bed": 62391.73
+ },
+ {
+  "action_id": "A235",
+  "scene": "S050",
+  "actor": "Dontol",
+  "verb": "menulis sebentar",
+  "contact_frame": 17168,
+  "planned_events_frame": [
+   17168
+  ],
+  "category": "write",
+  "onset_time_s": 572.295,
+  "onset_frame": 17168.85,
+  "delta_frames": 0.85,
+  "abs_delta_frames": 0.85,
+  "within_2_frames": true,
+  "rise_over_bed": 38797.58
+ },
+ {
+  "action_id": "A237",
+  "scene": "S050",
+  "actor": "Raka",
+  "verb": "diam menunggu di kursinya, tidak menyela",
+  "contact_frame": 17336,
+  "planned_events_frame": [
+   17336
+  ],
+  "category": "default",
+  "onset_time_s": 577.865,
+  "onset_frame": 17335.95,
+  "delta_frames": -0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 101331.32
+ },
+ {
+  "action_id": "A241",
+  "scene": "S051",
+  "actor": "Dontol",
+  "verb": "menutup buku kecilnya pelan-pelan",
+  "contact_frame": 17761,
+  "planned_events_frame": [
+   17761
+  ],
+  "category": "book_thud",
+  "onset_time_s": 592.035,
+  "onset_frame": 17761.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 89939.0
+ },
+ {
+  "action_id": "A243",
+  "scene": "S052",
+  "actor": "Rekan kantor (extra kelompok)",
+  "verb": "berdiri dan keluar ruangan satu-satu berjalan",
+  "contact_frame": 18236,
+  "planned_events_frame": [
+   18236,
+   18250.0,
+   18264.0,
+   18278.0,
+   18292.0,
+   18306.0,
+   18320.0,
+   18334.0,
+   18348.0,
+   18362.0,
+   18376.0,
+   18390.0,
+   18404.0,
+   18418.0,
+   18432.0,
+   18446.0,
+   18460.0,
+   18474.0,
+   18488.0,
+   18502.0,
+   18516.0,
+   18222.0,
+   18208.0,
+   18194.0,
+   18180.0,
+   18166.0,
+   18152.0,
+   18138.0,
+   18124.0,
+   18110.0,
+   18096.0,
+   18082.0,
+   18068.0,
+   18054.0,
+   18040.0,
+   18026.0,
+   18012.0,
+   17998.0,
+   17984.0,
+   17970.0,
+   17956.0
+  ],
+  "category": "step",
+  "onset_time_s": 607.87,
+  "onset_frame": 18236.1,
+  "delta_frames": 0.1,
+  "abs_delta_frames": 0.1,
+  "within_2_frames": true,
+  "rise_over_bed": 44838.14
+ },
+ {
+  "action_id": "A244",
+  "scene": "S052",
+  "actor": "Nadia",
+  "verb": "menutup laptopnya",
+  "contact_frame": 18628,
+  "planned_events_frame": [
+   18628
+  ],
+  "category": "laptop_close",
+  "onset_time_s": 620.935,
+  "onset_frame": 18628.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 171112.7
+ },
+ {
+  "action_id": "A245",
+  "scene": "S052",
+  "actor": "Bu Sari",
+  "verb": "mengumpulkan berkas di depannya",
+  "contact_frame": 18628,
+  "planned_events_frame": [
+   18628
+  ],
+  "category": "default",
+  "onset_time_s": 620.935,
+  "onset_frame": 18628.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 171112.7
+ },
+ {
+  "action_id": "A246",
+  "scene": "S052",
+  "actor": "Raka",
+  "verb": "berjalan ke samping Dontol",
+  "contact_frame": 18873,
+  "planned_events_frame": [
+   18873,
+   18887.0,
+   18901.0,
+   18915.0,
+   18929.0,
+   18943.0,
+   18957.0,
+   18971.0,
+   18985.0,
+   18999.0,
+   19013.0,
+   18859.0,
+   18845.0,
+   18831.0,
+   18817.0,
+   18803.0,
+   18789.0,
+   18775.0,
+   18761.0,
+   18747.0,
+   18733.0
+  ],
+  "category": "step",
+  "onset_time_s": 629.1,
+  "onset_frame": 18873.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 57130.0
+ },
+ {
+  "action_id": "A247",
+  "scene": "S052",
+  "actor": "Raka",
+  "verb": "menepuk bahu Dontol sekali",
+  "contact_frame": 19117,
+  "planned_events_frame": [
+   19117
+  ],
+  "category": "pat",
+  "onset_time_s": 637.235,
+  "onset_frame": 19117.05,
+  "delta_frames": 0.05,
+  "abs_delta_frames": 0.05,
+  "within_2_frames": true,
+  "rise_over_bed": 104611.76
+ },
+ {
+  "action_id": "A249",
+  "scene": "S052",
+  "actor": "Dontol",
+  "verb": "menutup buku tulis kecil sampul cokelatnya",
+  "contact_frame": 19362,
+  "planned_events_frame": [
+   19362
+  ],
+  "category": "book_thud",
+  "onset_time_s": 645.4,
+  "onset_frame": 19362.0,
+  "delta_frames": 0.0,
+  "abs_delta_frames": 0.0,
+  "within_2_frames": true,
+  "rise_over_bed": 92644.39
+ },
+ {
+  "action_id": "A250",
+  "scene": "S052",
+  "actor": "Dontol",
+  "verb": "memasukkan buku ke saku kemejanya sambil tetap berjalan keluar bareng Raka dan Nadia",
+  "contact_frame": 19705,
+  "planned_events_frame": [
+   19705
+  ],
+  "category": "pocket",
+  "onset_time_s": 656.855,
+  "onset_frame": 19705.65,
+  "delta_frames": 0.65,
+  "abs_delta_frames": 0.65,
+  "within_2_frames": true,
+  "rise_over_bed": 51825.59
+ }
+]

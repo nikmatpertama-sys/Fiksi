@@ -13,7 +13,7 @@
    "status": "UNVERIFIED",
    "implementer": "freebuff-v18-session",
    "verifier": "belum-ada-verifier-terpisah",
-   "evidence": "episode/qc/SFX-SYNC-AUDIT-v17.md + sfx-signal-audit-v17.json (129/129 onset pass; animatic v18 silent; belum uji dengar, mix final belum dibuat)"
+   "evidence": "episode/qc/qc-audio-v18e4/GATE6-MIX-LOUDNESS-v18e4.md + mix-manifest-v18e4.json + gate6-scene-loudness-v18e4.{md,json,csv} + gate6-sync-actions-v18e4.{json,csv} + SUMBER-LISENSI-AUDIO.md + episode/audio/mix-v18e4.ogg (I -15.0 LUFS, TP -1.4 dBTP, 129/129 SFX sync <=2 frame, 52/52 scene level pass; uji dengar manusia & verifier independen belum ada)"
   },
   "gate7": {
    "status": "UNVERIFIED",
@@ -63,6 +63,6 @@
    "decoded_bytes": 1355380
   }
  },
- "notes": "v18 run 14 commit 37446a57; Gate 5/6/7 UNVERIFIED, Gate 8 BLOCKED; lihat episode/qc/VALIDATION-LEDGER-FREEBUFF6.md",
+ "notes": "v18e4 run 20 commit 84581110 + laporan bdd6f38a; mix dengar Gate 6 mix-v18e4.ogg siap, status Gate 6 tetap UNVERIFIED sampai uji dengar pengguna + verifier independen; Gate 8 BLOCKED.",
  "final_merge_guard": "merge-final.sh mode final menolak merge bila Gate 5/6/7 bukan PASS, verifier == implementer, manifest hilang, atau SHA256 input tidak cocok"
 }
