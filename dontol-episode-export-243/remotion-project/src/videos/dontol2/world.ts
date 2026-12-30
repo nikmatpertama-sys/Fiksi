@@ -2513,19 +2513,11 @@ export class World {
           !!mo.handToLProp || !!mo.handToRProp || !!mo.handToLTo || !!mo.handToRTo || !!mo.handToLFrom || !!mo.handToRFrom || !!mo.propTo;
         if (!infoCam) continue;
         if (mo.camAlt?.length) {
-          for (const seg of mo.camAlt) {
-            // v18e: A163 seg2 (11849-11939) — kartu label SUKAMAJU/AGN-SKM-02
-            // terlalu kecil (~45-58 px) di 640x360. Kalibrasi kamera minimal
-            // tanpa mengubah action-events.json: jarak 2.3 -> 2.10 (zoom 1.1x)
-            // dan fokus digeser [-0.50,-0.08,0] agar kartu label sedikit lebih
-            // besar, tetap utuh di dalam frame; Dimas/Dontol tetap wajar.
-            // (run 17 memakai 1.92 -> label terpotong tepi kiri-bawah; dibatalkan)
-            const cal = act.id === "A163" && seg.from === 11849
-              ? { dist: 2.10, off: [-0.50, -0.08, 0] as [number, number, number] }
-              : null;
-            keys.push({ start: seg.from, end: seg.to, dist: cal?.dist ?? seg.dist,
-              who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: cal?.off ?? seg.off });
-          }
+          // v18e3: pulihkan framing A163 seg2 ke konfigurasi run 16 (v18d) yang
+          // terbukti aman: dist 2.3, off [-0.55,0.02,0] dari action-events.json.
+          // Override zoom v18e/v18e2 (2.10 / 1.92) dibuang karena memotong tokoh.
+          for (const seg of mo.camAlt) keys.push({ start: seg.from, end: seg.to, dist: seg.dist,
+            who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off });
           continue;
         }
         keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,

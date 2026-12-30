@@ -1673,10 +1673,32 @@ export const d2SingleLabel = (p: THREE.Object3D, x: number, y: number, z: number
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(rx, ry, 0); grp.name = "label"; p.add(grp);
   d2Box(grp, 0.31, 0.014, 0.21, 0, 0, 0, "#fdfaf0");
   const tex = d2Canvas(1024, 640, (g) => { // A161: 2x resolusi (dulu 512x320) untuk close-up label
-    g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 1024, 640);
-    g.strokeStyle = "#b03a2e"; g.lineWidth = 20; g.strokeRect(24, 24, 976, 592);
-    g.fillStyle = "#b03a2e"; g.font = "700 136px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 512, 272);
-    g.fillStyle = "#2a2438"; g.font = "700 108px sans-serif"; g.fillText("AGN-SKM-02", 512, 468); // Gate3-v17: kode label kecil utuh bermargin
+    g.fillStyle = "#fffdf4"; g.fillRect(0, 0, 1024, 640);
+    g.strokeStyle = "#7f1a13"; g.lineWidth = 10; g.strokeRect(7, 7, 1010, 626);
+    // v18e3: desain label untuk keterbacaan 640x360 tanpa zoom kamera.
+    // Dua baris mengisi area label: lebar ~96% kartu, huruf tebal, kontras
+    // tinggi, padding minimal; tinggi glyph diregangkan 1.6x (condensed).
+    const fitLine = (text: string, color: string, top: number, bottom: number) => {
+      g.save();
+      g.fillStyle = color; g.strokeStyle = color; g.lineJoin = "round";
+      g.textAlign = "center"; g.textBaseline = "alphabetic";
+      g.font = "700 200px Arial, sans-serif";
+      const m = g.measureText(text);
+      const asc = m.actualBoundingBoxAscent || 150;
+      const desc = m.actualBoundingBoxDescent || 0;
+      const glyphH = asc + desc;
+      const sx = 980 / Math.max(1, m.width);
+      const sy = Math.min(bottom - top, glyphH * sx * 1.6) / glyphH;
+      g.translate(512, (top + bottom) / 2);
+      g.scale(sx, sy);
+      g.lineWidth = 14;
+      const by = (asc - desc) / 2;
+      g.strokeText(text, 0, by); // stroke = huruf lebih tebal saat diperkecil
+      g.fillText(text, 0, by);
+      g.restore();
+    };
+    fitLine("SUKAMAJU", "#8a1711", 22, 312);
+    fitLine("AGN-SKM-02", "#141018", 328, 618);
   });
   const face = d2Face(grp, 0.30, 0.20, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
   return grp;

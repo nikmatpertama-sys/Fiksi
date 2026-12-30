@@ -68,6 +68,10 @@ const Inner: React.FC<{anim?: boolean}> = ({anim}) => {
   cam.getWorldDirection(fwd);
   fpt.copy(target);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
+  // v18e3: A163 seg2 (11849-11939) — label SUKAMAJU/AGN-SKM-02 ada di
+  // foreground (lebih dekat dari bidang fokus). Kurangi near-blur hanya di
+  // jendela ini agar teks label terbaca di 640x360; blur latar tetap.
+  fx.lens.nearScale = anim && f >= 11849 && f <= 11939 ? 0.2 : 1.2;
   // DOF per jenis shot, nilai CAS 1080x1920 (shader menskalakan x720/1920):
   // v8 cInf 2,6 = 0,98 px_L untuk semua shot = DOF nyaris tidak ada (GATE3-v8).
   // Registry: CU 12-14 (4,5-5,3 px_L), MS 10-12 (3,8-4,5), menengah-jauh 7
