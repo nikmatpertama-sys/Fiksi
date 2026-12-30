@@ -1166,7 +1166,7 @@ const setAgenGeser = (r: G, cam: V3) => {
   owner.handL = [-132, 400]; owner.handR = [132, 400]; // tangan di sisi luar paket
   const [px, py, pz] = HW(owner, [0, 400]);
   d2ClothesPackage(r, px, py - 0.24, pz + 0.08, -0.06);
-  d2SingleLabel(r, px, py - 0.06, pz + 0.3, 0, 1.42); // label tertempel di muka paket di tangan warga
+  d2SingleLabel(r, px, py - 0.06, pz + 0.3, 0, 1.85); // v18e4: label tertempel di muka paket; skala 1.42->1.85 mengimbangi framing A163 yang lebih lebar agar teks 11879 tetap terbaca
   handDotAt(r, "extra:22", [px - 0.27, py - 0.06, pz + 0.3]); // jari menggenggam tepi luar paket
   handDotAt(r, "extra:22", [px + 0.27, py - 0.06, pz + 0.3]);
   const nadia: CharSpec = { who: "Nadia", x: 1.2, z: -0.45, expr: "smile", facing: -1 }; // Gate3-v19: kepala bebas layar laptop + warga tarif, tidak bertumpuk Dontol
@@ -2504,7 +2504,14 @@ export class World {
     // propTo). Aksi dialog/pose/ekspresi tetap di framing tetap.
     let camFocus: THREE.Vector3 | null = null;
     {
-      type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean; off?: [number, number, number] };
+      type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean; off?: [number, number, number]; anchor?: THREE.Vector3 };
+      // v18e4: A163 sebelumnya memakai focus rata-rata Dontol+Dimas+buku yang
+      // ikut bergeser saat Dimas menggeser buku, ditambah off -0.55 ke kiri;
+      // hasilnya kamera pan kiri dan Dontol keluar/terpotong di tepi kanan.
+      // Anchor statis satu bidang penuh (label kiri + Dimas + Dontol/Nadia kanan)
+      // untuk seluruh A163 11819-11939: seluruh tubuh masuk dengan ruang aman,
+      // tanpa pan/geser mendadak; label tetap terbaca lewat skala 1.85.
+      const A163_FOCUS = new THREE.Vector3(0.25, 0.66, -0.95);
       const keys: CamKey[] = [];
       for (const act of CONTRACT_ACTIONS) {
         const mo = act.motion as MotionPrim | undefined;
@@ -2513,11 +2520,14 @@ export class World {
           !!mo.handToLProp || !!mo.handToRProp || !!mo.handToLTo || !!mo.handToRTo || !!mo.handToLFrom || !!mo.handToRFrom || !!mo.propTo;
         if (!infoCam) continue;
         if (mo.camAlt?.length) {
-          // v18e3: pulihkan framing A163 seg2 ke konfigurasi run 16 (v18d) yang
-          // terbukti aman: dist 2.3, off [-0.55,0.02,0] dari action-events.json.
-          // Override zoom v18e/v18e2 (2.10 / 1.92) dibuang karena memotong tokoh.
-          for (const seg of mo.camAlt) keys.push({ start: seg.from, end: seg.to, dist: seg.dist,
-            who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off });
+          // v18e4: A163 (dua segmen 11819-11848 dan 11849-11939) memakai satu
+          // kamera statis full-body agar Dontol utuh dan tidak terpotong lagi.
+          for (const seg of mo.camAlt) {
+            const a163 = act.id === "A163";
+            keys.push({ start: seg.from, end: seg.to, dist: a163 ? 3.0 : seg.dist,
+              who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off,
+              anchor: a163 ? A163_FOCUS : undefined });
+          }
           continue;
         }
         keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,
@@ -2526,6 +2536,7 @@ export class World {
       }
       keys.sort((a, b) => a.start - b.start || a.dist - b.dist);
       const focusOf = (k: CamKey): THREE.Vector3 => {
+        if (k.anchor) return k.anchor.clone();
         if (k.wide) return new THREE.Vector3(...still.look);
         const pts: THREE.Vector3[] = [];
         if (k.who) {
