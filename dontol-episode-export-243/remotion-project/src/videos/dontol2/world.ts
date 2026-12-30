@@ -2516,11 +2516,12 @@ export class World {
           for (const seg of mo.camAlt) {
             // v18e: A163 seg2 (11849-11939) — kartu label SUKAMAJU/AGN-SKM-02
             // terlalu kecil (~45-58 px) di 640x360. Kalibrasi kamera minimal
-            // tanpa mengubah action-events.json: jarak 2.3 -> 1.92 (zoom 1.2x)
-            // dan fokus digeser [-0.41,-0.03,0] agar kartu label ~72 px, tetap
-            // di dalam frame, Dimas/Dontol tetap wajar.
+            // tanpa mengubah action-events.json: jarak 2.3 -> 2.10 (zoom 1.1x)
+            // dan fokus digeser [-0.50,-0.08,0] agar kartu label sedikit lebih
+            // besar, tetap utuh di dalam frame; Dimas/Dontol tetap wajar.
+            // (run 17 memakai 1.92 -> label terpotong tepi kiri-bawah; dibatalkan)
             const cal = act.id === "A163" && seg.from === 11849
-              ? { dist: 1.92, off: [-0.41, -0.03, 0] as [number, number, number] }
+              ? { dist: 2.10, off: [-0.50, -0.08, 0] as [number, number, number] }
               : null;
             keys.push({ start: seg.from, end: seg.to, dist: cal?.dist ?? seg.dist,
               who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: cal?.off ?? seg.off });
