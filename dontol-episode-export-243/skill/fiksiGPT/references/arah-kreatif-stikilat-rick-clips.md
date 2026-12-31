@@ -69,8 +69,12 @@ Kualitas yang dituju:
   lewat pakaian/aksesori — sebagai arah desain umum. Rasio kepala tertentu
   adalah perkiraan visual referensi, **bukan spesifikasi keras**; jangan
   mengunci gerbang angka rasio kepala.
-- Penampilan 2D/semi-2D tetap cocok bila ditempatkan meyakinkan di dunia
-  berdimensi (sesuai arsitektur billboard karakter 2D/semi-2D di dunia 3D Fiksi).
+- Untuk **mode FULL VISUAL REBUILD**, karakter wajib punya volume/depth
+  geometri dan rig artikulasi nyata (3D atau 2.5D bervolume dengan beberapa
+  sudut pandang sungguhan): kepala, torso, bahu, lengan, siku, pergelangan,
+  tangan, panggul, paha, lutut, betis, kaki, dan aksesori sebagai bagian 3D.
+  Satu bidang datar yang diputar seolah 3D (billboard 2D/semi-2D) hanya arsip
+  episode lama dan bukan fondasi rebuild.
 - Orientasi kepala, fitur wajah, sudut badan, anggota tubuh, gestur, dan
   postur ekspresif.
 - Lingkungan detail, bertekstur, dan relevan dengan cerita, dengan pemisahan
@@ -82,14 +86,14 @@ Kualitas yang dituju:
   jelas.
 - Karakter Fiksi tetap orisinal; jangan menjiplak karakter referensi.
 
-### Jangan langsung mengganti arsitektur
+### Penggantian arsitektur (khusus mode FULL VISUAL REBUILD)
 
-Sebelum mengganti arsitektur render karakter: pahami dulu rig, sprite,
-billboard, pose, logika menghadap kamera, timing animasi, dan dunia 3D yang
-ada; kenali mode kegagalan visual nyata; uji perbaikan paling kecil yang bisa
-membuktikan/menyangkal penyebabnya. Opsi seperti sudut 3/4, pose arah tambahan,
-layered cutout, anggota tubuh artikulasi, transisi pose, yaw terkontrol, atau
-perbaikan kontak/bayangan dievaluasi dulu — bukan otomatis diwajibkan.
+Aturan lama "jangan langsung mengganti arsitektur" **tidak berlaku** bila user
+meminta rombak visual / buat ulang seluruh adegan / render ulang dari nol.
+Pada mode itu arsitektur billboard lama diganti rig 3D bervolume + dunia 3D
+ber-depth, semua scene dibangun ulang dari `SCRIPT.md`, dan resume aset lama
+dioverride. Untuk tugas selain mode rebuild, prinsip lama (pahami rig dan uji
+perbaikan terkecil) masih boleh dipakai.
 
 ## 3. Animasi harus menyampaikan aksi
 
@@ -196,7 +200,9 @@ Tidak diadopsi sebagai gate keras:
 - Perubahan durasi/format ke 8–12 menit atau 1.200–1.700 kata.
 - Menghapus gate persetujuan user atau mengganti animatic full-episode dengan
   preview klip pendek.
-- Mengganti seluruh pipeline karakter menjadi 3D penuh tanpa bukti penyebab.
+- Mengganti pipeline karakter menjadi 3D penuh tanpa bukti penyebab **di luar
+  mode rebuild visual**; di dalam mode rebuild visual penggantian arsitektur
+  justru wajib dan dibuktikan lewat Gate A/B/C (lihat `visual-rebuild-spec.md`).
 - Menghapus aturan lama yang masih relevan (1.000–1.500 kata, 1280×720, tanpa
   musik, approval gates).
 
@@ -209,5 +215,7 @@ landscape, kompatibilitas render); (4) nilai tampilan CAS lama sebagai catatan
 arsip. Lock gaya CAS (tampilan karakter persis CAS, arah seni persis CAS,
 gerak/kamera persis CAS, skor look-match CAS, "cut hanya di batas lokasi"
 sebagai syarat mutlak) diturunkan menjadi arsip/default teknis opsional dan
-tidak boleh menimpa target Rick Clips. Arsitektur billboard 2D/semi-2D + dunia 3D painted
-tetap dipakai sampai ada bukti render yang menunjukkan ia menghalangi target.
+tidak boleh menimpa target Rick Clips. Untuk episode lama non-rebuild,
+arsitektur billboard 2D/semi-2D + dunia 3D painted tetap menjadi deskripsi
+arsip; untuk mode FULL VISUAL REBUILD, arsitektur aktif adalah karakter 3D
+bervolume ber-rig + dunia 3D ber-depth dan wajib lulus Gate A/B/C.

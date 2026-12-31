@@ -17,7 +17,8 @@ renderer tetap berlaku.
 | `CHANGELOG-STIKILAT.md` | Riwayat perubahan skill dan keputusan konflik. |
 | `references/muse-protocol.md` | Protokol eksekusi A–E, kosakata status, template laporan. |
 | `references/qc-berlapis.md` | QC lapisan struktural/semantik/perseptual/audio, aksi kritis, template bukti. |
-| `references/arah-kreatif-stikilat-rick-clips.md` | Panduan arah cerita Stikilat + visual/kamera/subtitle Rick Clips, prioritas aturan, status CAS, label bukti. |
+| `references/arah-kreatif-stikilat-rick-clips.md` | Panduan arah cerita Stikilat + visual/kamera/subtitle Rick Clips, prioritas aturan, status CAS, label bukti; aturan lama billboard tidak berlaku di mode rebuild. |
+| `references/visual-rebuild-spec.md` | Spec mode FULL VISUAL REBUILD (`cf <episode> --rebuild-visual`): arsitektur 3D modular, larangan aset lama, Gate A/B/C, persetujuan user. |
 | `references/visual-qc-repair-templates.md` | Template `scene-lock.json`, `allowed-scene-changes.json`, `failure-clusters.md`, `action-proof.csv`. |
 | `references/validate-animation-contract.py` | Validator struktural kontrak animasi (bukan bukti visual). |
 | `references/compare-visual-qc.py` | Pemeriksa regresi aksi/scene-lock antar baseline. |
@@ -37,7 +38,13 @@ renderer tetap berlaku.
    tersedia di mesin; repo render GitHub terpisah untuk komputasi berat;
    kredensial VO hanya lewat secure entry (jangan di file/chat/repo).
 4. Pemicu: tulis **`cf`** untuk pipeline penuh, atau **`cf <nama-episode>`**
-   untuk melanjutkan episode dari QC terakhir.
+   untuk melanjutkan episode dari QC terakhir. Untuk merombak fondasi visual
+   dari naskah, tulis **`cf <nama-episode> --rebuild-visual`** (atau "rombak
+   visual"/"buat ulang seluruh adegan"): mode ini mengoverride resume aset
+   lama, mewajibkan karakter 3D bervolume ber-rig, dan **melarang render full
+   episode sebelum Gate A/B/C lulus verifier fresh + persetujuan visual user**.
+   Status akhir wajib membedakan `SKILL REVISED`, `ENGINE IMPLEMENTED`,
+   `PROOF RENDERED`, dan `VISUAL GATE PASS`.
 5. Jalankan cek integritas dari root repo:
 
    ```bash
@@ -45,7 +52,8 @@ renderer tetap berlaku.
    ```
 
    Skrip memeriksa frontmatter, keberadaan file yang dirujuk `SKILL.md`,
-   daftar dan isi mirror `dontol-episode-export-243/skill/fiksiGPT/`,
+   daftar dan isi mirror (`skill/fiksiGPT/` di repo ini = mirror
+   `dontol-episode-export-243/skill/fiksiGPT/`),
    validitas dan isi ZIP `fiksi1.zip` (termasuk nama entri ganda, file
    ekstra/hilang, entri di luar akar `fiksiGPT/`), dan pola secret
    sederhana. Mirror dan ZIP wajib ada; keduanya hilang = FAIL. Exit 0 =

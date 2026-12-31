@@ -47,6 +47,34 @@ berurutan atau pemutaran yang cukup untuk menilai gerakan. Bila hanya still
 yang diperiksa, tulis batas itu. Bila seluruh video tidak ditinjau, jangan
 klaim audit perseptual full-video.
 
+### Kriteria perseptual tambahan (mode FULL VISUAL REBUILD)
+
+Lapisan C tidak bisa PASS dari still-only atau validator. Wajib ada bukti
+perseptual berikut:
+
+1. **Turntable multi-angle berurutan:** depan, 3/4, samping, 3/4 belakang,
+   belakang, lalu kembali ke depan. Tidak ada siluet runtuh menjadi garis/
+   bidang tipis, proporsi liar, atau wajah/aksesori berubah. Ini membuktikan
+   karakter bervolume, bukan "2D dipaksa jadi 3D".
+2. **Klip animasi nyata yang diputar:** idle, bicara/ekspresi, menoleh, jalan
+   samping, jalan 3/4, duduk/bangun, menjangkau, menggenggam, membawa, dan
+   melepas prop. Nilai frame berurutan/playback, bukan still terpisah.
+3. **Prop contact:** prop hanya bergerak karena aksi tokoh; tangan menyentuh
+   titik grip yang benar; prop mengikuti tangan saat diangkat dan grounded
+   kembali saat dilepas; tidak menembus/menutupi objek penting; engsel/pivot
+   (buku, laptop, label, roda) bekerja.
+4. **Kualitas kamera dan pementasan:** shot bervariasi dan termotivasi
+   (establishing, two/group shot, medium, close-up, tracking), bukan satu
+   wide statis untuk semua dialog; cut/transisi lokasi terbaca; karakter dan
+   prop penting tidak terpotong; komposisi punya foreground/midground/
+   background; cahaya/bayangan/skala kohesif.
+5. **Konsistensi antar-shot:** desain karakter baru beda dari desain lama dan
+   tetap sama di semua sudut/shot.
+
+Verifier fresh independen yang tidak menulis kode wajib memberi verdict Gate
+A/B/C. Tanpa verifier fresh, status gate = UNVERIFIED/BLOCKED. Validator atau
+file kode yang ada bukan bukti visual.
+
 ## Lapisan D — Inspeksi audio
 
 - Narasi ada dan terdengar jelas.
@@ -145,3 +173,14 @@ Pakai alat yang sudah ada sebelum membuat validator baru:
 
 Semua alat otomatis hanya membuktikan lapisan A. Lapisan B–D tetap wajib
 verifier fresh yang memeriksa bukti nyata.
+
+## Gate A/B/C (proof engine rebuild visual)
+
+| Gate | Bukti minimum | Status tidak bisa PASS dari |
+|---|---|---|
+| A — Character/rig | Turntable 6 sudut berurutan (tokoh utama + ≥1 pendukung) dan klip animasi nyata | Still tunggal, kode rig, klaim parameter |
+| B — World/prop | Tiga lingkungan naskah: depth, material, cahaya, foreground/midground/background, skala nyata, prop kontak | Screenshot latar, daftar aset |
+| C — Scene proof | Tiga rumpun: rapat kantor multi-karakter; motor + pindah lokasi; interaksi buku/laptop/paket/label/rak | Validator, still terpisah, klaim "mirip" |
+
+Implementer tidak mengisi verdict PASS untuk karyanya sendiri. Maksimal dua
+batch perbaikan terfokus; bila tetap gagal, tulis BLOCKED/FAIL dengan bukti.

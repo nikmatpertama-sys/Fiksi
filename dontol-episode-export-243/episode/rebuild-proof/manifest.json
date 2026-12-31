@@ -1,0 +1,254 @@
+{
+ "generated_by": "rebuild/ricksclips-engine/render_proofs.py",
+ "clips": {
+  "gate-a/rig-motion.mp4": {
+   "fps": 12,
+   "frames": 64,
+   "size": [
+    480,
+    360
+   ]
+  },
+  "gate-c/c1-office.mp4": {
+   "fps": 15,
+   "frames": 45,
+   "size": [
+    480,
+    270
+   ]
+  },
+  "gate-c/c2-journey.mp4": {
+   "fps": 15,
+   "frames": 45,
+   "size": [
+    480,
+    270
+   ]
+  },
+  "gate-c/c3-props.mp4": {
+   "fps": 15,
+   "frames": 48,
+   "size": [
+    480,
+    270
+   ]
+  }
+ },
+ "stills": [
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/dontol-0-000.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/dontol-1-045.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/dontol-2-090.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/dontol-3-135.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/dontol-4-180.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/dontol-5-000.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/sheet-dontol.png"
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/nadia-0-000.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/nadia-1-045.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/nadia-2-090.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/nadia-3-135.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/nadia-4-180.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/nadia-5-000.png",
+   "size": [
+    420,
+    480
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-a/turntable/sheet-nadia.png"
+  },
+  {
+   "path": "episode/rebuild-proof/gate-b/b1-office.png",
+   "size": [
+    640,
+    360
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-b/b2-yard.png",
+   "size": [
+    640,
+    360
+   ]
+  },
+  {
+   "path": "episode/rebuild-proof/gate-b/b3-counter.png",
+   "size": [
+    640,
+    360
+   ]
+  }
+ ],
+ "self_qc_notes": [],
+ "elapsed_sec": 195.9,
+ "artifacts": {
+  "episode/rebuild-proof/gate-b/b1-office.png": {
+   "bytes": 25610,
+   "sha256": "8a419e451616b1dcc8c8a6187e9d8522ae4fbf88c8b1e97083b0cac7f0c1fbbd"
+  },
+  "episode/rebuild-proof/gate-b/b2-yard.png": {
+   "bytes": 32107,
+   "sha256": "3543d4e598c2cd9b3a4e74d274e64571ce77a7ee5b6b4e1b1d1af7fe077f7d80"
+  },
+  "episode/rebuild-proof/gate-b/b3-counter.png": {
+   "bytes": 25099,
+   "sha256": "da2450ffe2d2e6cfc2aaa3fd4ff95ba12c18d9f62e8f26c96451de559a05afb2"
+  },
+  "episode/rebuild-proof/gate-c/c1-office.mp4": {
+   "bytes": 204039,
+   "sha256": "26d7dcb9471f29915b4d51ed49bfe9764216ffef1e1a1b790d959b52197ba013"
+  },
+  "episode/rebuild-proof/gate-c/c2-journey.mp4": {
+   "bytes": 138492,
+   "sha256": "9f99aed8044a1e29b3609879e856a7b8da57c891cc0f99d3491fc74162c58484"
+  },
+  "episode/rebuild-proof/gate-c/c3-props.mp4": {
+   "bytes": 107575,
+   "sha256": "925d879e54c9b3d99dab5305629f1555f1b2aebd946e18a4ed4ed6aca83fb42c"
+  },
+  "episode/rebuild-proof/gate-c/sheet-c1-office.png": {
+   "bytes": 169759,
+   "sha256": "cae96d69a9f22ccf058d5ef7105aa283e25e6e54a73f4fee91497ff9fe2a7307"
+  },
+  "episode/rebuild-proof/gate-c/sheet-c2-journey.png": {
+   "bytes": 214785,
+   "sha256": "5bebcdfa24be3e0f1086d041088e33e732e1ace220f6c6d516db50d2cbd24847"
+  },
+  "episode/rebuild-proof/gate-c/sheet-c3-props.png": {
+   "bytes": 205842,
+   "sha256": "2808054cecc312ec7584f67ec544fd2db2c676dd31fa1a5e70fa79fef7eb3877"
+  },
+  "episode/rebuild-proof/gate-a/rig-motion.mp4": {
+   "bytes": 111906,
+   "sha256": "7012bbdd03416e76b1e09d94df37abcc281889318906d2019140162d531aa4ab"
+  },
+  "episode/rebuild-proof/gate-a/sheet-rig-motion.png": {
+   "bytes": 111672,
+   "sha256": "f13d7182970694e340d1a32a6410d3e1d076d8d360e36d3ad3c12a50002d7e7a"
+  },
+  "episode/rebuild-proof/gate-a/turntable/dontol-0-000.png": {
+   "bytes": 16914,
+   "sha256": "b7f65279b04b664efba6e6eda3b6631a6a4f9452d45494c2c85d6458eda7545b"
+  },
+  "episode/rebuild-proof/gate-a/turntable/dontol-1-045.png": {
+   "bytes": 17086,
+   "sha256": "5888da4dcbb7f9354b458e58536a676ff69c56aa64b9c103a90fa6a7b5ba4855"
+  },
+  "episode/rebuild-proof/gate-a/turntable/dontol-2-090.png": {
+   "bytes": 13991,
+   "sha256": "256cbe4f80a9a9fd6330da61ae81e57a126cfbd0ec2a8ac862c4c9af79d0af1d"
+  },
+  "episode/rebuild-proof/gate-a/turntable/dontol-3-135.png": {
+   "bytes": 15515,
+   "sha256": "5f40c40c48b63242734f9004ac40156e43b75620980118615263d967490d513f"
+  },
+  "episode/rebuild-proof/gate-a/turntable/dontol-4-180.png": {
+   "bytes": 15341,
+   "sha256": "d7a50ba854cf73cd7add3e041659dc8b704670d4cec4cbae464430178c993d35"
+  },
+  "episode/rebuild-proof/gate-a/turntable/dontol-5-000.png": {
+   "bytes": 16914,
+   "sha256": "b7f65279b04b664efba6e6eda3b6631a6a4f9452d45494c2c85d6458eda7545b"
+  },
+  "episode/rebuild-proof/gate-a/turntable/nadia-0-000.png": {
+   "bytes": 16679,
+   "sha256": "cb4a9ccad0f17f7ca892d009d5c9aa9e0ff7b74d1c03d1e8634f86bc3589a11c"
+  },
+  "episode/rebuild-proof/gate-a/turntable/nadia-1-045.png": {
+   "bytes": 16909,
+   "sha256": "95dec4c7603057320b2f3996b77b65dd9a32f9dfb1faee630dbde2968a1a464a"
+  },
+  "episode/rebuild-proof/gate-a/turntable/nadia-2-090.png": {
+   "bytes": 13834,
+   "sha256": "6ab7b6ff92539a4ce7bcece5880a8f735dcf922354e7fa623b0caeeed0e8ebc0"
+  },
+  "episode/rebuild-proof/gate-a/turntable/nadia-3-135.png": {
+   "bytes": 14421,
+   "sha256": "8eafdbdc463cb888e59f8a4da9d07c58caaa18dfc0e56b861903d0296214de8c"
+  },
+  "episode/rebuild-proof/gate-a/turntable/nadia-4-180.png": {
+   "bytes": 14140,
+   "sha256": "8af2140ff04a11332c0d4bec18a1f0f175dcf147cc5b675179fd15a2c766ecf6"
+  },
+  "episode/rebuild-proof/gate-a/turntable/nadia-5-000.png": {
+   "bytes": 16679,
+   "sha256": "cb4a9ccad0f17f7ca892d009d5c9aa9e0ff7b74d1c03d1e8634f86bc3589a11c"
+  },
+  "episode/rebuild-proof/gate-a/turntable/sheet-dontol.png": {
+   "bytes": 94914,
+   "sha256": "8d6986d4d3d5e4e7d3d89fa1baaf84d54c0efba6595079469325f3fc8e70e099"
+  },
+  "episode/rebuild-proof/gate-a/turntable/sheet-nadia.png": {
+   "bytes": 92740,
+   "sha256": "52c5c616c57e761bcb8795a7098193888aaf636e45b0d3968e2213d463437bd2"
+  }
+ }
+}

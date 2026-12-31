@@ -77,6 +77,25 @@ Dilarang melaporkan selesai penuh bila ada deliverable kritis yang masih
 `BLOCKED` atau `UNVERIFIED`. Dilarang menutupi batasan dengan frasa kabur
 seperti "semua beres" atau "semuanya jalan".
 
+## Perlindungan mode FULL VISUAL REBUILD
+
+Bila user meminta "rombak visual", "buat ulang seluruh adegan", "render ulang
+dari nol", atau `cf <episode> --rebuild-visual`:
+
+- Mode rebuild **mengoverride resume normal**: aset, rig, set, staging, kamera,
+  karangka, dan data visual lama tidak diwariskan meskipun episode lama punya
+  Gate/QC PASS. Jangan mempertahankan aset/scene lama dengan alasan resume.
+- `SCRIPT.md` + `script-lock.json` tetap terkunci dan satu-satunya sumber
+  cerita; seluruh keputusan visual berdasar naskah dan bukti, bukan ringkasan
+  percakapan atau changelog.
+- Semua keputusan arsitektur baru dan bukti gate dicatat; klaim tanpa bukti
+  nyata (render/turntable/klip) ditulis `UNVERIFIED`.
+- Dilarang men-dispatch render full episode sebelum Gate A/B/C lulus verifier
+  fresh dan user menyetujui proof visual.
+- File episode lama tidak diubah/dihapus destruktif; simpan sebagai arsip.
+- Status akhir wajib membedakan `SKILL REVISED`, `ENGINE IMPLEMENTED`,
+  `PROOF RENDERED`, dan `VISUAL GATE PASS`.
+
 ## E. Perlindungan proyek dan keamanan perubahan
 
 Sebelum perubahan besar atau destruktif:

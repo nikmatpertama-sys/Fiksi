@@ -1,6 +1,6 @@
 ---
 name: Fiksi
-description: "Pipeline produksi video Cerita Fiksi landscape 1280x720: script lock, peta aksi, scene-sequence dan action-events runtime, animatic internal full-episode 640x360 sebelum render final; skrip 1.000–1.500 kata terucap, cerita arah Stikilat, visual/karakter/dunia/kamera arah Rick Clips di atas arsitektur teknis billboard 2D/semi-2D + dunia 3D painted (nilai tampilan template CAS lama hanya catatan arsip, bukan gate), VO ElevenLabs dan/atau Gemini TTS per kelompok pembicara digenerate asisten (ElevenLabs mesin eleven_v4 setting hidup stability 0,3 style 0,5 similarity 0,85, dilarang mesin multilingual; Gemini model gemini-3.8-flash-tts dengan style direction hidup natural tidak robot, tempo normal terkendali tidak kecepetan; bahasa VO dan voice wajib mengikuti bahasa naskah, tes suara maksimal 50 karakter per model/voice dan bahasanya mengikuti bahasa naskah, jeda antar dialog/narasi wajar tidak terlalu dekat, pengucapan tidak dinilai hanya dari transkrip, cek limit/kuota sebelum generate; Speechma ditolak user karena robot, jangan diulang), SFX aksi + ambience tempat wajib tanpa musik, subtitle word-aligned dari audio VO dengan prioritas sinkron suara menang atas frasa 5-8 kata/durasi tampil minimum/hilang saat jeda dan bahasa subtitle mengikuti bahasa terpilih + watermark logo transparan, komputasi berat (still/animatic/render full chunk) paralel di GitHub Actions repo render public via template references/github-render.yml, render + QC gabung, urutan akhir judul tahap diskusi dengan user sampai final lalu thumbnail lalu caption tanpa bocoran. Protokol eksekusi Muse A–E dan QC berlapis berlaku untuk semua tugas Fiksi. Use when the user says \"cf\" — jalankan pipeline ini persis tahap dan gate-nya, jangan improvisasi di luar aturan tertulis."
+description: "Pipeline produksi video Cerita Fiksi landscape 1280x720: script lock, peta aksi, scene-sequence dan action-events runtime, animatic internal full-episode 640x360 sebelum render final; skrip 1.000–1.500 kata terucap, cerita arah Stikilat, visual/karakter/dunia/kamera arah Rick Clips di atas arsitektur visual volumetrik 3D ber-rig penuh untuk mode rebuild visual (rig kartu billboard 2D/semi-2D + dunia 3D painted hanya arsip episode lama, bukan gate; nilai tampilan template CAS lama catatan arsip), VO ElevenLabs dan/atau Gemini TTS per kelompok pembicara digenerate asisten (ElevenLabs mesin eleven_v4 setting hidup stability 0,3 style 0,5 similarity 0,85, dilarang mesin multilingual; Gemini model gemini-3.8-flash-tts dengan style direction hidup natural tidak robot, tempo normal terkendali tidak kecepetan; bahasa VO dan voice wajib mengikuti bahasa naskah, tes suara maksimal 50 karakter per model/voice dan bahasanya mengikuti bahasa naskah, jeda antar dialog/narasi wajar tidak terlalu dekat, pengucapan tidak dinilai hanya dari transkrip, cek limit/kuota sebelum generate; Speechma ditolak user karena robot, jangan diulang), SFX aksi + ambience tempat wajib tanpa musik, subtitle word-aligned dari audio VO dengan prioritas sinkron suara menang atas frasa 5-8 kata/durasi tampil minimum/hilang saat jeda dan bahasa subtitle mengikuti bahasa terpilih + watermark logo transparan, komputasi berat (still/animatic/render full chunk) paralel di GitHub Actions repo render public via template references/github-render.yml, render + QC gabung, urutan akhir judul tahap diskusi dengan user sampai final lalu thumbnail lalu caption tanpa bocoran. Protokol eksekusi Muse A–E dan QC berlapis berlaku untuk semua tugas Fiksi. Use when the user says \"cf\" — jalankan pipeline ini persis tahap dan gate-nya, jangan improvisasi di luar aturan tertulis."
 ---
 
 # Fiksi
@@ -33,14 +33,15 @@ untuk melapor atau meminta persetujuan teknis:
 1. Cek kesiapan (alat, template, path; pakai fallback path generik).
 2. Tahap 1 — naskah dari input user (cerita baru) atau lanjutkan naskah
    episode yang sudah ada → Gate 1 → `SCRIPT.md` + `script-lock.json`.
-3. Tahap 2 — model karakter kartu billboard (arah visual Rick Clips; kontrak teknis rig).
-4. Tahap 3 — dunia 3D painted + item interaksi + still dunia → Gate 3.
+3. Tahap 2 — model karakter volumetrik ber-rig 3D (mode rebuild visual; kontrak rig lama hanya arsip episode lama).
+4. Tahap 3 — dunia 3D ber-depth + properti interaktif + still dunia → Gate 3.
 5. Tahap 4 — VO + timing.
 6. Tahap 5 — shot plan, `scene-sequence.json`, `action-events.json`,
    `action-timeline.csv`, Visual Execution Map, validator, animatic
    internal full episode 640x360/30 fps/silent, verifier fresh, QC
    still/gerak → Gate 5 (subbagian K: untuk episode berjalan resume dari
-   QC terakhir, jangan ulang produksi dari awal).
+   QC terakhir, jangan ulang produksi dari awal; **mode rebuild visual
+   mengecualikan resume** dan wajib lulus Gate A/B/C dulu).
 7. Tahap 6 — SFX + ambience tempat (tanpa musik).
 8. Tahap 7 — subtitle word-aligned + watermark.
 9. Tahap 8 — render final + QC gate akhir (audit file full).
@@ -61,7 +62,13 @@ Aturan runbook:
   dari naskah episode itu; jangan menyalin data, nama file, atau struktur
   episode contoh (mis. Dontol) ke episode baru.
 - Episode berjalan: lanjutkan dari QC terakhir yang tersimpan; jangan
-  menulis ulang naskah, scene, aset, atau aksi yang sudah PASS.
+  menulis ulang naskah, scene, aset, atau aksi yang sudah PASS. **Pengecualian
+  wajib: mode FULL VISUAL REBUILD** (`cf <episode> --rebuild-visual`, atau
+  frasa user "rombak visual"/"buat ulang seluruh adegan"/"render ulang dari
+  nol") mengoverride resume: aset, rig, set, staging, kamera, dan data visual
+  lama tidak diwariskan meskipun episode lama punya Gate/QC PASS. Mode ini
+  dilarang men-dispatch render full episode sebelum Gate A/B/C lulus dan user
+  menyetujui proof visual.
 - Setiap gate visual diverifikasi verifier fresh independen (bukan
   implementer/pembuat kode), membaca ulang `SCRIPT.md`, dan menyimpan
   verdict + bukti frame di `qc-v<N>/`. Implementer tidak mengisi verdict
@@ -183,12 +190,13 @@ hanya aktif bila user memintanya eksplisit.
   dibuktikan tindakan, humor alami, penutup membayar pembukaan. Pepatah
   opsional — jangan dipaksakan. Sambungan ke penonton gaya Stikilat opsional;
   CTA generik subscribe/like/share tetap dilarang.
-- **Visual (Rick Clips):** karakter bergaya 2D/semi-2D sederhana yang langsung
-  terbaca ditempatkan di dunia 3D painted bertekstur (arsitektur billboard
-  2D/semi-2D + dunia 3D Fiksi yang sudah ada); gestur, arah hadap, dan postur ekspresif;
-  foreground/middle/background dan bayangan kontak; prop cerita besar terbaca;
-  cahaya sinematik dan kontras terkontrol. Jangan mengganti arsitektur render
-  tanpa bukti penyebab.
+- **Visual (Rick Clips):** karakter kartu 2D/semi-2D sederhana yang langsung
+  terbaca ditempatkan di dunia 3D painted bertekstur adalah bentuk arsip;
+  untuk **mode FULL VISUAL REBUILD** karakter wajib 3D bervolume + rig
+  artikulasi nyata (bagian "MODE FULL VISUAL REBUILD"), bukan billboard.
+  Gestur, arah hadap, dan postur ekspresif; foreground/middle/background dan
+  bayangan kontak; prop cerita besar terbaca; cahaya sinematik dan kontras
+  terkontrol.
 - **Animasi:** aksi penting harus jelas apa yang dilakukan, ke objek mana,
   arah, hadap, tumpuan berat, kontak, serta awal-aksi-hasil. Hindari kaki
   meluncur, teleport pose, tembus badan/prop, tangan meleset, prop bergerak
@@ -212,8 +220,9 @@ Pipeline dari awal sampai akhir untuk video Cerita Fiksi
 
 **Arah kreatif aktif dan status CAS (keputusan 27 Desember 2026):**
 target cerita = Stikilat; target visual, animasi, komposisi, dan kamera =
-Rick Clips; arsitektur teknis billboard 2D/semi-2D + dunia 3D painted
-dipertahankan. Urutan prioritas ada di "Prioritas aturan" di atas. Adopsi
+Rick Clips; untuk mode FULL VISUAL REBUILD arsitektur aktif adalah karakter
+3D bervolume ber-rig + dunia 3D ber-depth; arsitektur billboard 2D/semi-2D
+hanya arsip episode lama. Urutan prioritas ada di "Prioritas aturan" di atas. Adopsi
 CAS lama (char, art style, camera movement, dan QC gambar "sama persis CAS")
 **diturunkan**: nilai tampilan CAS (proporsi kepala/body, palet, ink,
 lighting, DOF, pose, view, grammar kamera, dan skor look-match) adalah
@@ -548,6 +557,10 @@ Remotion/template yang ada (mis. `remotion-project/` episode, atau
   (dipin: peer postprocessing <0.188), @react-three/fiber 9.8.2,
   @react-three/postprocessing 3.2.2, postprocessing 6.39.6,
   react/react-dom 19.3.1, typescript 7.1.2.
+- **Mode FULL VISUAL REBUILD tidak menyalin template billboard lama**
+  (`toon.ts`/`cast.ts`/`cardshade.ts` dst. hanya arsip); proyek baru dibangun
+  di direktori berversi sendiri dengan arsitektur volumetrik (lihat
+  `references/visual-rebuild-spec.md`). Untuk episode lama non-rebuild:
 - **Template yang disalin per episode** ke `src/videos/<episode>/`
   lalu komposisi baru didaftarkan di `src/Root.tsx`:
   `toon.ts` (char Pen/face/body), `cast.ts` (billboard pool,
@@ -783,7 +796,10 @@ tampilan aktif adalah arah Rick Clips** (`references/arah-kreatif-stikilat-rick-
 Tahap 5g), bukan "sama persis CAS". Nilai template CAS lama (skor akhir
 Bridge CAS, palet, lighting, DOF, proporsi, pose, view, grammar kamera)
 adalah catatan implementasi arsip, bukan target dan bukan gate penerimaan —
-kecuali user eksplisit meminta "CAS look". Save after every step, dan
+kecuali user eksplisit meminta "CAS look". **Mode FULL VISUAL REBUILD:**
+gate visual sebelum full episode adalah Gate A/B/C (bukan Gate 3/5 versi
+lama); setelah A/B/C lulus verifier fresh + proof disetujui user, Gate 5/8
+memakai engine baru. Save after every step, dan
 verifier agent terpisah yang fresh memverifikasi setiap check.
 
 ### FAIL-HARD — hasil visual di bawah rubrik = perbaikan internal diam-diam (semua tahap visual)
@@ -967,6 +983,25 @@ hold kamera statis dan hold karakter yang disengaja tetap sah bila
 sesuai naskah.
 
 ---
+
+### Gate A/B/C (mode rebuild visual) — menggantikan jalur Gate 3/5 untuk rebuild
+Untuk mode FULL VISUAL REBUILD, gate visual sebelum full episode adalah Gate
+A (character/rig proof), Gate B (world/prop proof), dan Gate C (scene proof
+dari SCRIPT Dontol) seperti di bagian "MODE FULL VISUAL REBUILD". Aturan
+wajib:
+- Dilarang men-dispatch render full episode/animatic full sebelum Gate A/B/C
+  lulus verifier fresh dan user menyetujui proof visual.
+- Verdict gate hanya dari verifier fresh independen yang tidak menulis kode;
+  implementer tidak boleh mengisi PASS untuk karyanya sendiri. Tanpa verifier
+  fresh, status gate = UNVERIFIED/BLOCKED.
+- Keberadaan kode/file bukan bukti gate lulus; bukti harus berupa turntable
+  berurutan, klip animasi yang diputar, dan still/frame scene yang benar-benar
+dihasilkan engine baru.
+- Setelah Gate A/B/C PASS + persetujuan user, animatic full episode dibuat
+  dari peta visual baru dan diinspeksi verifier fresh; baru setelah itu Gate 5
+  dan render final (Gate 8) mengikuti aturan normal dengan engine baru.
+- Batas perbaikan: maksimal dua batch terfokus; bila tetap gagal, tandai
+  BLOCKED/FAIL dengan bukti, jangan mengarang PASS.
 
 ## QC berlapis — struktural, semantik, perseptual, audio (wajib)
 
@@ -2717,7 +2752,110 @@ animasi) tidak dimulai sebelum gate ini lolos.
 
 ---
 
-## Tahap 2 — Model karakter kartu billboard (arah visual Rick Clips; kontrak teknis rig)
+## MODE FULL VISUAL REBUILD (`cf <episode> --rebuild-visual`)
+
+Mode eksplisit untuk merombak fondasi visual dari naskah, bukan menambal
+renderer lama. Frasa user "rombak visual", "buat ulang seluruh adegan",
+"render ulang dari nol" otomatis memilih mode ini walaupun episode lama
+punya Gate/QC PASS.
+
+### Aturan mode
+1. `SCRIPT.md` + `script-lock.json` tetap terkunci dan satu-satunya sumber
+   cerita; jangan menulis ulang, memperpendek, mengubah urutan, atau
+   mengarang kejadian. VO/audio/subtitle tidak dikerjakan ulang di mode ini.
+2. Mulai ulang dari nol: desain karakter, rig, properti, set, staging, shot
+   plan, gerak, kamera, dan transisi. Resume normal (Tahap 5 subbagian K)
+   dioverride total.
+3. Ekstrak ulang seluruh beat, baris `VISUAL`, aksi atomik, state properti,
+   dan dialog dari naskah asli. Peta visual/aksi baru dibuat di direktori
+   berversi terpisah; struktur lama tidak disalin.
+4. Proyek/arsitektur baru menjadi renderer aktif untuk rebuild. Source lama
+   (`toon.ts`, `cast.ts`, `cardshade.ts`, `world.ts`, `story.ts`, still,
+   `scene-sequence.json`, `action-events.json`, `action-timeline.csv`,
+   `visual-execution-map.md`) disimpan utuh sebagai arsip/pembanding dan
+   **dilarang** dijadikan fondasi desain/scene baru. Infrastruktur netral
+   (tooling render chunk, FFmpeg, timing VO terkunci, pipeline rilis) boleh
+   dipakai ulang setelah dicek kompatibel.
+5. Semua adegan yang tertulis dibuat ulang; 52 (atau jumlah yang terbukti
+   dari naskah) arahan `VISUAL` tidak boleh disusutkan menjadi beberapa
+   still latar berulang tanpa alasan penceritaan.
+6. Aksi dan komposisi setiap scene berasal dari teks `VISUAL`; narasi/dialog
+   menentukan timing, emosi, dan reaksi. Jangan menambah kejadian plot.
+
+### Arsitektur produksi baru (wajib terpisah tanggung jawabnya)
+- `characters/`: definisi + mesh 3D orisinal tiap karakter (kepala, wajah,
+  rambut/penutup kepala, torso, bahu, lengan, siku, pergelangan, tangan,
+  panggul, paha, lutut, betis, kaki, aksesori) sebagai geometri bervolume.
+- `rig/`: hierarki sendi, IK dua-bone/grip, kontrol ekspresi, facing dan pose
+  depan/3-4/samping/belakang yang benar-benar 3D.
+- `animation/`: locomotion (jalan, lari, duduk, bangkit, berbalik), gesture,
+  weight shift, body mechanics, action state, event timing.
+- `props/`: model 3D + state prop, pivot/engsel/rel, grip point, kontak.
+- `sets/` atau `world/`: lokasi 3D dari naskah: material, tekstur, cahaya,
+  bayangan kontak, foreground/midground/background, skala nyata.
+- `shots/` atau `cinematography/`: shot list, blocking, FOV/lensa, kamera,
+  tracking/dolly, cut/transisi.
+- `episode/`: peta visual baru, timeline, event runtime, scene sequence,
+  evidence dan QC.
+
+Renderer boleh Remotion/Three.js atau rasterizer 3D setara yang tersedia di
+environment (tanpa asumsi Blender, plugin berbayar, API model eksternal,
+atau layanan generatif berbayar). Karakter tidak perlu fotorealistik: cukup
+sederhana, bervolume, ekspresif, konsisten dari semua sudut. Satu bidang datar
+yang diputar seolah 3D (billboard) **dilarang** sebagai tubuh karakter.
+
+### Gate pembuktian baru — DILARANG full episode render sebelum lulus
+**Gate A — Character/rig proof.** Turntable berurutan depan, 3/4, samping,
+3/4 belakang, belakang, depan untuk tokoh utama + minimal satu karakter
+pendukung. Tidak ada siluet runtuh menjadi garis, proporsi liar, atau
+wajah/aksesori berubah. Klip animasi nyata: idle, bicara/ekspresi, menoleh,
+jalan samping, jalan 3/4, duduk/bangun, menjangkau, menggenggam, membawa dan
+melepas prop. Inspeksi frame berurutan/playback, bukan still terpisah saja.
+
+**Gate B — World/prop proof.** Tiga lingkungan dari naskah (ruang rapat
+kantor, rumah/halaman kampung, agen pengiriman): geometri/depth, tekstur/
+material, sumber cahaya, foreground/midground/background, skala nyata
+(pintu 2,1 m, pagar 1,10 m). Properti tampil dengan skala dan kontak benar.
+
+**Gate C — Scene proof dari SCRIPT Dontol.** Tiga rumpun: (1) rapat kantor
+dengan banyak karakter + dialog; (2) perjalanan/berkendara motor + pindah
+lokasi dengan transisi; (3) interaksi properti fisik (buku, laptop, paket,
+label, rak). Bukan full episode dan bukan pengganti animatic final.
+
+Kriteria lulus: desain baru beda dari desain lama dan konsisten antar-shot;
+rotasi/sudut samping bervolume (tidak ada efek "2D dipaksa jadi 3D"); jalan
+motor punya langkah/roda/kontak natural tanpa meluncur/clipping; prop hanya
+bergerak karena aksi tokoh, tangan menyentuh titik benar, tidak menembus
+objek penting; dunia punya kedalaman/tekstur/cahaya/bayangan/perspektif;
+shot bervariasi dan termotivasi; gerakan terlihat saat klip diputar.
+**Verifier fresh independen yang tidak menulis kode wajib memberi verdict**,
+menyimpan bukti dan daftar cacat; implementer tidak boleh mengisi verdict
+PASS untuk karyanya sendiri. Maksimal dua batch perbaikan terfokus; bila
+masih gagal, tandai BLOCKED/FAIL dengan bukti. Setelah Gate A/B/C PASS,
+**minta persetujuan visual user pada proof sebelum animatic full episode**;
+approval audio bukan syarat gate visual. Bila verifier fresh tidak tersedia,
+status gate = UNVERIFIED/BLOCKED dan user belum aman meminta full animatic.
+
+### Larangan aset lama untuk rebuild Dontol
+Desain/sheet/model/tekstur/Outfit/parameter karakter lama, `toon.ts`,
+`cast.ts`, rig billboard/face card, still dunia lama, daftar `STILLS` lama,
+`world.ts`, `story.ts`, keyframe/pose/animasi/staging/kamera/transisi lama,
+serta `scene-sequence.json`/`action-events.json`/`action-timeline.csv`/
+`visual-execution-map.md` lama **bukan** fondasi produksi aktif. Jangan
+mengubah/menghapusnya secara destruktif.
+
+## Tahap 2 — Model karakter volumetrik ber-rig (mode rebuild visual; rig kartu billboard lama = arsip)
+
+**Berlaku untuk mode FULL VISUAL REBUILD (jalur aktif):** karakter adalah mesh
+3D bervolume + rig skeletal (kepala, wajah mengikuti rotasi kepala, torso,
+bahu, lengan, siku, pergelangan, tangan, panggul, paha, lutut, betis, kaki,
+aksesori) dengan IK/grip; busana, rambut, warna, dan ciri dirancang ulang
+orisinal dari naskah. Subbagian 2a–2c di bawah berstatus **ARSIP/SUPERSEDED
+untuk rebuild**: kontrak kartu billboard, `toon.ts`/`cast.ts`/`cardshade.ts`,
+shield view depan/samping, dan larangan mengganti arsitektur hanya berlaku
+untuk episode lama non-rebuild. Untuk episode lama non-rebuild, dokumen di
+bawah tetap menjadi deskripsi rig arsip. Pada rebuild, satu bidang datar yang
+diputar seolah 3D dilarang sebagai tubuh karakter.
 
 **Arah kreatif aktif: Rick Clips, bukan "CAS persis".** Desain karakter
 mengejar karakter 2D/semi-2D sederhana, siluet orisinal dan langsung
@@ -2738,11 +2876,12 @@ mengikuti cahaya scene, resolver view/mirror/yaw + facing sinkron
 (`viewOf`/`keyEnd`) yang dibutuhkan renderer, nama ekspresi face library
 untuk peta ekspresi/sinkron mulut (Tahap 5d/5e), tanda khas simetris karena
 kartu dibalik utuh saat karakter berbalik, dan kode cast sebagai
-satu-satunya sumber karakter (`src/videos/<episode>/`). Bila rig yang ada
-membatasi target (mis. pose, sudut pandang, atau proporsi), ikuti prosedur
-"jangan langsung mengganti arsitektur": pahami rig dan uji perbaikan
-terkecil yang terbukti (lihat referensi) — jangan klaim kualitas visual
-Rick Clips tercapai tanpa render yang diinspeksi.
+satu-satunya sumber karakter (`src/videos/<episode>/`). Bila rig lama
+membatasi target (mis. pose, sudut pandang, atau proporsi), prosedur lama
+"jangan langsung mengganti arsitektur" **tidak berlaku di mode rebuild
+visual**: arsitektur diganti dengan rig volumetrik baru (lihat bagian MODE
+FULL VISUAL REBUILD). Jangan klaim kualitas visual Rick Clips tercapai tanpa
+render yang diinspeksi.
 
 **Resolusi konflik identitas:** identitas antar-karakter mengikuti aturan
 fiksi — muka, mata, mulut, warna kulit, baju, aksesori berbeda dan
@@ -2752,7 +2891,7 @@ shading) tetap seragam supaya pipeline berjalan; gaya ink kartu dan
 detail tampilan mengikuti target Rick Clips dan boleh bervariasi selama
 terbaca dan identitas orisinal.
 
-### 2a. Konstruksi kartu karakter — kontrak teknis + default rig
+### 2a. (ARSIP/SUPERSEDED untuk rebuild) Konstruksi kartu karakter — kontrak teknis + default rig
 
 - **Kartu & pemasangan:** kartu desain 600×1000 unit, soles di y=975,
   digambar Canvas2D lewat Pen API `toon.ts`, dipasang billboard di dunia
@@ -2963,7 +3102,7 @@ stick manusia:
   hitungan 4-7, dan dinilai di still dunia Gate 3 satu batch
   sama background seperti karakter penting lain.
 
-### 2c. Rig karakter di Remotion
+### 2c. (ARSIP/SUPERSEDED untuk rebuild) Rig karakter di Remotion
 
 Tidak ada tahap rig terpisah: karakter episode langsung dibangun
 di atas `toon.ts`/`cast.ts`/`cardshade.ts` hasil salinan template
@@ -2983,7 +3122,12 @@ characters) dilakukan di still dunia Tahap 3, satu batch sama
 background, sebagai bagian Gate 3 di bawah.
 
 
-## Tahap 3 — Dunia 3D painted (arah visual Rick Clips), item bisa diinteraksi
+## Tahap 3 — Dunia 3D ber-depth (arah visual Rick Clips), item bisa diinteraksi
+
+**Mode FULL VISUAL REBUILD:** Tahap 3 membangun set 3D baru dari naskah dan
+memakai karakter 3D bervolume hasil Tahap 2 (rig aktif rebuild); kalimat
+kartu billboard 2D/semi-2D di bawah adalah deskripsi pipeline arsip episode
+lama, bukan ketentuan rebuild.
 
 **Arah art style: Rick Clips — karakter kartu 2D/semi-2D sederhana di
 dunia 3D painted bertekstur** (foreground/middle/background terpisah,
@@ -3567,6 +3711,10 @@ penuh).
 **Aturan pengiriman still (user 2026-12-22):** seluruh still
 dunia (karakter + background) dikirim **sekalian dalam satu batch/album** berurutan,
 user cek tinggal swipe. Dilarang kirim satu-satu berserakan.
+
+**Mode FULL VISUAL REBUILD:** Gate 3 di bawah digantikan Gate A/B/C (lihat
+bagian "MODE FULL VISUAL REBUILD"); kontrak kartu billboard/NOINK/cardShade
+hanya berlaku untuk episode lama non-rebuild.
 
 **Gate 3 (fail-hard):** still dunia (karakter + background)
 hanya boleh dikirim satu batch untuk persetujuan user sesudah
@@ -5718,9 +5866,9 @@ ambang angka baru.
   tipis, identitas lewat pakaian/aksesori) ditempatkan meyakinkan di dunia 3D
   painted: foreground/middle/background terpisah, bayangan kontak, kaki
   menapak, skala dan perspektif benar, prop cerita besar dan terbaca. Rasio
-  kepala referensi bukan gate. Jangan mengganti arsitektur render tanpa bukti
-  penyebab (pahami rig/billboard/pose yang ada dan uji perbaikan terkecil
-  dulu).
+  kepala   referensi bukan gate. Untuk mode rebuild visual, arsitektur billboard lama
+  diganti rig 3D bervolume; prosedur "uji perbaikan terkecil dulu" tidak
+  menghambat penggantian arsitektur yang diminta eksplisit.
 - **Animasi menyampaikan aksi.** Untuk setiap aksi penting: apa yang
   dilakukan, objek yang disentuh, arah dan maksud gerakan, arah hadap, tumpuan
   berat, kontak, serta awal-aksi-hasil. Jalan, lari, merangkak, duduk,
@@ -6410,12 +6558,14 @@ skor look.
       akhir/hilang, verdict); properti berubah wujud/state tanpa
       sebab terlihat, hilang/berpindah tanpa aksi, atau baris
       hilang = temuan.
-- [ ] Karakter sesuai arah Rick Clips + kontrak rig kartu: karakter
-      2D/semi-2D sederhana, siluet orisinal dan terbaca, ekspresif;
+- [ ] Karakter sesuai arah Rick Clips + kontrak rig aktif: karakter
+      sederhana, siluet orisinal dan terbaca, ekspresif;
       identitas muka/mata/mulut/warna kulit/baju/aksesori beda
       orisinal antar-karakter, tidak ditiru, bawahan sesuai cerita;
+      mode rebuild visual: mesh 3D bervolume, wajah mengikuti rotasi
+      kepala, rig/IK/grip, terbukti Gate A/B/C; episode lama:
       kartu billboard NOINK, cardShade, ink-dot, facing/mirror
-      sinkron, contact blob; proporsi/ink default Tahap 2a adalah
+      sinkron, contact blob (arsip non-rebuild); proporsi/ink default Tahap 2a adalah
       panduan, bukan gate tampilan; skala karakter tetap terkunci
       lawan pintu/pagar Gate 3 (adult/stout scale 1 ±1,68/±1,66 m,
       kid scale 0,72 ±0,96 m; anak tidak setinggi pintu, dewasa

@@ -194,3 +194,52 @@ Perbaikan terfokus atas revisi sebelumnya; commit awal `de01c12`, dikerjakan lan
 - Kontrak teknis dipertahankan: skema data, action-events, scene-sequence, facing sync, timing/frame, registry pixel default opsional, animatic full, subtitle word-aligned, ambience tanpa musik, geometri interior, efek bersumber terlihat, dan QC teknis.
 - Disinkronkan: mirror `dontol-episode-export-243/skill/fiksiGPT/` dan `fiksi1.zip`; checker integritas + uji negatif dijalankan.
 - Tidak diubah: naskah, narasi, scene data, aset, source/animatic/render Dontol, `dontol-episode-export-243-upload.zip`, workflow GitHub Actions (tidak dijalankan).
+
+## ROMBAK VISUAL — mode FULL VISUAL REBUILD (Ricks Clips / Stikilat, 31 Des 2026)
+
+Perubahan arsitektur aktif untuk permintaan rebuild visual (bukan audit kecil).
+
+### Keputusan
+- Mode baru `cf <episode> --rebuild-visual` (frasa "rombak visual"/"buat ulang
+  seluruh adegan"/"render ulang dari nol") mengoverride resume normal; aset,
+  rig, set, staging, kamera, dan data visual lama tidak diwariskan, disimpan
+  sebagai arsip.
+- Karakter aktif rebuild = mesh 3D bervolume + rig skeletal + IK/grip, wajah
+  mengikuti rotasi kepala, prop berengsel/pivot, set 3D ber-depth. Billboard
+  2D/semi-2D dan `toon.ts`/`cast.ts`/`cardshade.ts`/`world.ts`/`story.ts`
+  berstatus ARSIP/SUPERSEDED untuk rebuild.
+- Gate baru A (turntable + klip rig), B (3 dunia/prop), C (3 scene proof dari
+  SCRIPT Dontol). Dilarang render full episode sebelum Gate A/B/C lulus
+  verifier fresh independen + persetujuan visual user.
+- Aturan lama "jangan langsung mengganti arsitektur" dan "menolak ganti
+  pipeline 3D penuh" tidak berlaku di mode rebuild.
+- `qc-berlapis.md`: tambah kriteria perseptual turntable multi-angle, klip
+  animasi diputar, prop contact, kualitas kamera/pementasan, konsistensi
+  antar-shot; status visual tidak bisa PASS dari still-only/validator.
+- `muse-protocol.md`: perlindungan mode rebuild (override resume, arsip lama
+  aman, status SKILL REVISED/ENGINE IMPLEMENTED/PROOF RENDERED/VISUAL GATE PASS).
+- Referensi baru `references/visual-rebuild-spec.md`.
+
+### Engine proof yang diimplementasikan (bukan sekadar dokumen)
+- `dontol-episode-export-243/rebuild/ricksclips-engine/`: `engine3d.py`
+  (rasterizer z-buffer, Lambert/ambient/rim, fog, kamera perspektif),
+  `rig.py` (skeleton + IK dua-bone), `characters.py` (6 karakter 3D orisinal
+  dari naskah), `props.py` (buku/laptop berengsel, paket+label, rak, meja,
+  kursi, motor beroda), `sets.py` (kantor, halaman kampung, agen),
+  `cinematography.py`, `render_proofs.py`.
+- Bukti self-QC: `dontol-episode-export-243/episode/rebuild-proof/` —
+  turntable Dontol/Nadia 6 sudut, klip rig 64 frame, 3 still dunia, 3 klip
+  scene (rapat kantor, motor+pindah lokasi, interaksi properti). Laporan:
+  `episode/rebuild-proof/LAPORAN-REBUILD.md`.
+- **Verifier fresh independen belum tersedia di environment ini**, jadi gate
+  A/B/C berstatus UNVERIFIED (self-QC), bukan VISUAL GATE PASS.
+
+### File diubah / ditambah
+- `fiksiGPT/SKILL.md`, `fiksiGPT/README.md`, `fiksiGPT/CHANGELOG-STIKILAT.md`,
+  `fiksiGPT/references/arah-kreatif-stikilat-rick-clips.md`,
+  `fiksiGPT/references/qc-berlapis.md`, `fiksiGPT/references/muse-protocol.md`,
+  `fiksiGPT/references/visual-rebuild-spec.md` (baru),
+  `fiksiGPT/references/check-skill-integrity.py` (path mirror repo nyata).
+- Mirror `skill/fiksiGPT/` disinkronkan; `fiksi1.zip` di akar repo dibuat ulang.
+- Tidak diubah: `SCRIPT.md`, `script-lock.json`, VO/audio/subtitle, source
+  episode lama, workflow render (tidak di-dispatch).

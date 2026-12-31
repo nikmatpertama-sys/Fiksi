@@ -4,7 +4,7 @@
 Default (validasi repo): SEMUA komponen wajib ada dan sinkron.
 1. fiksiGPT/SKILL.md ada + frontmatter valid (name: Fiksi, description).
 2. Referensi lokal `references/...` yang dirujuk SKILL.md ada.
-3. Mirror dontol-episode-export-243/skill/fiksiGPT/ ADA, daftar file sama,
+3. Mirror dontol-episode-export-243/skill/fiksiGPT/ (di repo ini: skill/fiksiGPT/) ADA, daftar file sama,
    dan isi tiap file identik byte-per-byte.
 4. fiksi1.zip ADA, ZIP valid, semua entri berada di akar `fiksiGPT/`,
    tidak ada nama entri ganda, daftar file sama, dan isi identik byte.
@@ -23,7 +23,9 @@ import zipfile
 from pathlib import Path
 
 SKILL_REL = Path("fiksiGPT")
-MIRROR_REL = Path("dontol-episode-export-243/skill/fiksiGPT")
+# Mirror di repo ini: repo Fiksi adalah folder export Dontol, sehingga mirror
+# dontol-episode-export-243/skill/fiksiGPT/ tampil sebagai skill/fiksiGPT/.
+MIRROR_REL = Path("skill/fiksiGPT")
 ZIP_REL = Path("fiksi1.zip")
 ZIP_ROOT = "fiksiGPT/"
 
