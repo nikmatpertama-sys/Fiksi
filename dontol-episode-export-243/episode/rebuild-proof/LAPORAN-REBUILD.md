@@ -92,16 +92,31 @@ Direktori `episode/rebuild-proof/`:
 - `manifest.json`: daftar artefak, ukuran, SHA-256.
 
 ## Hasil verifier fresh per gate
+Percobaan memanggil agent verifier fresh terpisah (`researcher-web`, tidak
+menulis kode) gagal karena agent itu tidak punya akses ke file lokal; ia
+mengembalikan UNVERIFIED untuk ketiga gate. Status resmi tetap BLOCKED/UNVERIFIED.
+
 | Gate | Verdict verifier fresh | Bukti |
 |---|---|---|
-| A — Character/rig | **UNVERIFIED** (verifier independen tidak tersedia; self-QC ada di `SELF-QC.md`) | turntable + klip rig |
+| A — Character/rig | **UNVERIFIED** (verifier fresh tidak bisa melihat file lokal; self-QC ada di `SELF-QC.md`) | turntable + klip rig |
 | B — World/prop | **UNVERIFIED** (idem) | 3 still dunia |
 | C — Scene proof | **UNVERIFIED** (idem) | 3 klip scene |
 
-Tidak ada verdict PASS yang diklaim implementer. Self-QC menemukan cacat
-nyata yang tercatat di `SELF-QC.md` (mis. layar laptop C3 kurang terbaca dari
-sudut kamera, dunia masih flat-shaded/prosedural belum sekaya target, bayangan
-hanya contact blob).
+Tidak ada verdict PASS yang diklaim implementer. Dua batch perbaikan
+terfokus sudah dijalankan (batas maksimal 2):
+- Batch 1: engsel laptop diperbaiki (tutup terangkat, layar + baris data
+  terlihat), komposisi/kamera C3 dan kontak tangan dirapatkan, pulpen
+  dipertebal, dunia ditambah tanaman/jam/kertas/gambar/pohon/awan/poster/
+  tumpukan paket, karakter ditambah catchlight mata + cuff + specular.
+- Batch 2: kamera C3 shot 3 dinaikkan, label 1,12x, glow tidak lagi menutupi
+  kertas label → label putih + header oranye + kode bar + garis teks terlihat
+  di atas paket (crop f38), paket terangkat f44.
+
+Cacat yang masih ada setelah 2 batch (detail di `SELF-QC.md`): kontak tangan
+ke buku/label masih perkiraan 1–2 cm; pulpen kecil di C1; dunia masih
+flat-shaded low-poly prosedural (belum tekstur kaya, belum cast shadow/DOF);
+ekspresi wajah sederhana; animasi diinspeksi lewat sampel frame, bukan
+playback penuh; foot-slide belum diukur.
 
 ## Mirror / ZIP / integrity checker
 - `skill/fiksiGPT/` = mirror byte-identik dengan `fiksiGPT/` (21 file).
@@ -127,8 +142,11 @@ hanya contact blob).
   sederhana flat-shaded; belum ada tekstur hand-painted kaya, bayangan cast
   penuh (baru contact blob), DOF, atau detail lingkungan setara referensi.
   Ini kekurangan nyata, bukan klaim PASS.
-- C3 shot 2: layar laptop dengan baris data tidak terbaca jelas dari sudut
-  kamera yang dipilih; C3 shot 3 kontak tangan-label masih perkiraan.
+- **Sudah diperbaiki di batch 1–2:** engsel laptop (layar + baris data
+  terlihat), komposisi kamera C3, label di atas paket terlihat jelas,
+  kekayaan dunia (tanaman, jam, kertas, gambar, pohon, awan, poster, paket),
+  catchlight/cuff/specular. **Sisa:** kontak tangan-buku/label masih
+  perkiraan 1–2 cm; pulpen kecil di C1; dunia tetap flat-shaded low-poly.
 - Tidak ada playback video dengan penonton manusia; inspeksi self-QC memakai
   contact sheet + frame terpilih (bukan seluruh 202 frame satu per satu).
 - Tidak ada commit ke `main`; tidak ada PR/merge.
@@ -136,6 +154,6 @@ hanya contact blob).
 ## Apakah user aman meminta animatic full episode?
 **Belum.** Gate A/B/C belum PASS (UNVERIFIED). Yang aman: meninjau proof di
 `episode/rebuild-proof/` (turntable, klip rig, 3 still dunia, 3 klip scene) dan
-menunjuk verifier fresh independen untuk memberi verdict. Setelah gate lulus +
-user menyetujui proof visual, baru animatic full episode dibangun ulang dari
-peta visual baru.
+menunjuk verifier fresh independen yang bisa melihat bukti untuk memberi
+verdict. Setelah gate lulus + user menyetujui proof visual, baru animatic full
+episode dibangun ulang dari peta visual baru.

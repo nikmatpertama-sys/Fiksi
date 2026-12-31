@@ -89,33 +89,30 @@ def build_laptop(mb: MeshBuilder, pos, yaw=0.0, open_frac=0.0, screen_on=True,
             mb.box(f((-bw * 0.37 + i * bw * 0.075 + 0.02, bt + 0.008, -bd * 0.22 + k * 0.019)),
                    (0.026, 0.004, 0.014), hex_rgb("#565b66"), rot=rot_y(yaw))
     mb.box(f((0, bt + 0.007, 0.035)), (0.10, 0.005, 0.06), hex_rgb("#6d7482"), rot=rot_y(yaw))
-    # tutup: engsel di z=-bd/2, y=bt
-    th = math.radians(95.0) * (1.0 - open_frac) + math.radians(8.0) * open_frac
-    # saat tertutup (open=0) tutup terlipat di atas alas; saat buka th kecil dari vertikal
-    lid_angle = math.radians(5.0) + open_frac * math.radians(100.0)  # 5 derajat dari alas datar -> buka
-    # gunakan rotasi sekitar sumbu x di engsel: tutup awalnya menjulur ke +z
+    # tutup: engsel di z=-bd/2, y=bt; buka = rotasi -x (tutup terangkat ke atas)
+    lid_angle = math.radians(5.0) + open_frac * math.radians(100.0)
     hinge = v3(0, bt + 0.006, -bd / 2)
-    Rl = rot_x(-lid_angle) if False else rot_x(lid_angle)
+    Rlid = rot_x(-lid_angle)
 
     def lidpt(p):
-        return hinge + rot_x(lid_angle) @ np.asarray(p, float)
+        return hinge + Rlid @ np.asarray(p, float)
 
     lh, lw, lt = 0.215, bw, 0.012
     # permukaan luar tutup
     c = f(lidpt((0, lt / 2, lh / 2)))
-    mb.box(c, (lw, lt, lh), bodyc, rot=rot_y(yaw) @ rot_x(lid_angle))
+    mb.box(c, (lw, lt, lh), bodyc, rot=rot_y(yaw) @ Rlid)
     if screen_on and open_frac > 0.25:
-        sc = f(lidpt((0, -0.004, lh / 2 + 0.004)))
-        mb.box(sc, (lw * 0.88, 0.006, lh * 0.82), hex_rgb("#12314f"),
-               rot=rot_y(yaw) @ rot_x(lid_angle), emissive=True)
+        sc = f(lidpt((0, -0.006, lh / 2 + 0.004)))
+        mb.box(sc, (lw * 0.90, 0.006, lh * 0.84), hex_rgb("#12314f"),
+               rot=rot_y(yaw) @ Rlid, emissive=True)
         # baris data di layar (dua baris kode agen)
         for k, col in enumerate(("#7fd4ff", "#ffd95e", "#9ef0a0", "#ff9e9e")):
-            p = f(lidpt((-lw * 0.36, -0.010, lh * 0.22 + k * lh * 0.14)))
-            mb.box(p, (lw * (0.72 - k * 0.08), 0.004, lh * 0.075),
-                   hex_rgb(col), rot=rot_y(yaw) @ rot_x(lid_angle), emissive=True)
-        p = f(lidpt((0, -0.012, lh * 0.86)))
-        mb.box(p, (lw * 0.42, 0.004, lh * 0.055), hex_rgb(accent),
-               rot=rot_y(yaw) @ rot_x(lid_angle), emissive=True)
+            p = f(lidpt((-lw * 0.34, -0.013, lh * 0.22 + k * lh * 0.14)))
+            mb.box(p, (lw * (0.68 - k * 0.06), 0.004, lh * 0.085),
+                   hex_rgb(col), rot=rot_y(yaw) @ Rlid, emissive=True)
+        p = f(lidpt((0, -0.015, lh * 0.85)))
+        mb.box(p, (lw * 0.46, 0.004, lh * 0.065), hex_rgb(accent),
+               rot=rot_y(yaw) @ Rlid, emissive=True)
     # engsel
     mb.cylinder(f((-bw * 0.44, bt + 0.006, -bd / 2)), f((bw * 0.44, bt + 0.006, -bd / 2)),
                 0.011, hex_rgb("#20232a"), seg=10)
@@ -126,7 +123,9 @@ def build_label(mb: MeshBuilder, center, yaw=0.0, scale=1.0, tilt=None, glow=0.0
     """Label pengiriman fisik: kertas putih + kode bar + garis teks relief."""
     f, _ = _xf(center, yaw, tilt)
     w, h = 0.17 * scale, 0.115 * scale
-    mb.box(f((0, 0, 0)), (w, 0.006 * scale, h), hex_rgb("#fbf7ec"), rot=rot_y(yaw) @ (tilt if tilt is not None else np.eye(3)))
+    base_col = hex_rgb("#fbf7ec") * (1.0 - 0.55 * glow) + hex_rgb("#fff6b0") * (0.55 * glow)
+    mb.box(f((0, 0, 0)), (w, 0.006 * scale, h), base_col,
+           rot=rot_y(yaw) @ (tilt if tilt is not None else np.eye(3)), emissive=glow > 0.01)
     # header oranye + kode bar
     mb.box(f((-w * 0.18, 0.006 * scale, h * 0.30)), (w * 0.56, 0.004 * scale, h * 0.18),
            hex_rgb("#e07a1f"), rot=rot_y(yaw) @ (tilt if tilt is not None else np.eye(3)))
@@ -136,9 +135,7 @@ def build_label(mb: MeshBuilder, center, yaw=0.0, scale=1.0, tilt=None, glow=0.0
                rot=rot_y(yaw) @ (tilt if tilt is not None else np.eye(3)))
     mb.box(f((0, 0.006 * scale, -h * 0.40)), (w * 0.72, 0.004 * scale, h * 0.055),
            hex_rgb("#6a655f"), rot=rot_y(yaw) @ (tilt if tilt is not None else np.eye(3)))
-    if glow > 0.01:
-        mb.box(f((0, 0.008 * scale, 0)), (w * 1.05, 0.003 * scale, h * 1.08),
-               hex_rgb("#ffe17a") * glow, rot=rot_y(yaw) @ (tilt if tilt is not None else np.eye(3)), emissive=True)
+    # glow direpresentasikan lewat warna terang pada kertas (tidak menutupi label)
 
 
 def build_package(mb: MeshBuilder, pos, yaw=0.0, size=(0.34, 0.24, 0.28),

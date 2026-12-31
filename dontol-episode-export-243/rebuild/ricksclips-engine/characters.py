@@ -108,6 +108,9 @@ def build_character(mb: MeshBuilder, ch: Character, pose: Pose,
         mb.ellipsoid(shoulder, (0.075 * s, 0.072 * s, 0.075 * s), shirt, 10, 6)
         mb.capsule(shoulder, elbow, 0.058 * s, 0.050 * s, shirt, seg=10)
         mb.ellipsoid(elbow, (0.052 * s, 0.052 * s, 0.052 * s), shirt, 8, 5)
+        # ujung lengan baju (cuff) lalu lengan bawah kulit
+        cuff = elbow + (wrist - elbow) * 0.12
+        mb.ellipsoid(cuff, (0.057 * s, 0.057 * s, 0.057 * s), shirt * 0.86, 8, 5)
         mb.capsule(elbow, wrist, 0.045 * s, 0.038 * s, skin, seg=9)
         handdir = wrist - elbow
         handdir = handdir / max(1e-9, float(np.linalg.norm(handdir)))
@@ -164,6 +167,10 @@ def build_character(mb: MeshBuilder, ch: Character, pose: Pose,
                                (sx * ex + pose.look_x * 0.018 * s,
                                 ey + pose.look_y * 0.018 * s, ez + 0.024 * s))
         mb.ellipsoid(look, (0.019 * s, 0.024 * s, 0.014 * s), dark, 8, 5, rot=R_face)
+        glint = _local_to_world(head, R_face,
+                                (sx * ex + pose.look_x * 0.018 * s + 0.011 * s,
+                                 ey + pose.look_y * 0.018 * s + 0.015 * s, ez + 0.033 * s))
+        mb.ellipsoid(glint, (0.006 * s, 0.007 * s, 0.005 * s), hex_rgb("#ffffff"), 6, 4, rot=R_face)
         if pose.blink > 0.05:
             lid_c = _local_to_world(head, R_face, (sx * ex, ey + 0.025 * s * (1 - pose.blink), ez + 0.012 * s))
             mb.ellipsoid(lid_c, (0.042 * s, 0.052 * s * pose.blink, 0.034 * s), skin, 10, 5, rot=R_face)

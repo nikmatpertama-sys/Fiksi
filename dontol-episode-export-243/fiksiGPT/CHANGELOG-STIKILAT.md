@@ -243,3 +243,15 @@ Perubahan arsitektur aktif untuk permintaan rebuild visual (bukan audit kecil).
 - Mirror `skill/fiksiGPT/` disinkronkan; `fiksi1.zip` di akar repo dibuat ulang.
 - Tidak diubah: `SCRIPT.md`, `script-lock.json`, VO/audio/subtitle, source
   episode lama, workflow render (tidak di-dispatch).
+
+### Batch perbaikan proof (31 Des 2026)
+- Batch 1: perbaiki rotasi engsel laptop (`props.build_laptop`), komposisi dan
+  kamera C3 (buku/laptop/label), target kontak tangan, tebal pulpen, kekayaan
+  set (tanaman, jam, kertas, gambar, pohon, awan, poster, tumpukan paket),
+  catchlight mata, cuff lengan, specular Blinn.
+- Batch 2: kamera shot 3 C3 dinaikkan, label 1,12x, glow tidak lagi menutupi
+  label (label putih + header oranye + kode bar + garis teks terlihat di atas
+  paket). Batas dua batch terpakai; sisa cacat dicatat di
+  `episode/rebuild-proof/SELF-QC.md`.
+- Verifier fresh terpisah (`researcher-web`, tidak menulis kode) dipanggil
+  tetapi tidak punya akses file lokal → Gate A/B/C tetap UNVERIFIED/BLOCKED.

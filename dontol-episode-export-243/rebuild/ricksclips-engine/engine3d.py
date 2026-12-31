@@ -272,9 +272,12 @@ def render(mb: MeshBuilder, cam: Camera, w=640, h=360,
     L = norm(v3(*light_dir))
     diff = np.clip(nrm @ L, 0.0, 1.0)
     rimv = np.clip(1.0 - np.abs(np.sum(nrm * view, axis=1)), 0.0, 1.0) ** 2
-    shade = ambient + 0.78 * diff
+    shade = ambient + 0.82 * diff
+    # specular Blinn sederhana untuk kilau material
+    H = norm_vec(L[None, :] + view)
+    spec = np.clip(np.sum(nrm * H, axis=1), 0.0, 1.0) ** 28 * 0.22
     lit = cols * (shade[:, None] * np.asarray(sun_color)[None, :]
-                  + rim * rimv[:, None] * np.asarray(light_dir)[None, :] * 0.0 + rim * rimv[:, None])
+                  + rim * rimv[:, None]) + spec[:, None] * np.asarray(sun_color)[None, :]
     lit = np.clip(lit, 0.0, 1.0)
     lit[emis > 0.5] = np.clip(cols[emis > 0.5], 0.0, 1.0)
     # kabut jarak

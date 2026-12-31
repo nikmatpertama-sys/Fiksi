@@ -24,6 +24,37 @@ def _floor_grid(mb: MeshBuilder, x0, x1, z0, z1, y, cell, col_a, col_b, alt="row
                     col)
 
 
+def add_plant(mb: MeshBuilder, pos, scale=1.0, pot="#b5643c"):
+    x, y, z = pos
+    mb.cylinder(v3(x, y, z), v3(x, y + 0.34 * scale, z), 0.20 * scale, hex_rgb(pot), seg=14)
+    mb.ellipsoid(v3(x, y + 0.36 * scale, z), (0.21 * scale, 0.04 * scale, 0.21 * scale), hex_rgb("#4a3324"), 12, 5)
+    for k, (dx, dy, dz, r) in enumerate(((0, 0.72, 0, 0.34), (-0.24, 0.62, 0.08, 0.25),
+                                         (0.22, 0.60, -0.10, 0.27), (0.05, 0.98, 0.05, 0.24))):
+        mb.ellipsoid(v3(x + dx * scale, y + dy * scale, z + dz * scale),
+                     (r * scale, r * 0.82 * scale, r * scale), hex_rgb("#3f7f45") * (0.9 + 0.08 * (k % 3)), 12, 7)
+    mb.contact_shadow(v3(x, 0.006, z), 0.30 * scale, 0.30 * scale, 0.4)
+
+
+def add_wall_clock(mb: MeshBuilder, x, y, z, r=0.24, face="#f4efe2", rim="#5a4632"):
+    mb.disc(v3(x, y, z), r, hex_rgb(rim), axis=(0, 0, 1), seg=22)
+    mb.disc(v3(x, y, z + 0.02), r * 0.86, hex_rgb(face), axis=(0, 0, 1), seg=22)
+    mb.box(v3(x, y + 0.06, z + 0.035), (0.028, r * 0.55, 0.02), hex_rgb("#26232b"))
+    mb.box(v3(x + 0.06, y - 0.02, z + 0.035), (r * 0.55, 0.028, 0.02), hex_rgb("#26232b"))
+
+
+def add_tree(mb: MeshBuilder, pos, scale=1.0, leaf="#3f7c3a", trunk="#6b4a2e"):
+    x, y, z = pos
+    mb.cylinder(v3(x, y, z), v3(x + 0.12 * scale, y + 2.0 * scale, z - 0.05 * scale),
+                0.18 * scale, hex_rgb(trunk), seg=10)
+    for k, (dx, dy, dz, r) in enumerate(((0, 2.55, 0, 1.15), (-0.75, 2.2, 0.2, 0.8),
+                                         (0.8, 2.3, -0.15, 0.85), (0.1, 3.25, -0.1, 0.78),
+                                         (-0.2, 2.1, -0.65, 0.72))):
+        mb.ellipsoid(v3(x + dx * scale, y + dy * scale, z + dz * scale),
+                     (r * scale, r * 0.82 * scale, r * scale),
+                     hex_rgb(leaf) * (0.86 + 0.07 * (k % 3)), 14, 8)
+    mb.contact_shadow(v3(x, 0.006, z), 1.2 * scale, 1.0 * scale, 0.42)
+
+
 def build_office(mb: MeshBuilder):
     """Ruang rapat kantor pengiriman: meja, kursi, layar presentasi, pintu 2,1 m."""
     wall_top = hex_rgb("#efe3c8")
@@ -71,8 +102,18 @@ def build_office(mb: MeshBuilder):
               ((0.9, 0, 0.82), math.pi)]
     for (cpos, cyaw) in chairs:
         build_chair(mb, cpos, cyaw, seat_h=0.45)
-    # buku kecil + laptop di meja
+    # buku kecil + laptop di meja + kertas, pulpen, tanaman, jam dinding
     build_laptop(mb, v3(-0.95, 0.76, 0.05), yaw=0.12, open_frac=1.0)
+    for k, (px, pz, yaw) in enumerate(((0.45, 0.42, 0.2), (0.62, 0.34, -0.15), (-0.25, 0.48, 0.05))):
+        mb.box(v3(px, 0.766, pz), (0.21, 0.006, 0.29), hex_rgb("#f4efe2"), rot=rot_y(yaw))
+        mb.box(v3(px + 0.02, 0.770, pz + 0.03), (0.13, 0.004, 0.02), hex_rgb("#8a857c"), rot=rot_y(yaw))
+    mb.cylinder(v3(-0.25, 0.772, 0.40), v3(-0.10, 0.772, 0.47), 0.012, hex_rgb("#2b3a55"), seg=8)
+    add_plant(mb, (-5.1, 0, -2.7), 1.15)
+    add_plant(mb, (5.2, 0, -2.5), 0.95)
+    add_wall_clock(mb, 2.8, 2.45, -3.36, 0.25)
+    for k in range(3):
+        mb.box(v3(3.2 + k * 0.3, 1.85 + 0.04 * (k % 2), -3.36), (0.22, 0.30, 0.03),
+               hex_rgb("#d9c9a8") if k % 2 == 0 else hex_rgb("#c9b48e"), rot=rot_y(0.03 * (k - 1)))
     return {
         "table": v3(0, 0.76, 0.1),
         "laptop": v3(-0.95, 0.76, 0.05),
@@ -133,7 +174,15 @@ def build_yard(mb: MeshBuilder):
         mb.box(v3(x, 0.55, 3.0), (0.10, 1.10, 0.10), hex_rgb("#8a6a45"))
     for y in (0.42, 0.90):
         mb.box(v3(1.5, y, 3.0), (7.0, 0.08, 0.06), hex_rgb("#9a7850"))
-    # beberapa anak kampung hanya sebagai siluet? tidak di render ini.
+    # pepohonan dan awan sore untuk kedalaman
+    add_tree(mb, (-6.0, 0, -4.8), 1.25)
+    add_tree(mb, (5.6, 0, -4.4), 1.05)
+    add_tree(mb, (-5.2, 0, 5.6), 0.95)
+    for (cx, cy, cz, sx, sy, sz) in ((-3.2, 5.4, -9.5, 1.9, 0.62, 1.0),
+                                     (2.0, 6.2, -10.5, 2.4, 0.72, 1.1),
+                                     (5.5, 5.0, -9.0, 1.6, 0.55, 0.9)):
+        mb.ellipsoid(v3(cx, cy, cz), (sx, sy, sz), hex_rgb("#f6e3cf"), 14, 7,
+                     emissive=True, no_fog=True)
     return {
         "door": v3(-1.2, 0.0, -2.08),
         "bench": v3(-3.4, 0.84, -1.35),
@@ -178,6 +227,18 @@ def build_counter(mb: MeshBuilder):
     build_shelf(mb, v3(3.2, 0.0, -2.45), yaw=0.0, w=1.9, h=2.1, d=0.45, rows=4)
     # meja packing kanan dengan paket + label
     build_table(mb, (2.3, 0.0, 0.1), size=(1.1, 0.07, 0.75), height=0.78, color="#9a6b3e")
+    # detail dinding & lantai: jam, poster, tumpukan paket siap kirim
+    add_wall_clock(mb, -3.2, 2.55, -3.14, 0.24)
+    for k in range(2):
+        mb.box(v3(1.2 + k * 0.5, 1.95, -3.15), (0.36, 0.50, 0.03), hex_rgb("#f1e7cc"))
+        mb.box(v3(1.2 + k * 0.5, 2.03, -3.12), (0.26, 0.10, 0.02), hex_rgb("#b8322a"))
+        for j in range(3):
+            mb.box(v3(1.2 + k * 0.5, 1.92 - j * 0.07, -3.12), (0.24, 0.025, 0.02), hex_rgb("#7a7168"))
+    for k, (px, pz, sz2) in enumerate(((-1.6, 0.9, 0.34), (-1.25, 1.05, 0.28), (3.6, 0.6, 0.32))):
+        mb.box(v3(px, sz2 / 2, pz), (0.42, sz2, 0.36),
+               hex_rgb(("#c8a165", "#b98b52", "#d4b37a")[k]), rot=rot_y(0.2 * k))
+        mb.box(v3(px, sz2 + 0.01, pz), (0.40, 0.02, 0.06), hex_rgb("#d9c39a"), rot=rot_y(0.2 * k))
+        mb.contact_shadow(v3(px, 0.006, pz), 0.34, 0.30, 0.42)
     # lampu gantung
     for x in (-2.2, 0.4, 2.6):
         mb.cylinder(v3(x, 3.2, -0.8), v3(x, 2.75, -0.8), 0.015, hex_rgb("#333333"), seg=6)

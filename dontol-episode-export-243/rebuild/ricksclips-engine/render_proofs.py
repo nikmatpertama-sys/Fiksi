@@ -196,12 +196,12 @@ def gate_b_stills():
     # B2 halaman kampung
     mb = MeshBuilder()
     b = build_yard(mb)
-    build_character(mb, CHARS["dimas"], Pose(pos=v3(0.25, 0, 1.45), yaw=0.35, mouth_open=0.0))
-    build_character(mb, CHARS["pak_darma"], Pose(pos=b["stand_darma"], yaw=-0.55,
-                                                hand_r=v3(2.35, 1.02, 0.75), mouth_open=0.25))
-    build_character(mb, CHARS["bu_sari"], Pose(pos=(-2.45, 0, 0.3), yaw=0.15, mouth_open=0.1))
+    build_character(mb, CHARS["dimas"], Pose(pos=v3(0.25, 0, 3.75), yaw=0.30, mouth_open=0.0))
+    build_character(mb, CHARS["pak_darma"], Pose(pos=v3(2.05, 0, 3.45), yaw=-0.50,
+                                                hand_r=v3(1.62, 1.08, 3.62), mouth_open=0.25))
+    build_character(mb, CHARS["bu_sari"], Pose(pos=(3.3, 0, 3.72), yaw=0.15, mouth_open=0.1))
     build_book(mb, v3(-1.75, 0.865, -1.20), yaw=0.15, open_frac=0.0, cover="#6b4226", scale=0.9)
-    im = render(mb, cam_look((2.4, 1.65, 6.1), (0.15, 1.0, -0.7), 48), W, H,
+    im = render(mb, cam_look((2.7, 1.68, 7.5), (0.65, 1.02, 1.85), 45), W, H,
                 ambient=0.44, sun_color=(1.0, 0.90, 0.72), fog_color=(0.90, 0.78, 0.66))
     wsave(draw_caption(im, "Gate B — halaman kampung sore (pagar 1,10 m, pintu 2,1 m)",
                        "karung padi, teras, bangku, meja kecil, rumah, jalan tanah"), "gate-b", "b2-yard.png")
@@ -237,12 +237,14 @@ def gate_c1_office():
         beat = math.sin(2 * math.pi * k * 2.2)
         # Bu Sari mengetuk meja dengan pulpen
         sari = Pose(pos=a["seat_head"], yaw=0.0, sit=True, seat_y=0.45,
-                    hand_r=v3(0.12 + 0.02 * beat, 0.86 + 0.045 * max(0, beat), -0.66),
+                    hand_r=v3(0.12 + 0.02 * beat, 0.845 + 0.04 * max(0, beat), -0.68),
                     hand_l=v3(-0.28, 0.86, -0.66),
                     mouth_open=0.15 + 0.55 * max(0, math.sin(2 * math.pi * k * 3)),
                     head_yaw=0.22 * math.sin(2 * math.pi * k + 0.6),
                     look_x=0.35, blink=_blink(f, 14))
-        build_character(mb, CHARS["bu_sari"], sari)
+        sk_sari = build_character(mb, CHARS["bu_sari"], sari)
+        palm_s = hand_anchor(sk_sari, "r", CHARS["bu_sari"].rig)
+        mb.capsule(palm_s, palm_s + v3(-0.05, -0.055, 0.09), 0.016, 0.011, (0.12, 0.10, 0.16), seg=8)
         # Raka menunjuk layar dengan pulpen di tangan kanan
         raka = Pose(pos=a["stand_raka"], yaw=1.05,
                     hand_r=v3(-1.18, 1.44 + 0.05 * math.sin(f * 0.3), -1.04),
@@ -252,7 +254,7 @@ def gate_c1_office():
         sk_raka = build_character(mb, CHARS["raka"], raka)
         palm_r = hand_anchor(sk_raka, "r", CHARS["raka"].rig)
         pen_tip = palm_r + v3(0.24, 0.14, -0.24) * (0.9 + 0.1 * math.sin(f * 0.4))
-        mb.capsule(palm_r, pen_tip, 0.012, 0.008, (0.10, 0.10, 0.14), seg=6)
+        mb.capsule(palm_r, pen_tip, 0.018, 0.012, (0.10, 0.10, 0.14), seg=8)
         # Dontol menulis di buku kecil
         dont = Pose(pos=a["seat_dontol"], yaw=-math.pi / 2, sit=True, seat_y=0.45,
                     hand_r=v3(1.03 + 0.025 * math.sin(f * 0.8), 0.87, 0.10 + 0.03 * math.cos(f * 0.8)),
@@ -261,7 +263,7 @@ def gate_c1_office():
                     head_pitch=0.30, head_yaw=0.1 * math.sin(f * 0.2), blink=_blink(f, 8))
         sk_d = build_character(mb, CHARS["dontol"], dont)
         palm_d = hand_anchor(sk_d, "r", CHARS["dontol"].rig)
-        mb.capsule(palm_d, palm_d + v3(0.02, 0.10, -0.12), 0.011, 0.007, (0.10, 0.10, 0.14), seg=6)
+        mb.capsule(palm_d, palm_d + v3(0.02, 0.10, -0.12), 0.016, 0.010, (0.10, 0.10, 0.14), seg=8)
         build_book(mb, v3(1.12, 0.765, 0.16), yaw=math.pi / 2 + 0.12, open_frac=1.0,
                    flip=(f % 24) / 24.0 if 20 < f < 32 else 0.0)
         c0 = cam_look((0.55, 1.95, 4.65), (0.05, 1.15, -0.75), 46)
@@ -358,48 +360,48 @@ def gate_c3_props():
             bx, bz = 2.12, 0.10
             build_book(mb, v3(bx, 0.787, bz), yaw=0.25, open_frac=open_frac, flip=flip,
                        cover="#3f5f8a")
-            pose = Pose(pos=v3(1.48, 0, 0.66), yaw=2.02,
-                        hand_r=v3(bx - 0.02 + 0.08 * (1 - k), 0.98 + 0.05 * (1 - flip), bz + 0.14),
-                        hand_l=v3(1.70, 0.88, 0.52),
-                        head_pitch=0.32, mouth_open=0.25, blink=_blink(f, 5))
+            pose = Pose(pos=v3(1.40, 0, 0.58), yaw=1.92,
+                        hand_r=v3(bx - 0.04 + 0.06 * (1 - k), 0.99 + 0.05 * (1 - flip), bz + 0.13),
+                        hand_l=v3(1.72, 0.88, 0.50),
+                        head_pitch=0.34, mouth_open=0.25, blink=_blink(f, 5))
             build_character(mb, CHARS["dimas"], pose)
-            cam = cam_look((3.55, 1.28, 1.18), (2.12, 0.92, 0.12), 38)
+            cam = cam_look((3.08, 1.06, 1.00), (2.06, 0.86, 0.12), 31)
             cap = "Gate C3 — buku catatan agen dibuka; engsel sampul + halaman berputar"
         elif f < 32:
             # CUT 2: laptop dibuka, layar menyala, Dimas menunjuk baris data
             k = (f - 16) / 15.0
             open_frac = 0.15 + 0.85 * min(1.0, k * 2.2)
             build_laptop(mb, c["laptop"], yaw=0.15, open_frac=open_frac, screen_on=True)
-            pose = Pose(pos=v3(-1.88, 0, -0.55), yaw=-2.28,
-                        hand_r=v3(-2.42, 1.02 + 0.02 * math.sin(f * 0.7), -1.08),
-                        hand_l=v3(-2.02, 0.88, -0.82),
-                        head_yaw=0.12, head_pitch=0.12, mouth_open=0.3 * abs(math.sin(f * 0.5)),
+            pose = Pose(pos=v3(-3.30, 0, -0.92), yaw=1.32,
+                        hand_r=v3(-2.70, 1.05 + 0.02 * math.sin(f * 0.7), -1.12),
+                        hand_l=v3(-2.98, 0.88, -0.86),
+                        head_yaw=-0.18, head_pitch=0.12, mouth_open=0.3 * abs(math.sin(f * 0.5)),
                         blink=_blink(f, 24))
             build_character(mb, CHARS["dimas"], pose)
-            cam = cam_look((-3.85, 1.30, -0.28), (-2.65, 1.02, -1.35), 38)
+            cam = cam_look((-1.62, 1.24, -0.30), (-2.62, 1.02, -1.34), 37)
             cap = "Gate C3 — laptop dibuka (tutup berengsel, layar menyala), tangan menunjuk baris"
         else:
             # CUT 3: label ditempel ke paket lalu paket diangkat ke rak
             k = (f - 32) / 15.0
             pkg_p = v3(2.30, 0.79 + 0.34 * min(1.0, max(0.0, (k - 0.45) / 0.5)), 0.10)
             build_package(mb, pkg_p, yaw=0.1, size=(0.34, 0.24, 0.28))
-            label_fixed = v3(pkg_p[0] + 0.03, pkg_p[1] + 0.245, pkg_p[2] - 0.02)
-            hand_pick = v3(2.12, 1.16, 0.36)
+            label_fixed = v3(pkg_p[0] + 0.03, pkg_p[1] + 0.262, pkg_p[2] - 0.02)
+            hand_pick = v3(2.10, 1.14, 0.34)
             if k < 0.42:
                 lt = k / 0.42
                 tt = lt * lt * (3 - 2 * lt)
                 lpos = hand_pick + (label_fixed - hand_pick) * tt
-                build_label(mb, lpos, yaw=0.1, scale=1.0, glow=0.8 * (1 - abs(2 * lt - 1)))
+                build_label(mb, lpos, yaw=0.1, scale=1.12, glow=0.8 * (1 - abs(2 * lt - 1)))
                 hand_r = hand_pick + (label_fixed - hand_pick) * tt + v3(0, 0.05, 0)
             else:
-                build_label(mb, label_fixed, yaw=0.1, scale=1.0, glow=max(0.0, 0.9 - 2.0 * (k - 0.42)))
+                build_label(mb, label_fixed, yaw=0.1, scale=1.12, glow=max(0.0, 0.9 - 2.0 * (k - 0.42)))
                 hand_r = pkg_p + v3(0.14, 0.16, 0.16)
-            pose = Pose(pos=v3(1.46, 0, 0.78), yaw=2.18,
+            pose = Pose(pos=v3(1.42, 0, 0.74), yaw=2.24,
                         hand_r=hand_r, hand_l=pkg_p + v3(-0.20, 0.14, 0.14),
                         lean=0.10 + 0.10 * k, head_pitch=0.25, mouth_open=0.15,
                         blink=_blink(f, 36))
             build_character(mb, CHARS["dontol"], pose)
-            cam = cam_look((3.62, 1.40, 1.52), (2.30, 1.00, 0.12), 40)
+            cam = cam_look((3.36, 1.72, 1.30), (2.28, 0.93, 0.12), 36)
             cap = "Gate C3 — label ditempel ke paket, lalu paket diangkat (prop mengikuti tangan)"
         im = render(mb, cam, W, H, ambient=0.42)
         im = draw_caption(im, cap, f"f{f:02d} · cut terencana per properti")
