@@ -5,7 +5,7 @@
 // Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines their quads.
 import * as THREE from "three";
 import {
-  Pen, bodyFront, bodySide, fxShadow, fxContact, layerPivots,
+  Pen, bodyFront, bodySide, fxShadow, fxContact,
   Outfit, Expr, FrontOpts, SideOpts, DONTOL2_CAST, EXTRA2, EXTRA2_KID,
 } from "./toon";
 import { FPS, clamp01 } from "./story";
@@ -63,16 +63,8 @@ const ROOTS = new Set<THREE.Object3D>();
 
 /** lit flat character: cardShade() material, receives shadows (dims to the bright floor only), casts its silhouette
  *  when world.ts says so (golden). Drawn after the contact blobs (renderOrder 1). */
-type LayerName = "legs" | "arms" | "head" | "hair" | "face";
-type LayerMesh = { name: LayerName; mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; dmat: THREE.MeshDepthMaterial };
-export type LayerBundle = { base: THREE.CanvasTexture; layers: Partial<Record<"legs" | "arms" | "head" | "hair" | "face", THREE.CanvasTexture>> };
-/** v17 layered 2.5D character: the torso is the host card (positioned by world.ts); legs, arms, head,
- *  hair and face are separate planes with their own textures and pivots (chin / shoulder / hip) so
- *  parts can move with parallax and small rotations instead of one flat card. Still billboard
- *  cutouts, NOT a 3D skeleton rig. */
 export class Actor {
   mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; dmat: THREE.MeshDepthMaterial; r: Req | null = null;
-  layers: LayerMesh[] = [];
   constructor(parent: THREE.Object3D, geo: THREE.BufferGeometry = BODY) {
     this.mat = cardShade(new THREE.MeshLambertMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide }));
     this.mat.alphaToCoverage = false; // A2C + MSAA left 1 px sky-depth seams on blurred far cards (POST)
@@ -87,61 +79,6 @@ export class Actor {
     ROOTS.add(parent);
   }
   bind() { const t = this.r?.tex; if (t) { this.mat.map = t; this.dmat.map = t; } }
-  /** build the five child layer planes once (front-view characters only) */
-  initLayers(o: Outfit, mode: FrontOpts["mode"], seed: number) {
-    const piv = layerPivots(o, mode, seed);
-    const DEFS: { name: LayerName; pivot: [number, number]; z: number }[] = [
-      { name: "legs", pivot: piv.legs, z: -0.004 },
-      { name: "arms", pivot: piv.torso, z: 0.002 },
-      { name: "head", pivot: piv.head, z: 0.004 },
-      { name: "hair", pivot: piv.hair, z: 0.005 },
-      { name: "face", pivot: piv.face, z: 0.006 },
-    ];
-    for (const d of DEFS) {
-      const px = (d.pivot[0] - 300) * SU, py = (975 - d.pivot[1]) * SU;
-      const geo = BODY.clone().translate(-px, -py, 0);
-      const mat = cardShade(new THREE.MeshLambertMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide }));
-      mat.alphaToCoverage = false;
-      const dmat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: blank, alphaTest: 0.5, side: THREE.DoubleSide });
-      const m = new THREE.Mesh(geo, mat);
-      m.customDepthMaterial = dmat;
-      m.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; };
-      m.castShadow = false; m.receiveShadow = true; m.visible = false;
-      m.renderOrder = 1; m.layers.set(NOINK);
-      m.position.set(px, py, d.z); m.userData.layerName = d.name;
-      this.mesh.add(m);
-      this.layers.push({ name: d.name, mesh: m, mat, dmat });
-    }
-  }
-  /** bind a texture bundle (layered) or a single texture (side view / fallback) */
-  applyTex(t: THREE.Texture | LayerBundle) {
-    const b = t as LayerBundle;
-    if (b && (b as LayerBundle).base) {
-      this.mat.map = b.base; this.dmat.map = b.base;
-      for (const L of this.layers) {
-        const lt = b.layers[L.name];
-        L.mesh.visible = !!lt;
-        if (lt) { L.mat.map = lt; L.dmat.map = lt; }
-      }
-    } else {
-      this.mat.map = t as THREE.Texture; this.dmat.map = t as THREE.Texture;
-      for (const L of this.layers) L.mesh.visible = false;
-    }
-    this.mat.needsUpdate = true; this.dmat.needsUpdate = true;
-  }
-  /** small per-frame layered motion: parallax breathing, walk sway, head bob. Geometry pivots do the rest. */
-  layerPose(p: { t: number; phase: number; walk: boolean; energy: number; speaking: boolean; ph: number; react: number }) {
-    if (!this.layers.length) return;
-    const step = p.phase * Math.PI * 2;
-    for (const L of this.layers) {
-      let rz = 0;
-      if (L.name === "legs") rz = p.walk ? -Math.sin(step) * 0.045 : 0;
-      else if (L.name === "arms") rz = (p.walk ? Math.sin(step) * 0.075 : 0) + Math.sin(p.t * 1.6 + p.ph) * 0.012 * (1 + p.energy);
-      else if (L.name === "head") rz = Math.sin(p.t * 1.4 + p.ph) * 0.012 + (p.speaking ? Math.sin(p.t * 5.2 + p.ph) * 0.015 * p.energy : p.react * 0.02);
-      else if (L.name === "hair" || L.name === "face") rz = Math.sin(p.t * 1.4 + p.ph) * 0.012 + (p.speaking ? Math.sin(p.t * 5.2 + p.ph) * 0.015 * p.energy : p.react * 0.02);
-      L.mesh.rotation.z = rz;
-    }
-  }
 }
 /** unlit effect card: hard cut-out (ink drawings), soft see-through (dust, mist) or a multiply ground blob */
 export class Fx {
@@ -311,41 +248,6 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
       handR: sp.handR, handL: sp.handL, hideArmR: sp.hideArmR, hideArmL: sp.hideArmL };
     const so: SideOpts = { mode: sp.sideMode ?? (sp.mode === "stroll" || sp.mode === "march" ? "march" : "stand"),
       phase: sp.phase ?? 0, expr: sp.expr ?? "neutral", pose: sp.sidePose ?? 0, hand: sp.hand, seed: c.seed };
-    // v17 layered 2.5D: front-view actors get separate leg/arm/head/hair/face planes.
-    const layered = !sp.side;
-    if (layered) a.initLayers(c.o, sp.mode ?? "stand", c.seed);
-    const LP_K = 0.7, LP_W = 420, LP_H = 700; // layer atlas resolution (design 600x1000)
-    type Bundle = { base: THREE.CanvasTexture; layers: Partial<Record<LayerName, THREE.CanvasTexture>> };
-    const disposeBundle = (b: Bundle) => { b.base.dispose(); for (const k of Object.keys(b.layers) as LayerName[]) b.layers[k]?.dispose(); };
-    const bundleFor = (cache: Record<string, unknown>, key: string, foX: FrontOpts): Bundle => {
-      if (!cache[key]) {
-        const keys = Object.keys(cache);
-        if (keys.length >= 20) { // bound GPU memory per actor (chunk workers render 225 frames)
-          for (const old of keys.slice(0, 6)) { disposeBundle(cache[old] as Bundle); delete cache[old]; }
-        }
-        const parts: Record<string, FrontOpts["parts"]> = {
-          torso: { legs: false, torso: true, arms: false, head: false, hair: false, face: false },
-          legs: { legs: true, torso: false, arms: false, head: false, hair: false, face: false },
-          arms: { legs: false, torso: false, arms: true, head: false, hair: false, face: false },
-          head: { legs: false, torso: false, arms: false, head: true, hair: false, face: false },
-          hair: { legs: false, torso: false, arms: false, head: false, hair: true, face: false },
-          face: { legs: false, torso: false, arms: false, head: false, hair: false, face: true },
-        };
-        const mk = (part: string): THREE.CanvasTexture => {
-          const cv = document.createElement("canvas"); cv.width = LP_W; cv.height = LP_H;
-          const g = cv.getContext("2d")!; g.setTransform(LP_K, 0, 0, LP_K, 0, 0);
-          bodyFront(new Pen(g), c.o, { ...foX, parts: parts[part] });
-          const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-          return tex;
-        };
-        const b: Bundle = { base: mk("torso"), layers: {} };
-        for (const part of ["legs", "arms", "head", "hair", "face"] as const) b.layers[part] = mk(part);
-        cache[key] = b;
-      }
-      return cache[key] as Bundle;
-    };
-    a.mesh.userData.applyTex = (t: THREE.Texture | LayerBundle) => a.applyTex(t);
-    a.mesh.userData.layerPose = (p: { t: number; phase: number; walk: boolean; energy: number; speaking: boolean; ph: number; react: number }) => a.layerPose(p);
     a.r = pool.req(`${c.key}|${sp.side ? "S" : "F"}|${JSON.stringify(sp.side ? so : fo)}`, 720, 1200, 1.2,
       (pen: Pen) => (sp.side ? bodySide(pen, c.o, so) : bodyFront(pen, c.o, fo)));
     // Tahap 5: identitas + varian mulut terbuka untuk sinkron kata
@@ -353,7 +255,6 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
     a.mesh.userData.mouthTex = (open: boolean) => {
       const cache = (a.mesh.userData._mt ??= {}) as Record<string, THREE.CanvasTexture>;
       const k = open ? "open" : "closed";
-      if (layered) return bundleFor(cache as Record<string, unknown>, k, { ...fo, mouthOpen: open });
       if (!cache[k]) {
         const cv = document.createElement("canvas"); cv.width = 720; cv.height = 1200;
         const g = cv.getContext("2d")!; g.setTransform(1.2, 0, 0, 1.2, 0, 0);
@@ -364,45 +265,13 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
       }
       return cache[k];
     };
-    // v18: profil samping (bodySide) untuk aktor front-view yang menoleh
-    // atau berjalan menyamping. Kartu tidak lagi diputar miring sampai
-    // memipih; gambar profil sungguhan yang ditukar (mirror via scale.x).
-    const sideCache = (a.mesh.userData._sc ??= {}) as Record<string, THREE.CanvasTexture>;
-    const sideTex = (mode: SideOpts["mode"], phase: number, expr: string, open: boolean, pose: number, hand?: [number, number], blinkV = 0): THREE.CanvasTexture => {
-      const qp = ((Math.round(phase * 16) % 16) + 16) % 16 / 16;
-      const k = `${mode}|${qp}|${expr}|${open ? 1 : 0}|${pose}|${hand ? hand.join(",") : ""}|${blinkV}`;
-      if (!sideCache[k]) {
-        if (Object.keys(sideCache).length >= 36) {
-          for (const key of Object.keys(sideCache)) { sideCache[key].dispose(); delete sideCache[key]; }
-        }
-        const cv = document.createElement("canvas"); cv.width = 420; cv.height = 700;
-        const g = cv.getContext("2d")!; g.setTransform(0.7, 0, 0, 0.7, 0, 0);
-        bodySide(new Pen(g), c.o, { mode, phase: qp, expr: expr as Expr, mouthOpen: open, pose, hand, seed: c.seed, blink: blinkV });
-        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-        sideCache[k] = tex;
-      }
-      return sideCache[k];
-    };
-    a.mesh.userData.profileTex = (mode: SideOpts["mode"], phase: number, expr: string, open: boolean, pose: number, blinkV = 0) =>
-      sideTex(mode, phase, expr, open, pose, undefined, blinkV);
     // Tahap 5 anim-v3: varian tekstur walk cycle per phase (kuantisasi 1/16
     // siklus, cache per tokoh): front stroll / side march rig CAS yang ada,
     // ekspresi + tangan pegangan dipertahankan sesuai hand mode, mulut sinkron.
-    a.mesh.userData.walkTex = (phase: number, dir: number, open: boolean, hand: string, sideMode?: string) => {
+    a.mesh.userData.walkTex = (phase: number, dir: number, open: boolean, hand: string) => {
       const cache = (a.mesh.userData._wt ??= {}) as Record<string, THREE.CanvasTexture>;
       const q = ((Math.round(phase * 16) % 16) + 16) % 16;
-      const k = `${q}|${dir}|${open ? 1 : 0}|${hand}|${sideMode ?? ""}`;
-      if (layered) {
-        // v18: jalan menyamping / naik motor memakai profil march/ride
-        if (sideMode) return sideTex(sideMode as SideOpts["mode"], q / 16, fo.expr ?? "neutral", open, sideMode === "ride" ? 0.7 : 0.5);
-        const fo2: FrontOpts = { ...fo, mode: "stroll", phase: q / 16, facing: (dir < 0 ? -1 : 1) as -1 | 1,
-          pose: hand === "down" ? undefined : fo.pose, mouthOpen: open };
-        if (hand === "down") { delete fo2.handL; delete fo2.handR; }
-        if (hand === "pocket") { fo2.handR = [58, 448]; delete fo2.handL; }
-        if (hand === "keepL") delete fo2.handR;
-        if (hand === "keepR") delete fo2.handL;
-        return bundleFor(cache as Record<string, unknown>, k, fo2);
-      }
+      const k = `${q}|${dir}|${open ? 1 : 0}|${hand}`;
       if (!cache[k]) {
         const cv = document.createElement("canvas"); cv.width = 720; cv.height = 1200;
         const g = cv.getContext("2d")!; g.setTransform(1.2, 0, 0, 1.2, 0, 0);
@@ -435,7 +304,6 @@ export const placeChars = (root: THREE.Object3D, specs: CharSpec[], camPos: THRE
     a.mesh.userData.poseTex = (ov: Partial<FrontOpts>) => {
       const cache = (a.mesh.userData._pt ??= {}) as Record<string, THREE.CanvasTexture>;
       const k = JSON.stringify(ov);
-      if (layered) return bundleFor(cache as Record<string, unknown>, k, { ...fo, ...ov } as FrontOpts);
       if (!cache[k]) {
         if (Object.keys(cache).length > 240) { // batasi memori tekstur per aktor
           for (const key of Object.keys(cache)) { cache[key].dispose(); delete cache[key]; }

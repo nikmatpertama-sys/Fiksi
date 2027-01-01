@@ -1,19 +1,10 @@
 name: Fiksi render (stills / animatic / full)
 
-# Template workflow skill fiksi untuk repo render khusus. Salin file ini ke
-# repo render sebagai .github/workflows/render.yml dan folder
-# references/github-render/scripts/ ke scripts/ di root repo render.
-# Template ini MANUAL ONLY: hanya workflow_dispatch (manual/API), tidak
+# Template workflow skill fiksi. Salin file ini ke repo render sebagai
+# .github/workflows/render.yml dan folder references/github-render/scripts/
+# ke scripts/ di root repo render. Manual trigger only: workflow ini tidak
 # pernah jalan sendiri dari push. Repo render tidak butuh secret apa pun;
 # jangan tambahkan secret/token/API key ke repo ini.
-#
-# Varian repo episode (mis. repo Fiksi dengan .github/workflows/render.yml):
-# selain workflow_dispatch, varian itu boleh menambah push-request EKSPLISIT
-# (push ke main/validation/** yang hanya mengubah file request, nilai input
-# dibaca dari file itu) dan memublikasikan hasil merge sebagai GitHub
-# Release asset publik. Perbedaan ini didokumentasikan di
-# references/github-render.md bagian "Varian repo episode: push-request".
-# Jangan menyalin push-request ke repo render khusus.
 
 on:
   workflow_dispatch:

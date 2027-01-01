@@ -1,12 +1,12 @@
 {
-  "mode": "animatic",
-  "merge_mode": "animatic",
+  "mode": "render",
+  "merge_mode": "animation",
   "episode": "dontol2",
   "composition": "Dontol2Anim",
   "total_frames": 20014,
   "chunk_frames": 225,
   "still_frames": "0",
   "only_chunk": "",
-  "release_tag": "dontol2-animatic-v18e3",
-  "trigger": 13
+  "release_tag": "dontol2-animation-v15",
+  "trigger": 4
 }

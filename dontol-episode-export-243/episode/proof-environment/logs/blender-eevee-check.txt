@@ -1,0 +1,20 @@
+== Blender/EEVEE availability check 2027-01-01T17:03:18Z ==
+--- which blender
+blender: command not found
+--- blender --version
+/bin/bash: line 1: blender: command not found
+--- python import bpy
+ModuleNotFoundError: No module named 'bpy'
+--- pip index versions bpy
+ERROR: No matching distribution found for bpy
+--- apt-cache policy blender
+--- system GL/EGL libs in ldconfig
+--- root/sudo
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
+--- /opt
+freebuff
+--- GPU devices
+ls: cannot access '/dev/dri': No such file or directory
+--- CPU
+4

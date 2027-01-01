@@ -1,0 +1,12 @@
+/workspace/chats/d83fd9b1497f4478cc96f480/work/proof.mp4 494 frames
+PASS  anything moving %                99.60   (target >= 95)
+PASS  local (non-camera) moving %      98.18   (target >= 91)
+PASS  dead frames %                     0.40   (target <= 4.5)
+PASS  longest dead stretch s            0.03   (target <= 0.7)
+PASS  avg moving area %                37.05   (target >= 30)
+PASS  composition change every s        2.06   (target <= 2.2)
+PASS  hard cuts                         2.00   (target <= 2)
+ok    camera roll frames %             56.48   (advisory >= 25)
+ok    pull-back frames %               29.35   (advisory >= 14)
+
+RESULT: PASS

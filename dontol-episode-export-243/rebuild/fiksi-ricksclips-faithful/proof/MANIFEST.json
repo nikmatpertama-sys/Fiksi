@@ -1,0 +1,803 @@
+{
+ "package": "FIKSI-RICKSCLIPS-FAITHFUL-STYLEKIT-PROOF",
+ "status": "PROOF — SELF-QC — UNVERIFIED",
+ "generated_utc": "2027-01-01T10:15:44Z",
+ "kit": {
+  "repo": "https://github.com/Nbill27/StyleRicksClipskit",
+  "commit": "4ddfb321838d66988846536e27f7b85e99df62a2",
+  "license": "MIT"
+ },
+ "fiksi_branch": "rebuild/fiksi-ricksclips-faithful-stylekit",
+ "fiksi_base_local_main": "21353d1e",
+ "origin_main": "39b47f6a",
+ "script_sha256": "c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4",
+ "script_lock_sha256": "2b67cc594a122e9e738e75b4fa92fbbf382b65d30eb61b8973ac0b85b82ddb36",
+ "primary_video": "NOT VIEWED",
+ "full_episode_rendered": false,
+ "audio_included": false,
+ "proof": {
+  "fps": 30,
+  "frames": 495,
+  "seconds": 16.5,
+  "video": "540x960",
+  "stills": "1080x1920",
+  "shots": 5,
+  "sets": [
+   "ruang rapat kantor pengiriman (Beat 1)",
+   "halaman rumah kampung (Beat 2)"
+  ]
+ },
+ "counts": {
+  "files": 153,
+  "character_sheets": 9,
+  "set_stills": 8,
+  "sequential_frames": 99
+ },
+ "files": [
+  {
+   "path": "IMPLEMENTATION-REPORT.md",
+   "bytes": 7925,
+   "sha256": "06f910cc07dd213d2a62688ed19abce2cc9190f7dd6fe3fe876fbbb6ba0d8b7a"
+  },
+  {
+   "path": "LICENSE-StyleRicksClipskit-MIT.txt",
+   "bytes": 1077,
+   "sha256": "11357cbe136e0a450437b3687e32b296314f5c8c824ba0a0442ec57c3d20fe8f"
+  },
+  {
+   "path": "PINNED-SOURCE.txt",
+   "bytes": 964,
+   "sha256": "610f475462306a439525ae4a46e87a9679cb5ae54b9e07e60918611f876fd684"
+  },
+  {
+   "path": "README-REVIEW-FIRST.txt",
+   "bytes": 1919,
+   "sha256": "72f53f69a7a7f2e42b443d4bd6ae93e2201aee65f1c3e6c28c8c0448d951c126"
+  },
+  {
+   "path": "REUSED-KIT-FILES.md",
+   "bytes": 1480,
+   "sha256": "f2adaada959b273c38ee7dce3120458078fbadfef7014fa38143e930955bb880"
+  },
+  {
+   "path": "THIRD_PARTY_NOTICES.md",
+   "bytes": 500,
+   "sha256": "4eabfc4d8fdef7719dc190e1ef17dae2d05db2932b7a980c2a54dcb2cd0e17d3"
+  },
+  {
+   "path": "character-sheets/sheet-busari.png",
+   "bytes": 174667,
+   "sha256": "3421fa54b2595793c2ab6a2de3d3e1f66fdde4b5a581552d6eb98125d938defb"
+  },
+  {
+   "path": "character-sheets/sheet-dimas.png",
+   "bytes": 170116,
+   "sha256": "88918d9e46f256ab4e884a68e2d3f8582340441de1311dc36ad70ac2ce0534fe"
+  },
+  {
+   "path": "character-sheets/sheet-dontol.png",
+   "bytes": 167319,
+   "sha256": "5e9ea7e3bf03c3ed925fe656f1e629ce6ffbce9445824875e18f1b7b16bac1f2"
+  },
+  {
+   "path": "character-sheets/sheet-dontolkecil.png",
+   "bytes": 158016,
+   "sha256": "c1bbcf7f986880300012e45dabd17b7c79f9062b1463f48998b4dc2a563cad7b"
+  },
+  {
+   "path": "character-sheets/sheet-extras.png",
+   "bytes": 211013,
+   "sha256": "d9e2b6df04847d13b112d2c964f275fc0274d85463c398b274fdf2c6757c1d71"
+  },
+  {
+   "path": "character-sheets/sheet-nadia.png",
+   "bytes": 173634,
+   "sha256": "ee62e90ea2a583f09f741e9806379fffbd67b202797f11c7288b15acc2c1362d"
+  },
+  {
+   "path": "character-sheets/sheet-pakdarma.png",
+   "bytes": 185348,
+   "sha256": "939d076d4afdb74294bcdb3b64e45f5a78404d2ab4a8f8711e626f796aca225c"
+  },
+  {
+   "path": "character-sheets/sheet-raka.png",
+   "bytes": 166981,
+   "sha256": "bede085ade848000f269a09c21069275d536c65cb9d603c691c6f3ddc2b1f1e3"
+  },
+  {
+   "path": "character-sheets/sheet-roster.png",
+   "bytes": 201678,
+   "sha256": "6016b40699438062b30f5bb8535931fadfb43bff89e3ec9e8213adcf0867dc4f"
+  },
+  {
+   "path": "qa/QA-RAW.txt",
+   "bytes": 646,
+   "sha256": "871f0c4f29b2bbd21c8417dcc248ea89459ab7858643581a605dd0e74a8bfc2b"
+  },
+  {
+   "path": "qa/kit-tools/motion.py",
+   "bytes": 2817,
+   "sha256": "43e96a4cfc1c6d2f34e9ab8026ba78415291f1d3f659c74a85633db005b3cca8"
+  },
+  {
+   "path": "qa/kit-tools/qa_motion.py",
+   "bytes": 2968,
+   "sha256": "2a9cb38fd07fbda5fe121607605302440bf538a9fe570da159f5abe779e405df"
+  },
+  {
+   "path": "scene-proof/contact-sheet.jpg",
+   "bytes": 244113,
+   "sha256": "a757493718e1a25a92ff30eb0d1f8fc3fd01da287ed5ab546512eda4fe71f0e4"
+  },
+  {
+   "path": "scene-proof/fiksi-proof-scene-16s-540x960.mp4",
+   "bytes": 5259026,
+   "sha256": "dc98e25ec940266eac068b91bcafd6ba9a93524a376f15bd0a463302c011968d"
+  },
+  {
+   "path": "scene-proof/mid-shot-stills/shot1-chart-f0052.jpg",
+   "bytes": 68086,
+   "sha256": "7407cd79ee2fcb99aff8efec3479679d6cd75320d649ec02afe9a1cf991fd787"
+  },
+  {
+   "path": "scene-proof/mid-shot-stills/shot2-laugh-dontol-f0160.jpg",
+   "bytes": 91961,
+   "sha256": "b9f77be350183458a0a66fd876a4ab5c7b94f92a715c5608514c1c6f7b4563a4"
+  },
+  {
+   "path": "scene-proof/mid-shot-stills/shot3-raka-point-f0268.jpg",
+   "bytes": 94171,
+   "sha256": "f0a43fb5158f57c4d906c40b33bdff51adaf1827cffdedc1f7811f47cea61dcd"
+  },
+  {
+   "path": "scene-proof/mid-shot-stills/shot4-busari-knock-f0365.jpg",
+   "bytes": 60176,
+   "sha256": "0403d592b22f23b4953729d70a429d22ddb67403957de5752be489defa26c76e"
+  },
+  {
+   "path": "scene-proof/mid-shot-stills/shot5-kampung-f0455.jpg",
+   "bytes": 64629,
+   "sha256": "205144c0047e1d016e4a6f0ed53cb5957f67b93e83b4ec4405a7875cefc9de53"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0000.jpg",
+   "bytes": 71232,
+   "sha256": "df6946e6877ae312de5b67a8bcea54b25b06d0a08f4874b38babecb2c9bda802"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0005.jpg",
+   "bytes": 71945,
+   "sha256": "a4e74cffef2d979fbc8210b481b2a3a54fed3a66e4f5d2676c42fec33521491e"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0010.jpg",
+   "bytes": 71770,
+   "sha256": "ca32ff2c81b7c6ffce116ecdd6d93ec141f6dfdf4524c298851bd562bff2e51a"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0015.jpg",
+   "bytes": 67776,
+   "sha256": "4f7be3d9f7cced7f718901b510e8eff056a4a824882e2ff19587328169b76c0d"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0020.jpg",
+   "bytes": 71860,
+   "sha256": "7de7370fc64dbf04bfebc89a141f0d1993fdc8f2f98810ef7a3cc504feb8b4b6"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0025.jpg",
+   "bytes": 69756,
+   "sha256": "2573c3b5e48c108e436fbbcb064aa5ec01bfb539b3d6ee4dc2a6eab31009b8e3"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0030.jpg",
+   "bytes": 74711,
+   "sha256": "f73bc5f6c89443ed1ca24b6a4adb2e43b4fccba4ccbc6e74b3a4fb8aefe7dfbe"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0035.jpg",
+   "bytes": 68230,
+   "sha256": "ab5d560c69757330cdc995c84ff9cc8ca89c9da4b80a0322d599cb1f6d736b0e"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0040.jpg",
+   "bytes": 67860,
+   "sha256": "7030fae77f04e8fdbac1db581693d0c6c2521f2e60cdcf1a3b0be090e67d3d5c"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0045.jpg",
+   "bytes": 67966,
+   "sha256": "51ac5be3e6a1dd907aeee7ffa04ba4c439aee1f3c31e19f29d9c2e605f510f7c"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0050.jpg",
+   "bytes": 67759,
+   "sha256": "f9ddfaf26adece67d7ae9f77bd0fd87767865a77fbc9736d5fa4460ff7ffcf64"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0055.jpg",
+   "bytes": 69006,
+   "sha256": "ade8886be0892b492f215c66bbd758c6c39296b0643bf504ea690f360aa8f1bd"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0060.jpg",
+   "bytes": 69442,
+   "sha256": "14aab022ec36a49f988a00cc4f6ba2970833a694e6093e2d204e7c913e82965f"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0065.jpg",
+   "bytes": 69681,
+   "sha256": "51ac8a3821d16a0d4f7069156f38dfb4c01592930caf15f01a0fcc9ec39d9b8c"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0070.jpg",
+   "bytes": 69980,
+   "sha256": "78f831ee0dac43b821394c27fe3bc6d0ec48985b1636785a5b3adcef05499e6f"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0075.jpg",
+   "bytes": 69934,
+   "sha256": "6c7d69a4bfe0131681673676a775d7c7246b9bb9001feabe1676a8daafe622d9"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0080.jpg",
+   "bytes": 69645,
+   "sha256": "a1a476fa562748a677bf225dc6daca124c811077f92d47423abc40da6e00df30"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0085.jpg",
+   "bytes": 70541,
+   "sha256": "d911aef3c30843468730e370d24098b7670f7001f9003a4c17459ce961540d46"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0090.jpg",
+   "bytes": 71664,
+   "sha256": "32c3b3cff25a00cdf5a3d13647c1bb9da90b19d6013aef1337d1f9583968c84d"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0095.jpg",
+   "bytes": 71653,
+   "sha256": "a9deb537d4ba8ff9b3376656cb3e6969c743e37118b4607161bca03cd423e525"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0100.jpg",
+   "bytes": 71521,
+   "sha256": "2661b1c4e4619a9fbbe4694dd7cfe1fe8e2b36eee7ee21fa09f5870a5f683458"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0105.jpg",
+   "bytes": 96970,
+   "sha256": "ed970033bdf004ef030db846f8119f96cbad18535e9602e17198e69ff3a4dd7f"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0110.jpg",
+   "bytes": 98004,
+   "sha256": "d2bd06f9a157b75dc5b1f15faa6d3e00988afba1a4797667944e9e267c6bf2e2"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0115.jpg",
+   "bytes": 99005,
+   "sha256": "e18c67a864efa220b9ced8ec48839ef78c1c58a013c0f5935161f06fdace90f7"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0120.jpg",
+   "bytes": 98617,
+   "sha256": "d05de992e07bcfe53e0817e964981348e798eec37ac9a0869f4a5d948ba2a1ae"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0125.jpg",
+   "bytes": 94186,
+   "sha256": "743645e3218d17443dade546b76464ad9ed55e2d003bd0ac072ae4bf8b8f5356"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0130.jpg",
+   "bytes": 91320,
+   "sha256": "1af1261205ca500dea84e3e1f369affbfbf8310aebd92e437bc260beb2a42c44"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0135.jpg",
+   "bytes": 92436,
+   "sha256": "d5c16e2379523a229f6d97f8205483dd459d55dfa2b6c1259e3008e1b551e731"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0140.jpg",
+   "bytes": 91770,
+   "sha256": "1b0879d741056f876f58746169c9c5bcbf8a33ff26a3f271e141fcbeec6a0a9c"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0145.jpg",
+   "bytes": 93380,
+   "sha256": "503e42b9c9385cfa0b2e6f933a335ced7fd7bf788fe919c499e82a279acacadf"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0150.jpg",
+   "bytes": 91876,
+   "sha256": "03b243817f11e4e7884347996796bfc23eea3e0e9a56a40e8f3c3d92814ed7a0"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0155.jpg",
+   "bytes": 91914,
+   "sha256": "bb243b013da51afcc2112eb55f52d973fd574727b9e0e32e6a039b8d248f882d"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0160.jpg",
+   "bytes": 91961,
+   "sha256": "b9f77be350183458a0a66fd876a4ab5c7b94f92a715c5608514c1c6f7b4563a4"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0165.jpg",
+   "bytes": 90597,
+   "sha256": "7fb59881355683a06c570a30868f004f7b7c312b042d823869ca2d0e812d2edf"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0170.jpg",
+   "bytes": 88107,
+   "sha256": "6b314d5c69bbe705e02880ad7403bc3b740c3f840529c9bf007182ebef559813"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0175.jpg",
+   "bytes": 84859,
+   "sha256": "f063d0877e334423e0be8762c2942c39ce6c4311809067323fe0f527d7ae6432"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0180.jpg",
+   "bytes": 84216,
+   "sha256": "ce5ae3843d732f866b25c7f6a8f6402d55788c8567b6b53375ac01906b4f100c"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0185.jpg",
+   "bytes": 84452,
+   "sha256": "2f322f910fddb5d1379d90283f0953f06af9c0590effd322a4877f03b9709edb"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0190.jpg",
+   "bytes": 81801,
+   "sha256": "3acb85537b0b727157a6d67667b095836d549cfc1df39f31d27904bf5c8c5f33"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0195.jpg",
+   "bytes": 79105,
+   "sha256": "e1fa4bb5104a984350993b2ab578b40afdf1fc6af7cc1591f7584ceb54d49cdf"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0200.jpg",
+   "bytes": 78046,
+   "sha256": "f8ee6a6e5f1dd56e1e1249e265d9fa8ed8b9aa6b7ba5181d36bc8908f0eee4eb"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0205.jpg",
+   "bytes": 77311,
+   "sha256": "ad4f57c21b9479900bb024311263ddf85a02b372a8812f5f55d3dc224dc18124"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0210.jpg",
+   "bytes": 77726,
+   "sha256": "8b66a2bb5dc91c88a04fd046a43c263bcbe52886c0b4e179efc27ea7e2089173"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0215.jpg",
+   "bytes": 86355,
+   "sha256": "0cf25f9f9dc4d4b4ca7a8b70891c0d5106b30443e2760a53f831665a906ac627"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0220.jpg",
+   "bytes": 85770,
+   "sha256": "f3b83801ec67cb28ec58ae2cc26b250fce7f0990ca9c78c7216d519334a1cc05"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0225.jpg",
+   "bytes": 85526,
+   "sha256": "cb72f23df85a50afc57df6cc2fcac9bfd121cd2aec5fdf19ed6b351e9c7c3219"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0230.jpg",
+   "bytes": 94640,
+   "sha256": "ddb459d96e13dfb24b7910fe46316aa52c42c7b1bddcfac3d060f09d4cbf6716"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0235.jpg",
+   "bytes": 95256,
+   "sha256": "5d714ab18eb59a6ce01f172dee146b4da3a8203e0c3fb999a325d5aa57291684"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0240.jpg",
+   "bytes": 95405,
+   "sha256": "8c390982061c1870d0b060edd05d0ccea9fc0d1231e41d59767af2e7346d6909"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0245.jpg",
+   "bytes": 91725,
+   "sha256": "4b06a1a9a2e95bcb121ff45a4d75981aefd6b3e45f2fdcac751f5a066f2e1ca1"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0250.jpg",
+   "bytes": 91705,
+   "sha256": "b26e8a407f8351416370f96a60062a30d032194796365397955d8ab24bab3b56"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0255.jpg",
+   "bytes": 92121,
+   "sha256": "5e15312d3254dc373946344b7c563cbb804357282e665f1aecd69aeae669deda"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0260.jpg",
+   "bytes": 92611,
+   "sha256": "398269dcbdcc6e556ec81c45efa16795c670d5d7119590798404b1076f3b0785"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0265.jpg",
+   "bytes": 93248,
+   "sha256": "fc219618f3032009a71f9d468dacba0489e31359f224cee0ee70a2a8affa533b"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0270.jpg",
+   "bytes": 95462,
+   "sha256": "b9858cd0dcba704edc81ff075d1e3c47ed851fa44f5b5ec5543a10dbef168df5"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0275.jpg",
+   "bytes": 97898,
+   "sha256": "13a95a41f4129afa9e292dc8e998cb7a68a9f9cb4454e9303cd56e74c0233d23"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0280.jpg",
+   "bytes": 96328,
+   "sha256": "f92466f6584a8c7c582c655439ea42295bf4b98030fca4b688e8d1d8d6fe5f51"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0285.jpg",
+   "bytes": 96412,
+   "sha256": "5843b63a5a125f977733675345fea9bd1a1a2f07aa5c956b08be16a76ebf94f0"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0290.jpg",
+   "bytes": 95141,
+   "sha256": "2d13d05c40db98b2e8cebb524e88ad3d79b9d2515004b4fcf059a7d2d8746be3"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0295.jpg",
+   "bytes": 92960,
+   "sha256": "8c2ce09ca8e40e50bf7302957d6495ea50c125d3d57c0178cd2684afcb620218"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0300.jpg",
+   "bytes": 89058,
+   "sha256": "fe494886f222aa472b2de201dca1eef9448d8265b7a4d7cb813f52c222911042"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0305.jpg",
+   "bytes": 89452,
+   "sha256": "0b4bcd22a0a1c2bd9920087d0ccadba13832eb39cca9b8df06cd59529fc51ea8"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0310.jpg",
+   "bytes": 84674,
+   "sha256": "f56fb3b3c26f38edc2ee5b43c2733ff014099f3a6e637ced8fd2ccb1c7b58f30"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0315.jpg",
+   "bytes": 82987,
+   "sha256": "f077c6f14f895332d9b396e7bf8f6f0e063b0e776efcf482237e1d0cd0226215"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0320.jpg",
+   "bytes": 69141,
+   "sha256": "9d172c083528ab16d944d4597c4d6fe9d7e047492f7c62a3784464f30f7ea363"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0325.jpg",
+   "bytes": 69079,
+   "sha256": "1226184eb33c9e352db661f6a25ddd9239c32ef9a0be41878cba6bcd18606b75"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0330.jpg",
+   "bytes": 70598,
+   "sha256": "0340521716039c2d15eb63bad59c4a1eab4cb9728fe2350e15a6e2a9c15aef91"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0335.jpg",
+   "bytes": 68701,
+   "sha256": "af50bf30351b1009a7e7be1416ff5dcf82dc0a48fde4764a7b8d60e425e59675"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0340.jpg",
+   "bytes": 67448,
+   "sha256": "652e7b0bff4605cc9ad2d908df6e17670705e58ed578d2487afc9e3d9760213f"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0345.jpg",
+   "bytes": 65665,
+   "sha256": "bbf9d7a79924586152836b8c4e0e1e27881de1ebf7a9823cfcb2c9ad059b3588"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0350.jpg",
+   "bytes": 65165,
+   "sha256": "0393f959ac394a01a1974628bba97526e0bf524a6580e6ab366bdf65b14cb197"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0355.jpg",
+   "bytes": 62596,
+   "sha256": "5862fc9e218ef926962dbabd2ccb95c4c564a606a68c17f38b7ffdf684671965"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0360.jpg",
+   "bytes": 59673,
+   "sha256": "29cf03ae6f0ba1c552f2c31701c96b78b4175695e18843fe9c032ac92f69b1b9"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0365.jpg",
+   "bytes": 60176,
+   "sha256": "0403d592b22f23b4953729d70a429d22ddb67403957de5752be489defa26c76e"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0370.jpg",
+   "bytes": 60233,
+   "sha256": "0a3d9cc3f9ca9ca13718f4a86dc9bb74b69c1e68f0c81ef52a86331bc6ad73b2"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0375.jpg",
+   "bytes": 45853,
+   "sha256": "a42d2070643ff37fca167045bd0df76ba9d87d0a5166de8bcd10a10c38d85a34"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0380.jpg",
+   "bytes": 72553,
+   "sha256": "e1cc31669903e8ea1f56b86999b4902b67fd5dcef61bcc29bd12443dde3b359b"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0385.jpg",
+   "bytes": 76796,
+   "sha256": "301f59c36b9820b11642b8ac529aa183a545b476dbe41eebd6d5c5146e860961"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0390.jpg",
+   "bytes": 88454,
+   "sha256": "5c28e58970e33501f1e864af60fc41988f5a0182a06191ca688f67b14941f0fd"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0395.jpg",
+   "bytes": 83746,
+   "sha256": "be5d1ce678febbea631cf97f38086e4f1cef5cc5c1697637a7eef60bd02f4c45"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0400.jpg",
+   "bytes": 83991,
+   "sha256": "1c67e60e72f749ad83a013d8a2bd9a226c685c8f61d902c28ae60732ffd44a92"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0405.jpg",
+   "bytes": 82758,
+   "sha256": "d6cd8f70b315244231b5b0cacbce1fd7d1644ad2f7a8e5d63d0857a91a8e4c16"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0410.jpg",
+   "bytes": 81209,
+   "sha256": "0e1a4d7fe7e78c0fe756f2430fee2557b8d4c300b5bc75a8055467eba4a75122"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0415.jpg",
+   "bytes": 42933,
+   "sha256": "1818f4f8c24c1935f254e68ad6afcf10107fa3d8d48f8c1a4cb6450d212eb929"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0420.jpg",
+   "bytes": 43529,
+   "sha256": "d155c3b2b8084e33133ea5cd4efef3d96e02d2702d50a6c781bb695f77629375"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0425.jpg",
+   "bytes": 53283,
+   "sha256": "65697e7ca71e88902ffb162ed7072da3612bc4a9932fa3ac8f6147d8996323e4"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0430.jpg",
+   "bytes": 60566,
+   "sha256": "3dcb96ef14a940681745ca8b90da749b122b451f9942ac7238686e35bca4552a"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0435.jpg",
+   "bytes": 61515,
+   "sha256": "23cb2a7c492b1279d7ef8dfb5e3f2dde57ae50fe5734cce0c4f65ed518a4c72d"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0440.jpg",
+   "bytes": 60917,
+   "sha256": "eec399425c6bb16216afe7e82a3c7096334e38818aa2749c8ba3e730118f5490"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0445.jpg",
+   "bytes": 61268,
+   "sha256": "0489e5732be26e3c488179b0e7a719f3eb5f3baf04e94014afc88a277c32c549"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0450.jpg",
+   "bytes": 62182,
+   "sha256": "824a01397dc7dc7a527cee21ac7d20c154b8ef82f633876c296d51ab719dbfac"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0455.jpg",
+   "bytes": 64629,
+   "sha256": "205144c0047e1d016e4a6f0ed53cb5957f67b93e83b4ec4405a7875cefc9de53"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0460.jpg",
+   "bytes": 67998,
+   "sha256": "f7a57242c8c8c7c750d5daecd01e89cf4e113f210c9fcc73b770ba16809adae4"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0465.jpg",
+   "bytes": 70988,
+   "sha256": "af7ac18b11ac07c645b1bd1c2c0dd910356632abe9fce46c22d21ef81f2cf54b"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0470.jpg",
+   "bytes": 71123,
+   "sha256": "f5bdf40d9dcc19ce599a27b9b42db5bb1d828543b83bf1f27b24bd39cd3f40a4"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0475.jpg",
+   "bytes": 70261,
+   "sha256": "05f2afd4e9984da63aa9ba4ce26bde36341e71b8c89fe80c75f245bd357709f3"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0480.jpg",
+   "bytes": 69472,
+   "sha256": "6d7f61df967189dcb13bd24207756c362758c5c3e472e5cfc8e90cd399fdc082"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0485.jpg",
+   "bytes": 68970,
+   "sha256": "2c4d2c54480c2b94bf5424f5400cb884216af2031d1ab62a2f14e3406af47470"
+  },
+  {
+   "path": "scene-proof/sequential-frames/f0490.jpg",
+   "bytes": 68578,
+   "sha256": "fe1348f3b8dbbf009bbe42784110073caf00b4a7009a7d8c2e7b0a8c48aa6209"
+  },
+  {
+   "path": "set-stills/kampung-detail-sacks.png",
+   "bytes": 1110793,
+   "sha256": "32503f1784bcbf1e96c6d99762b00596f71598f7ceaf133382a8846adf543697"
+  },
+  {
+   "path": "set-stills/kampung-wide.png",
+   "bytes": 1627042,
+   "sha256": "332c18183d6ed060b33c08cd749b8a393b3166b8bfa19be03e5da67a9980ed0d"
+  },
+  {
+   "path": "set-stills/office-macro-chart.png",
+   "bytes": 971340,
+   "sha256": "a20f9c4a75a178f5a759c8da44f4b194ec9879046ec8c52c4babb1b5e4f7cf96"
+  },
+  {
+   "path": "set-stills/office-medium-busari.png",
+   "bytes": 1087008,
+   "sha256": "3924d68c1260d2f4827cb120f97d4046d8c277df790d82a31ec993d5b4b7d44a"
+  },
+  {
+   "path": "set-stills/office-medium-dontol.png",
+   "bytes": 1132409,
+   "sha256": "c5b3cfcc930febcf5383d6b88cae1720d7fd9cc74b70a27ae7c79d7d5fac4a1a"
+  },
+  {
+   "path": "set-stills/office-medium-raka.png",
+   "bytes": 1660202,
+   "sha256": "da68dd4b8bd9a69ea2e89d73713f4494a0d8d99bcb7b3875bd2b8c38fd2fe9f3"
+  },
+  {
+   "path": "set-stills/office-reverse-dontol.png",
+   "bytes": 1320936,
+   "sha256": "daa441a7dd343a4c23086be96a987b12885998df37b2a949d6b75b4e1b8d0d2d"
+  },
+  {
+   "path": "set-stills/office-wide.png",
+   "bytes": 1798785,
+   "sha256": "af7c0e7472866e6a396970e2c67b4bd49f64306c97efb720b37a51a54d5d416c"
+  },
+  {
+   "path": "skill-revisions/CHANGELOG-STIKILAT.md",
+   "bytes": 11273,
+   "sha256": "8369776dccc5584104db9cc718c18efe228f1e3285072ee022a53f6245a97ca7"
+  },
+  {
+   "path": "skill-revisions/SKILL.md",
+   "bytes": 418711,
+   "sha256": "0c3a3424d00fccac4b1a606c7166ae55124139ffbd9fec9eadca8c45a3f1ce16"
+  },
+  {
+   "path": "skill-revisions/references/visual-stylekit-proof.md",
+   "bytes": 3411,
+   "sha256": "da7f0bd062bc7f2f679faad08eb1e70b7f8eeb1aebee520773981f93413ee733"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/README.md",
+   "bytes": 5429,
+   "sha256": "a4e21ec5ad757161d9438a7665b4aa9c4520892e295284f2c8da224e8b967d48"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/docs/IMPLEMENTATION-REPORT.md",
+   "bytes": 7925,
+   "sha256": "06f910cc07dd213d2a62688ed19abce2cc9190f7dd6fe3fe876fbbb6ba0d8b7a"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/docs/STYLE-MATCH-REVIEW.md",
+   "bytes": 7388,
+   "sha256": "b02afb1a88779905236fda312df8005c130053a3aa18046d5a055e9d0f2abe6a"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/package.json",
+   "bytes": 74,
+   "sha256": "d918f53f3733ebb86be2506d0c2c8d065e0a1db56c008a840877e6a004834a74"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/tools/LilitaOne.ttf",
+   "bytes": 24368,
+   "sha256": "9b35536279997b0147a6727dcfe611bd2d9b2331ffc07a18d87b4dc9c40c92e9"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/tools/package_proof.py",
+   "bytes": 16637,
+   "sha256": "d302d853420758b6e6a0540707728f4ba472945e2285a73d533e50d01b0d4efc"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/tools/render.mjs",
+   "bytes": 3231,
+   "sha256": "e4d9962d901e05adbaaaae2e6a434fea460a683584c67add9635802edbb09ee4"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/tools/sheets.mjs",
+   "bytes": 8319,
+   "sha256": "0ad7b4b8bb8f41502e68541a92309976dc5625c4c6c7478aa8be43d626f01fd6"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/cast.js",
+   "bytes": 6874,
+   "sha256": "f6da9ebf340a1828eb7eb9858abb3f1471f49eaf8bc703688bd2fa6604ad1ddc"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/index.html",
+   "bytes": 377,
+   "sha256": "d7990f3e8022c23308b9508681c167fbd02df264b546809173a942ffc66d71af"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/lib/three.module.js",
+   "bytes": 1272996,
+   "sha256": "2beed0ba0d6ef287a310dd58f25d86ca59f34dcebe20fa3d1f4b26b0f424f699"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/main.js",
+   "bytes": 51334,
+   "sha256": "164eb9724825eedd05a3c648fd5feea29de739d64de41eb418d5473d9cf79297"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/motion.js",
+   "bytes": 3826,
+   "sha256": "d895b4d0531fbd1126596e8a558801660edab305c7bfd2d0544dcb64c4e4ffcd"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/paint.js",
+   "bytes": 11477,
+   "sha256": "90b342fc03a632aa192dc98debf2bcc2d6f8e33f5d3ffc2093360c1a90d65a71"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/rick.js",
+   "bytes": 33574,
+   "sha256": "9dcd7c763cb8675d07283d19c53ff7c79063aa08a2052f490cdc384d173e334a"
+  },
+  {
+   "path": "source/fiksi-ricksclips-faithful/web/story.js",
+   "bytes": 13628,
+   "sha256": "1940abd9d3ace7906e03dfee7643af7bcd5e35ef07ed5e693d12c2a3b22b8b61"
+  },
+  {
+   "path": "style-match/MISMATCH-LOG.md",
+   "bytes": 7388,
+   "sha256": "b02afb1a88779905236fda312df8005c130053a3aa18046d5a055e9d0f2abe6a"
+  },
+  {
+   "path": "style-match/index.html",
+   "bytes": 9327,
+   "sha256": "89d420c62291969ba1f2048d439c7f5dcd8dbf2a9c4d5039bd4aa07b85d443a8"
+  }
+ ]
+}

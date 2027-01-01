@@ -66398,14 +66398,14 @@
         ],
         "prop": "label",
         "propFrom": [
-          0.322,
-          -0.026,
-          -0.112
+          0,
+          0,
+          0
         ],
         "propTo": [
-          2.5886,
-          -0.221,
-          0.6821
+          2.64,
+          -0.16,
+          0.9
         ],
         "expr": "neutral",
         "facing": 1,
@@ -66431,22 +66431,22 @@
             "who": "Dimas",
             "prop": "label",
             "off": [
-              -0.1033,
-              -0.074,
-              -0.0716
+              -0.15,
+              0.02,
+              0.04
             ],
-            "r": 0.03,
+            "r": 0.032,
             "from": 0.45
           },
           {
             "who": "Dimas",
             "prop": "label",
             "off": [
-              0.0863,
-              -0.074,
-              0.0913
+              0.15,
+              0.02,
+              0.04
             ],
-            "r": 0.03,
+            "r": 0.032,
             "from": 0.45
           }
         ],
@@ -66456,14 +66456,47 @@
         "propRotX": 1.5708,
         "propRotXSpan": [
           0.25,
-          0.5
+          0.55
         ],
         "showAfter": true,
         "showAt": 0.0,
+        "attachHand": "L",
+        "attachFrom": 0,
+        "attachUntil": 0.55,
+        "attachOff": [
+          -0.15,
+          0.06,
+          0.16
+        ],
+        "attachScale": 1.35,
         "camOff": [
           -0.2,
           0.06,
           0
+        ],
+        "handToLFrom": [
+          -2.85,
+          1.06,
+          -0.9
+        ],
+        "handToLTo": [
+          -0.2,
+          0.94,
+          -0.18
+        ],
+        "handToRFrom": [
+          -2.55,
+          1.02,
+          -0.9
+        ],
+        "handToRTo": [
+          0.02,
+          0.9,
+          -0.18
+        ],
+        "handToSpan": [
+          0.15,
+          0.55
         ],
         "stageHands": [
           {
@@ -66482,7 +66515,7 @@
           {
             "from": 11658,
             "to": 11684,
-            "dist": 2.4,
+            "dist": 2.7,
             "who": "Dimas",
             "prop": "label",
             "y": 1.15,
@@ -66495,7 +66528,7 @@
           {
             "from": 11685,
             "to": 11698,
-            "dist": 1.75,
+            "dist": 2.05,
             "who": "Dimas",
             "prop": "label",
             "y": 1.08,
@@ -66508,7 +66541,7 @@
           {
             "from": 11699,
             "to": 11720,
-            "dist": 1.75,
+            "dist": 2.05,
             "who": "Dimas",
             "prop": "label",
             "y": 1.15,
@@ -66518,47 +66551,6 @@
               0
             ]
           }
-        ],
-        "propSpan": [
-          0.0,
-          0.49383
-        ],
-        "propScale": 0.62,
-        "attachWhoB": "extra:22",
-        "attachHandB": "both",
-        "attachFromB": 0.4938,
-        "attachOffB": [
-          -0.1282,
-          -0.025,
-          0.2088
-        ],
-        "attachScaleB": 1,
-        "handToLProp": "label",
-        "handToLOff": [
-          -0.02,
-          0.0,
-          0
-        ],
-        "handToRProp": "label",
-        "handToROff": [
-          0.06,
-          0.0,
-          0
-        ],
-        "propVia": [
-          2.5364,
-          -0.221,
-          0.7427
-        ],
-        "propViaAt": 0.86,
-        "propScaleSpan": [
-          0.0,
-          0.45
-        ],
-        "propRotZ": 0.71,
-        "propRotZSpan": [
-          0.25,
-          0.5
         ]
       },
       "walk": null
@@ -66687,7 +66679,7 @@
           0,
           0.18
         ],
-        "camDist": 2.95,
+        "camDist": 1.95,
         "camWho": "Dimas",
         "camPropName": "karung-beras-warga",
         "camY": 1.12,
@@ -66760,8 +66752,7 @@
           0.1,
           0,
           0
-        ],
-        "camWho2": "extra:22"
+        ]
       },
       "walk": null
     },
@@ -66978,14 +66969,14 @@
           {
             "from": 11819,
             "to": 11848,
-            "dist": 2.9,
+            "dist": 2.2,
             "who": "Dimas",
             "who2": "Dontol",
             "prop": "buku-catatan-agen-tertutup",
             "y": 1.15,
             "off": [
-              0.3,
-              -0.06,
+              -0.2,
+              0.02,
               0
             ]
           },

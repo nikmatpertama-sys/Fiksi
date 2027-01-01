@@ -1672,41 +1672,15 @@ export const d2LabelStack = (p: THREE.Object3D, x: number, y: number, z: number)
 export const d2SingleLabel = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, rx = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.set(rx, ry, 0); grp.name = "label"; p.add(grp);
   d2Box(grp, 0.31, 0.014, 0.21, 0, 0, 0, "#fdfaf0");
-  const tex = d2Canvas(1024, 640, (g) => { // A161: 2x resolusi (dulu 512x320) untuk close-up label
-    g.fillStyle = "#fffdf4"; g.fillRect(0, 0, 1024, 640);
-    g.strokeStyle = "#7f1a13"; g.lineWidth = 10; g.strokeRect(7, 7, 1010, 626);
-    // v18e3: desain label untuk keterbacaan 640x360 tanpa zoom kamera.
-    // Dua baris mengisi area label: lebar ~96% kartu, huruf tebal, kontras
-    // tinggi, padding minimal; tinggi glyph diregangkan 1.6x (condensed).
-    const fitLine = (text: string, color: string, top: number, bottom: number) => {
-      g.save();
-      g.fillStyle = color; g.strokeStyle = color; g.lineJoin = "round";
-      g.textAlign = "center"; g.textBaseline = "alphabetic";
-      g.font = "700 200px Arial, sans-serif";
-      const m = g.measureText(text);
-      const asc = m.actualBoundingBoxAscent || 150;
-      const desc = m.actualBoundingBoxDescent || 0;
-      const glyphH = asc + desc;
-      const sx = 980 / Math.max(1, m.width);
-      const sy = Math.min(bottom - top, glyphH * sx * 1.6) / glyphH;
-      g.translate(512, (top + bottom) / 2);
-      g.scale(sx, sy);
-      g.lineWidth = 14;
-      const by = (asc - desc) / 2;
-      g.strokeText(text, 0, by); // stroke = huruf lebih tebal saat diperkecil
-      g.fillText(text, 0, by);
-      g.restore();
-    };
-    fitLine("SUKAMAJU", "#8a1711", 22, 312);
-    fitLine("AGN-SKM-02", "#141018", 328, 618);
+  const tex = d2Canvas(512, 320, (g) => {
+    g.fillStyle = "#fdfaf0"; g.fillRect(0, 0, 512, 320);
+    g.strokeStyle = "#b03a2e"; g.lineWidth = 10; g.strokeRect(12, 12, 488, 296);
+    g.fillStyle = "#b03a2e"; g.font = "700 68px sans-serif"; g.textAlign = "center"; g.fillText("SUKAMAJU", 256, 136);
+    g.fillStyle = "#2a2438"; g.font = "700 54px sans-serif"; g.fillText("AGN-SKM-02", 256, 234); // Gate3-v17: kode label kecil utuh bermargin
   });
   const face = d2Face(grp, 0.30, 0.20, tex, 0, 0.01, 0); face.rotation.x = -Math.PI / 2;
   return grp;
 };
-// Catatan A161: tekstur label single 2x (1024x640) supaya teks SUKAMAJU /
-// AGN-SKM-02 tetap tajam saat kamera director close-up ke label (2,05 m).
-// Penyebab blur utama ada di fokus DOF (world.ts updateAnim kini
-// mengembalikan titik fokus kamera director, bukan still.look jauh).
 export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "papan-tarif-ongkir"; p.add(grp);
   d2Box(grp, 1.02, 1.32, 0.06, 0, 0, -0.035, "#7a4f33", 0, rep(planksHD(), 0.55, 0.7));
@@ -1730,12 +1704,11 @@ export const d2TariffBoard = (p: THREE.Object3D, x: number, y: number, z: number
   return grp;
 };
 /** paket baju belum ditutup: kotak terbuka + baju anak terlipat di atasnya */
-export const d2ClothesPackage = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0, flapFrontRx = 0.7) => {
+export const d2ClothesPackage = (p: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
   const grp = new THREE.Group(); grp.position.set(x, y, z); grp.rotation.y = ry; grp.name = "paket-baju"; p.add(grp);
   d2Box(grp, 0.48, 0.3, 0.38, 0, 0.15, 0, "#c49a68", 0, rep(planksHD(), 0.28, 0.2));
   const flapL = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, -0.22, "#a87f52"); flapL.rotation.x = -0.7;
-  // flapFrontRx: bukaan flap depan; -0.7 = flap berdiri ke atas (cermin flap belakang), tidak menggantung menutupi muka paket
-  const flapR = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, 0.22, "#a87f52"); flapR.rotation.x = flapFrontRx;
+  const flapR = d2Box(grp, 0.42, 0.025, 0.18, 0, 0.32, 0.22, "#a87f52"); flapR.rotation.x = 0.7;
   // baju anak terlipat di atas paket: tumpukan tinggi kontras (Gate3-v5: nyaris
   // tidak terbaca) — baju biru + lapisan pink + kerah putih + lengan terlipat
   d2Box(grp, 0.42, 0.13, 0.32, 0, 0.365, 0, "#4a9ad4");

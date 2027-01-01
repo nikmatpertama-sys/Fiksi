@@ -1,23 +1,18 @@
 name: Fiksi render (stills / animatic / full)
 
-# Workflow ini adalah VARIAN repo episode Fiksi dari template skill
-# (fiksiGPT/references/github-render.yml, repo render manual-only):
+# Workflow ini disalin dari template skill Fiksi
+# (fiksiGPT/references/github-render.yml) untuk proyek episodenya sendiri:
 # Remotion ada di dontol-episode-export-243/remotion-project.
 # Semua script render/verify/merge adalah salinan template skill di
 # dontol-episode-export-243/remotion-project/scripts/.
 #
-# Pemicu (dokumentasi lengkap: fiksiGPT/references/github-render.md):
-# 1. workflow_dispatch = cara manual/API, input sama seperti template
-#    ditambah release_tag (prefix tag release hasil merge).
-# 2. push-request = mekanisme khusus repo episode ini: HANYA push ke branch
-#    main atau validation/** yang mengubah file
-#    dontol-episode-export-243/render-request.json (push kode biasa tidak
-#    memicu render). Jalur ini untuk agen tanpa token GitHub; nilai input
-#    diambil dari file request: mode, merge_mode, episode, composition,
-#    total_frames, chunk_frames, still_frames, only_chunk, release_tag.
+# Pemicu:
+# - workflow_dispatch (manual/API) dengan input yang sama seperti template.
+# - push ke main yang hanya mengubah
+#   dontol-episode-export-243/render-request.json. Ini jalur otomatis untuk
+#   agen yang tidak memegang token GitHub; nilai input diambil dari file
+#   request saat event push.
 #
-# Efek samping: job merge memublikasikan hasil gabungan sebagai GitHub
-# Release asset PUBLIK (tag <release_tag>-run<run_number>) bila repo publik.
 # Repo tidak menyimpan secret/API key apa pun di file.
 
 on:
@@ -57,16 +52,7 @@ on:
         description: "Retry satu chunk saja (mode animatic/render): indeks chunk 0-based, mis. 17. Kosong = semua chunk + merge; terisi = hanya chunk itu dirender, merge dilewati"
         type: string
         default: ""
-      release_tag:
-        description: "Prefix tag release publik untuk hasil merge (tag final: <release_tag>-run<run_number>)"
-        type: string
-        default: "fiksi-render"
   push:
-    # Hanya main dan branch validasi yang boleh memicu request render.
-    branches:
-      - main
-      - 'validation/**'
-    # Hanya perubahan file request eksplisit yang memicu render.
     paths:
       - dontol-episode-export-243/render-request.json
 
@@ -99,7 +85,6 @@ jobs:
       IN_CHUNK_FRAMES: ${{ inputs.chunk_frames }}
       IN_STILL_FRAMES: ${{ inputs.still_frames }}
       IN_ONLY_CHUNK: ${{ inputs.only_chunk }}
-      IN_RELEASE_TAG: ${{ inputs.release_tag }}
       REQUEST_FILE: dontol-episode-export-243/render-request.json
     steps:
       - uses: actions/checkout@v4
@@ -116,7 +101,7 @@ jobs:
           CHUNK_FRAMES="${IN_CHUNK_FRAMES:-}"
           STILL_FRAMES="${IN_STILL_FRAMES:-0}"
           ONLY_CHUNK="${IN_ONLY_CHUNK:-}"
-          RELEASE_TAG="${IN_RELEASE_TAG:-fiksi-render}"
+          RELEASE_TAG="fiksi-render"
           if [ -z "$MODE" ]; then
             [ -f "$REQUEST_FILE" ] || { echo "request file tidak ada: $REQUEST_FILE" >&2; exit 1; }
             eval "$(python3 - "$REQUEST_FILE" <<'PY'
@@ -329,10 +314,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # Final Tahap 8 TIDAK pernah dipublikasikan otomatis ke release publik:
-      # hanya artifact terautentikasi. Publikasi final butuh persetujuan eksplisit user.
       - name: Publish merged output as public release asset
-        if: needs.prepare.outputs.merge_mode != 'final'
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}

@@ -69,7 +69,7 @@ const fromCAS = (k: "day" | "golden", sunPos: V3): Preset => {
 export const PRESETS: Record<LightCond, Preset> = {
   day: { ...fromCAS("day", [7, 10, 7]), fogNear: 14, fogFar: 72 },
   golden: { ...fromCAS("golden", [-9, 3.5, 6]), fogNear: 16, fogFar: 84 },
-  interiorSenja: { ...fromCAS("golden", [-8, 4, 7]), shadow: true,
+  interiorSenja: { ...fromCAS("golden", [-8, 4, 7]), shadow: false,
     lit: [1.38, 0.84, 0.44], shade: [0.16, 0.17, 0.34], sat: 1.02, term: 0.1, lambert: 0.42,
     fogNear: 6, fogFar: 17 },
   interiorDay: {
@@ -80,7 +80,7 @@ export const PRESETS: Record<LightCond, Preset> = {
     sky: "#b8d0ec", fog: "#cfdce9", fogNear: 6, fogFar: 17,
     sunCol: "#eaf2ff", sunI: 2.0, sunPos: [-8, 5, 2], // key dari jendela kiri terlihat
     hemiSky: "#dcecff", hemiGround: "#b49a78", hemiI: 0.48,
-    grade: "day", blobLight: "day", shadow: true, // Rick Clips: key jendela kiri kini melepas bayangan jatuh furnitur/prop ke lantai-meja (kedalaman + kontak)
+    grade: "day", blobLight: "day", shadow: false,
     skyTop: "#3373cc", skyMid: "#6a9fe0", skyHor: "#b8d0ec", sunDisc: false,
   },
   interiorLamp: {
@@ -90,7 +90,7 @@ export const PRESETS: Record<LightCond, Preset> = {
     sideTint: [0.87, 0.84, 0.96], charGain: 0.81,
     sky: "#2a3560", fog: "#38345c", fogNear: 5, fogFar: 15,
     sunCol: "#ffd9a0", sunI: 0.9, sunPos: [3, 6, 5], hemiSky: "#7a94c4", hemiGround: "#4a3e58", hemiI: 0.36,
-    grade: "day", blobLight: "golden", shadow: true,
+    grade: "day", blobLight: "golden", shadow: false,
     skyTop: "#141e36", skyMid: "#2a3a66", skyHor: "#3a4a72", sunDisc: false,
   },
   night: {
@@ -350,7 +350,7 @@ const rapatShell = (r: G, screen: "380" | "810" | "blank") => {
   // FOREGROUND: dua kursi membelakangi kamera di sudut bawah + tanaman + lampu fg
   d2Chair(r, 2.02, 1.8, Math.PI + 0.35, "#5a6f8c");
   d2Chair(r, -2.2, 1.95, Math.PI - 0.3, "#7a2436");
-  d2Plant(r, 3.9, 1.7, 1.0).name = "tanaman-fg-kanan"; // v8 fg kanan tepi: tidak menahan kamera Dontol presentasi; S052 memindahkannya (jalur keluar tokoh)
+  d2Plant(r, 3.9, 1.7, 1.0); // v8 fg kanan tepi: tidak menahan kamera Dontol presentasi
   d2LampHang(r, -1.82, 1.7, 3.15, "#2e6b7a", false); // kap lampu fg sudut atas kiri
   d2Table(r, 4.0, 1.1, 0.2, -0.7, "#8a5f3d"); // v16 tepi barat meja bebas dua kaki Bu Sari
   d2Chair(r, -2.66, -0.62, Math.PI / 2, "#7a2436"); // v7 kursi kepala meja sejajar sumbu meja, Bu Sari duduk di atasnya menghadap meja
@@ -691,7 +691,7 @@ const setAgen = (r: G, cam: V3) => {
   const wargaBaju: CharSpec = { who: "extra:22", x: -0.42, z: -0.62, expr: "smile", facing: -1 };
   wargaBaju.handL = [-132, 400]; wargaBaju.handR = [132, 400]; // Gate3-v15: memegang paket baju di depan badan sejak antre, tangan di sisi luar paket
   const [bx5, by5, bz5] = HW(wargaBaju, [0, 400]);
-  d2ClothesPackage(r, bx5, by5 - 0.24, bz5 + 0.08, -0.06, -0.7); // A163: flap depan berdiri ke atas, tidak menutupi kartu label SUKAMAJU di muka paket
+  d2ClothesPackage(r, bx5, by5 - 0.24, bz5 + 0.08, -0.06);
   handDotAt(r, "extra:22", [bx5 - 0.27, by5 - 0.04, bz5 + 0.3]); handDotAt(r, "extra:22", [bx5 + 0.27, by5 - 0.04, bz5 + 0.3]);
   const wargaTarif: CharSpec = { who: "extra:23", x: 2.56, z: -0.3, expr: "neutral", facing: 1 }; // Gate3-v21: geser kanan 0,16 — batang jari lama melintasi huruf r "Luar kota" px981-987; kini melintasi celah kota/Rp px1014, baris utuh terbaca (5)
   wargaTarif.handL = [-150, 740]; // tangan px1021,279 di dalam muka papan, bebas kepala (pusat px1088)
@@ -1042,12 +1042,6 @@ const setMasukKantor = (r: G, cam: V3) => {
 };
 const setPresentasiSebulan = (r: G, cam: V3) => {
   rapatShell(r, "blank"); // grafik Rabu tidak boleh masih tampil sebulan kemudian
-  // S052 audit: tanaman foreground kanan berdiri tepat di antara kamera yang
-  // mengikuti tokoh keluar dan jalur Dontol/Raka/Nadia (615-617 dtk + frame
-  // akhir). Dipindah ke sudut belakang-kanan dekat rak: kedalaman tanaman
-  // tetap ada, badan/aksi/kaki tokoh keluar bebas tertutup.
-  const fgPlant = r.getObjectByName("tanaman-fg-kanan");
-  if (fgPlant) { fgPlant.position.set(2.95, 0, -3.45); fgPlant.scale.setScalar(0.9); }
   d2Pen(r, -1.92, 0.82, -0.62, 0.35, "#d92b2b", "pulpen-bu-sari", 2.4); // pulpen Bu Sari di meja depannya
   const berkasSari = d2Box(r, 0.5, 0.04, 0.36, -2.0, 0.8, -0.85, "#fdfaf0", 0.15); berkasSari.name = "berkas-busari"; // berkas besar di meja depan Bu Sari
   d2Laptop(r, -1.35, 0.78, -0.85, 0, 0.04, null, "laptop-raka");
@@ -1166,7 +1160,7 @@ const setAgenGeser = (r: G, cam: V3) => {
   owner.handL = [-132, 400]; owner.handR = [132, 400]; // tangan di sisi luar paket
   const [px, py, pz] = HW(owner, [0, 400]);
   d2ClothesPackage(r, px, py - 0.24, pz + 0.08, -0.06);
-  d2SingleLabel(r, px, py - 0.06, pz + 0.3, 0, 1.85); // v18e4: label tertempel di muka paket; skala 1.42->1.85 mengimbangi framing A163 yang lebih lebar agar teks 11879 tetap terbaca
+  d2SingleLabel(r, px, py - 0.06, pz + 0.3, 0, 1.42); // label tertempel di muka paket di tangan warga
   handDotAt(r, "extra:22", [px - 0.27, py - 0.06, pz + 0.3]); // jari menggenggam tepi luar paket
   handDotAt(r, "extra:22", [px + 0.27, py - 0.06, pz + 0.3]);
   const nadia: CharSpec = { who: "Nadia", x: 1.2, z: -0.45, expr: "smile", facing: -1 }; // Gate3-v19: kepala bebas layar laptop + warga tarif, tidak bertumpuk Dontol
@@ -1692,12 +1686,19 @@ export class World {
     const t = f / 30;
     const energy = (ENERGY.charCodeAt(Math.min(f, ENERGY.length - 1)) - 48) / 9; // 0..1 RMS VO frame ini
     const speaking = t >= seg.start && t <= seg.end && energy > 0.12;
-    // v18: kamera statis per still (framing animasi 1,14x lebih lebar dari
-    // still supaya kepala/teks tidak terpotong). Creep push-in 90 frame dan
-    // goyang sinus dihapus: keduanya zoom/pan tanpa alasan cerita.
-    const framing = (st: typeof still, _ff: number) => {
+    // Kamera CAS: creep push-in 0,15%/frame maks 60 frame (faktor kumulatif <1,20),
+    // lalu glide smootherstep 30 frame kembali. Antar framing satu lokasi
+    // (frasa/walk/hold): glide smootherstep 24 frame; cut hanya pindah lokasi.
+    const creepDist = (ff: number) => {
+      const cyc = ((ff % 90) + 90) % 90;
+      if (cyc < 60) return Math.pow(1 - 0.0015, cyc);
+      return Math.pow(1 - 0.0015, 60) + (1 - Math.pow(1 - 0.0015, 60)) * glide((cyc - 60) / 30);
+    };
+    const framing = (st: typeof still, ff: number) => {
       const look = new THREE.Vector3(...st.look);
-      const pos = look.clone().add(new THREE.Vector3(...st.cam).sub(look).multiplyScalar(1.14));
+      const pos = look.clone().add(new THREE.Vector3(...st.cam).sub(look).multiplyScalar(creepDist(ff) * 1.14)); // framing animasi lebih lebar dari still: kepala/teks tidak kepotong creep
+      pos.x += Math.sin((ff / 30) * 0.35) * 0.05;
+      pos.y += Math.sin((ff / 30) * 0.27 + 1.3) * 0.02;
       return { pos, look, fov: st.fov };
     };
     const fr = framing(still, f);
@@ -1759,7 +1760,7 @@ export class World {
     for (const m of blobs) { const b = m.userData.animBase as Base; m.position.set(b.x, b.y, b.z); m.visible = true; }
 
     // --- keadaan walk per tokoh frame ini ---
-    type WalkState = { a: WalkActor; pos: THREE.Vector3; dir: THREE.Vector3; phase: number; phaseSide: number; active: boolean; holdUntil: number; travelled: number };
+    type WalkState = { a: WalkActor; pos: THREE.Vector3; dir: THREE.Vector3; phase: number; active: boolean; holdUntil: number };
     const walkState = new Map<string, WalkState>();
     const hiddenPre = new Set<string>();
     const pathOf = (a: WalkActor) => [a.from, ...(a.via ?? []), a.to].map((p) => new THREE.Vector3(...p));
@@ -1806,7 +1807,7 @@ export class World {
         // phase anti-selip: 1 siklus = 2 langkah; side march CAS 1,6 m x scale,
         // front stroll 1,4 m x scale; phase dari jarak tempuh nyata di path.
         const cycle = (actorMesh?.userData.isSide ? 1.6 : 1.4) * sc;
-        walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, phaseSide: travelled / (1.6 * sc), active: u > 0 && u < 1, holdUntil: w.end /* posisi akhir persisten; pose dinamis sesudah tiba */, travelled });
+        walkState.set(a.who, { a, pos, dir, phase: travelled / cycle, active: u > 0 && u < 1, holdUntil: w.end /* posisi akhir persisten; pose dinamis sesudah tiba */ });
         // item pegangan ikut tokoh: delta dari posisi base aktor di scene
         // (item di tangan/tujuan tetap relatif ke tokoh; di titik from item
         // sudah terbawa), kecuali itemsFrom yang diambil di titik from.
@@ -1948,25 +1949,19 @@ export class World {
         const pTo = isSecond && mo.prop2To ? mo.prop2To : mo.propTo;
         const pFrom = isSecond && mo.prop2From ? mo.prop2From : mo.propFrom;
         if (pTo) {
-          const k = mo.propSpan ? ss(u, mo.propSpan[0], mo.propSpan[1])
-            : mo.prim === "reach" || mo.prim === "lift" ? ss(u, 0.2, 0.9)
+          const k = mo.prim === "reach" || mo.prim === "lift" ? ss(u, 0.2, 0.9)
             : mo.prim === "pocketIn" ? ss(u, 0.15, 0.85)
             : mo.prim === "pocketOut" || mo.prim === "handOver" || mo.prim === "receive" ? ss(u, 0.2, 0.85)
             : mo.attachHand && ["attach", "slide", "stack", "place", "gather", "serve"].includes(mo.prim)
               ? ss(u, mo.attachFrom ?? 0, mo.attachUntil ?? 0.92) // v11: prop bergerak hanya selama tangan menempel
             : ss(u, 0, 0.72);
           const from = pFrom ?? [0, 0, 0];
-          if (mo.propVia) {
-            const va = mo.propViaAt ?? 0.6;
-            const k1 = Math.min(1, k / Math.max(0.001, va)), k2 = Math.max(0, (k - va) / Math.max(0.001, 1 - va));
-            const a = k <= va ? from : mo.propVia, b = k <= va ? mo.propVia : pTo;
-            st.off = [lerp(a[0], b[0], k <= va ? k1 : k2), lerp(a[1], b[1], k <= va ? k1 : k2), lerp(a[2], b[2], k <= va ? k1 : k2)];
-          } else st.off = [lerp(from[0], pTo[0], k), lerp(from[1], pTo[1], k), lerp(from[2], pTo[2], k)];
+          st.off = [lerp(from[0], pTo[0], k), lerp(from[1], pTo[1], k), lerp(from[2], pTo[2], k)];
         }
-        if (mo.propRotZ) st.rotZ = mo.propRotZ * ss(u, mo.propRotZSpan?.[0] ?? 0.1, mo.propRotZSpan?.[1] ?? 0.9);
+        if (mo.propRotZ) st.rotZ = mo.propRotZ * ss(u, 0.1, 0.9);
         if (mo.propRotX) st.rotX = mo.propRotX * ss(u, mo.propRotXSpan?.[0] ?? 0.1, mo.propRotXSpan?.[1] ?? 0.9);
         if (mo.rotY && name === mo.prop) st.rotY = mo.rotY * ss(u, 0, 0.7);
-        if (mo.propScale) st.scale = lerp(1, mo.propScale, ss(u, mo.propScaleSpan?.[0] ?? 0.1, mo.propScaleSpan?.[1] ?? 0.9));
+        if (mo.propScale) st.scale = lerp(1, mo.propScale, ss(u, 0.1, 0.9));
         // v13 A127: grip mengerat -> sampul buku menekuk (menyempit sumbu-x
         // mengikuti genggaman dua tangan); prim grip hanya dipakai A127.
         if (mo.prim === "grip" && !isSwap) st.scaleX = lerp(1, 0.68, ss(u, 0.1, 0.6));
@@ -2194,7 +2189,7 @@ export class World {
       }
       for (const act of CONTRACT_ACTIONS) {
         const mo = act.motion as MotionPrim | undefined;
-        if (!mo?.attachHand && !mo?.attach2Hand && !mo?.attachWhoB) continue;
+        if (!mo?.attachHand && !mo?.attach2Hand) continue;
         if (mo.stills && !mo.stills.includes(effStill)) continue;
         const active = f >= act.start_frame && f <= act.end_frame;
         const persistUntil = mo.persistUntil ?? (SCENE_RANGE_BY_VISUAL[act.source_visual_id]?.[1] ?? act.end_frame);
@@ -2204,10 +2199,10 @@ export class World {
         const who = mo.attachWho ?? act.actor_who[0];
         if (!who) continue;
         const put = (name: string | undefined, side: "R" | "L" | "both" | undefined,
-                     off?: [number, number, number], rotZ?: number, scale?: number, whoOver?: string) => {
+                     off?: [number, number, number], rotZ?: number, scale?: number) => {
           if (!name || !side) return;
           if ((latestTouch.get(name) ?? -1) > act.start_frame) return; // disentuh aksi lebih baru
-          const hp = handWorldOf(whoOver ?? who, side);
+          const hp = handWorldOf(who, side);
           if (!hp) return;
           if (off) hp.add(new THREE.Vector3(off[0], off[1], off[2]));
           attachBy.set(name, { pos: hp, rotZ: rotZ ?? 0, scale: scale ?? 1 });
@@ -2219,9 +2214,6 @@ export class World {
         }
         if (u >= (mo.attach2From ?? mo.attachFrom ?? 0) && u <= (mo.attach2Until ?? mo.attachUntil ?? 1.01))
           put(mo.prop2, mo.attach2Hand, mo.attach2Off, mo.attach2RotZ, mo.attachScale);
-        // v18b A161: prop utama pindah ke tangan aktor lain (pemilik paket) setelah kontak
-        if (mo.attachWhoB && u >= (mo.attachFromB ?? 0) && u <= (mo.attachUntilB ?? 1.01))
-          put(mo.prop, mo.attachHandB ?? "both", mo.attachOffB, undefined, mo.attachScaleB, mo.attachWhoB);
       }
     }
     // prop bernama (descendant) + base transform
@@ -2274,17 +2266,6 @@ export class World {
         }
       }
     }
-    // v18e: close-up Dontol/Nadia (A165, V034, mulai 12088) — tidak boleh ada
-    // kartu putih mengintip di belakang bahu/lengan Nadia. Label A161 yang
-    // menempel di tangan extra:22 (persistUntil 13609) dan layar laptop-nadia
-    // (baru di-hide A164 mulai 12094) dimatikan sejak awal close-up 12088;
-    // laptop-agen-h01 (pembanding) baru tampil saat kameranya menyorot laptop
-    // itu pada 12241. Label tetap tampil di wide sebelum 12088 yang butuh.
-    if (effStill === 5) {
-      if (f >= 12088 && f <= 12120) for (const o of propsAll.get("label") ?? []) o.visible = false;
-      if (f >= 12088 && f < 12094) for (const o of propsAll.get("laptop-nadia") ?? []) o.visible = false;
-      if (f >= 12088 && f < 12241) for (const o of propsAll.get("laptop-agen-h01") ?? []) o.visible = false;
-    }
     // v14 batch2: dot tangan kontak di permukaan prop/keyboard. Prop yang
     // berpindah (label/karung/buku agen/paket/buku kecil) membawa dot-nya
     // (parenting posisi prop + offset tepi), keyboard memakai titik dunia
@@ -2336,24 +2317,6 @@ export class World {
       });
     }
 
-    // v16: roda motor berputar sesuai jarak tempuh (sebelumnya motor meluncur
-    // tanpa roda bergerak). Anak roda = torus radius 0,3 m; sudut = jarak/r.
-    {
-      const rideWs = Array.from(walkState.values()).find((s) => s.a.ride);
-      for (const o of items) {
-        if (o.name !== "motor") continue;
-        o.traverse((c) => {
-          const cm = c as THREE.Mesh;
-          const geo = cm.geometry as unknown as { parameters?: { radius?: number } } | undefined;
-          if (!cm.isMesh || geo?.parameters?.radius == null || Math.abs(geo.parameters.radius - 0.3) > 0.02) return;
-          const base = cm.userData.wheelRz0 as number | undefined;
-          if (base == null) cm.userData.wheelRz0 = cm.rotation.z;
-          const r0 = (cm.userData.wheelRz0 as number) ?? 0;
-          cm.rotation.z = r0 - (rideWs ? rideWs.travelled / 0.3 : 0);
-        });
-      }
-    }
-
     let speakerTaken = false;
     for (const m of actors) {
       const who = m.userData.who as string;
@@ -2367,36 +2330,18 @@ export class World {
       m.visible = !hidden.has(who) && !(pst?.hide);
       if (ws && (ws.active || f <= ws.holdUntil)) {
         const dirSign = ws.dir.x < -0.05 ? -1 : 1;
-        // v16 lokomosi: bob & ayun badan sinkron phase langkah (tumpuan
-        // terasa, bukan translasi kaku), lean mengikuti arah jalan; motor
-        // memakai suspensi kecil. Kartu yang menoleh dikompensasi lebarnya
-        // supaya tidak memipih jadi garis.
-        const stepPh = ws.phase * Math.PI * 2;
-        const bob = ws.a.ride ? Math.sin(t * 22) * 0.004 : Math.abs(Math.sin(stepPh)) * 0.021;
-        // v18: aktor front-view yang berjalan menyamping atau naik motor
-        // memakai gambar profil (side march/ride), bukan kartu depan diputar
-        // miring lalu dipipihkan dengan kompensasi scale.
-        const walkLayered = !!((m.userData.layers as unknown[] | undefined)?.length);
-        const sideWalk = !m.userData.isSide && walkLayered && (ws.a.ride || Math.abs(ws.dir.x) > 0.55);
-        const yawWalk = m.userData.isSide || sideWalk ? 0 : Math.max(-0.26, Math.min(0.26, ws.dir.x * 0.3));
-        m.position.set(ws.pos.x, ws.pos.y + bob, ws.pos.z);
-        m.rotation.y = b.ry + yawWalk;
-        m.rotation.z = b.rz + (ws.a.ride ? Math.sin(stepPh) * 0.01 : ws.dir.x * 0.055 + Math.sin(stepPh) * 0.022);
+        m.position.set(ws.pos.x, ws.pos.y + (ws.a.ride ? Math.sin(t * 22) * 0.004 : 0), ws.pos.z);
+        m.rotation.y = b.ry + (m.userData.isSide ? 0 : ws.dir.x * 0.3);
+        m.rotation.z = b.rz + (ws.a.ride ? 0 : ws.dir.x * 0.025);
         if (m.userData.isSide && !ws.a.ride) m.scale.x = dirSign * Math.abs(b.sx);
-        else if (sideWalk) m.scale.x = dirSign * Math.abs(b.sx);
-        else m.scale.x = b.sx * Math.min(1.08, 1 / Math.cos(Math.min(0.3, Math.abs(yawWalk))));
+        else m.scale.x = b.sx;
         const walkHand = pst?.prim === "pocketIn" ? "pocket" : ws.a.ride ? "ride" : ws.a.hand ?? "keep"; // v9 A250: memasukkan buku ke saku sambil tetap berjalan
-        const sideMode = sideWalk ? (ws.a.ride ? "ride" : "march") : undefined;
-        const texKey = sideWalk
-          ? `walkside|${sideMode}|${Math.round(ws.phaseSide * 16)}|${dirSign}|${mouthOpen ? 1 : 0}`
-          : `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${walkHand}`;
+        const texKey = `walk|${Math.round(ws.phase * 16)}|${dirSign}|${mouthOpen ? 1 : 0}|${walkHand}`;
         if (m.userData.texKey !== texKey && m.userData.walkTex) {
           m.userData.texKey = texKey;
-          const tex = sideWalk
-            ? m.userData.walkTex(ws.phaseSide, dirSign, mouthOpen, walkHand, sideMode)
-            : m.userData.walkTex(ws.phase, dirSign, mouthOpen, walkHand);
-          if (m.userData.applyTex) m.userData.applyTex(tex);
-          else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
+          const tex = m.userData.walkTex(ws.phase, dirSign, mouthOpen, walkHand);
+          (m.material as THREE.MeshLambertMaterial).map = tex;
+          if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
         }
         // bayangan kontak di bawah kaki tokoh yang berjalan
         for (const bl of blobs) {
@@ -2406,37 +2351,15 @@ export class World {
           bl.visible = m.visible;
         }
       } else {
+        m.scale.x = b.sx;
         // Tekstur pose dinamis: tangan/ekspresi/facing/mode dari primitive
         // motion aksi; mulut pembicara tetap sinkron energi VO.
         const bs = m.userData.baseSpec as { mode: string; expr: string; facing: number; headTilt: number; handL?: [number, number]; handR?: [number, number] } | undefined;
-        const q = (v: number, step: number) => Math.round(v / step) * step;
-        // v16: kedip alami per aktor (~3,4 dtk, 2-2-1 frame) supaya wajah
-        // tidak membeku terbuka sepanjang shot; kuantisasi 0 / 0,5 / 1.
-        const blinkPhase = (f + b.i * 37) % 101;
-        const blinkV = blinkPhase < 2 ? 0.5 : blinkPhase < 4 ? 1 : blinkPhase < 6 ? 0.5 : 0;
-        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((seg.idx + b.i) % 2 === 0 ? 0.05 : -0.04);
-        const yawOff = turn + (pst?.rotY ?? 0);
-        // v18: menoleh = ganti tampilan ke profil samping (bodySide). Kartu
-        // tidak diputar miring > 18 derajat, jadi tidak ada siluet gepeng lagi.
-        const layeredActor = !!((m.userData.layers as unknown[] | undefined)?.length);
-        const modeNow = pst?.mode ?? bs?.mode ?? "stand";
-        const wantProfile = layeredActor && !!m.userData.profileTex && modeNow !== "sit" && modeNow !== "crouch" && Math.abs(yawOff) > 0.38;
-        if (wantProfile) {
-          const pmode = (modeNow === "stroll" || modeNow === "march" ? "march" : "stand") as "march" | "stand";
-          const pphase = pmode === "march" ? (f / 16) % 1 : 0;
-          const pexpr = pst?.expr ?? bs?.expr ?? "neutral";
-          const texKey = `profile|${pmode}|${q(pphase, 1 / 16)}|${pexpr}|${mouthOpen ? 1 : 0}|${blinkV}`;
-          if (m.userData.texKey !== texKey) {
-            m.userData.texKey = texKey;
-            const tex = m.userData.profileTex(pmode, q(pphase, 1 / 16), pexpr, mouthOpen, 0.5, blinkV);
-            if (m.userData.applyTex) m.userData.applyTex(tex);
-            else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
-          }
-        } else if (bs && m.userData.poseTex) {
+        if (bs && m.userData.poseTex) {
+          const q = (v: number, step: number) => Math.round(v / step) * step;
           const defL: [number, number] = bs.handL ?? [-95, bs.mode === "sit" ? 345 : 360];
           const defR: [number, number] = bs.handR ?? [95, bs.mode === "sit" ? 345 : 360];
           const ov: Record<string, unknown> = { mouthOpen };
-          if (blinkV) ov.blink = blinkV;
           if (pst?.expr) ov.expr = pst.expr;
           if (pst?.facing != null) ov.facing = pst.facing;
           if (pst?.look != null) ov.look = q(pst.look, 0.25);
@@ -2451,16 +2374,16 @@ export class World {
           if (m.userData.texKey !== texKey) {
             m.userData.texKey = texKey;
             const tex = m.userData.poseTex(ov);
-            if (m.userData.applyTex) m.userData.applyTex(tex);
-            else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
+            (m.material as THREE.MeshLambertMaterial).map = tex;
+            if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
           }
         } else {
           const texKey = `mouth|${mouthOpen ? 1 : 0}`;
           if (m.userData.texKey !== texKey && m.userData.mouthTex) {
             m.userData.texKey = texKey;
             const tex = m.userData.mouthTex(mouthOpen);
-            if (m.userData.applyTex) m.userData.applyTex(tex);
-            else { (m.material as THREE.MeshLambertMaterial).map = tex; if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex; }
+            (m.material as THREE.MeshLambertMaterial).map = tex;
+            if (m.customDepthMaterial) (m.customDepthMaterial as THREE.MeshDepthMaterial).map = tex;
           }
         }
         // Pose/state aksi aktif dari action-events.json (poseByWho):
@@ -2479,55 +2402,29 @@ export class World {
         m.position.y = basePos.y + (pst?.body[1] ?? 0) + Math.abs(Math.sin(t * 2.8 + ph)) * 0.007 * amp + (speaker ? energy * 0.006 : react * 0.02);
         m.position.z = basePos.z + (pst?.body[2] ?? 0);
         m.rotation.z = b.rz + (pst?.tilt ?? 0) + Math.sin(t * 1.9 + ph) * 0.008 * amp + poseEnv * 0.008 + (speaker ? Math.sin(t * 5.2 + ph) * 0.012 * energy : react * 0.02 * Math.sin(ph));
-        if (wantProfile) {
-          m.rotation.y = b.ry + Math.max(-0.1, Math.min(0.1, turn));
-          m.scale.x = (yawOff >= 0 ? 1 : -1) * Math.abs(b.sx);
-        } else {
-          const yawClamped = Math.max(-0.32, Math.min(0.32, yawOff));
-          m.rotation.y = b.ry + yawClamped;
-          m.scale.x = b.sx * Math.min(1.06, 1 / Math.cos(Math.abs(yawClamped)));
-        }
+        const turn = speaker ? Math.sin(t * 1.4 + ph) * 0.02 : ((seg.idx + b.i) % 2 === 0 ? 0.05 : -0.04);
+        m.rotation.y = b.ry + turn + (pst?.rotY ?? 0);
         for (const bl of blobs) if (bl.userData.blobFor === who) {
           bl.visible = m.visible;
           const bb = bl.userData.animBase as Base;
           bl.position.set(bb.x + (basePos.x - b.x) + (pst?.body[0] ?? 0), bb.y, bb.z + (basePos.z - b.z) + (pst?.body[2] ?? 0));
         }
       }
-      if (m.userData.layerPose) m.userData.layerPose({ t, phase: ws ? ws.phase : 0, walk: !!(ws && ws.active), energy, speaking: speaker && speaking, ph, react });
     }
-    // ===== Kamera director per aksi (v18: hanya untuk informasi visual) =====
-    // v17 menggerakkan kamera di hampir semua 250 aksi (249 kunci) + creep
-    // zoom 90 frame, jadi kamera terus zoom/pan tanpa alasan cerita.
-    // v18: default kamera STATIS di framing still; kamera director hanya untuk
-    // aksi yang membawa informasi visual: close-up teks (prim camera),
-    // establishing lokasi, atau kontak tangan-prop (camAlt/gripDots/handTo/
-    // propTo). Aksi dialog/pose/ekspresi tetap di framing tetap.
-    let camFocus: THREE.Vector3 | null = null;
+    // ===== Kamera director per aksi (animatic v6) =====
+    // Setiap aksi membawa camDist + fokus aktor/prop dari action-events.json.
+    // Kamera tiba sebelum kontak, tahan sampai akhir aksi, glide ke aksi
+    // berikutnya satu lokasi; establishing wide hanya di awal lokasi.
+    // Jarak dipilih supaya tangan/prop/kontak/ekspresi/teks terbaca 640x360.
     {
-      type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean; off?: [number, number, number]; anchor?: THREE.Vector3 };
-      // v18e4: A163 sebelumnya memakai focus rata-rata Dontol+Dimas+buku yang
-      // ikut bergeser saat Dimas menggeser buku, ditambah off -0.55 ke kiri;
-      // hasilnya kamera pan kiri dan Dontol keluar/terpotong di tepi kanan.
-      // Anchor statis satu bidang penuh (label kiri + Dimas + Dontol/Nadia kanan)
-      // untuk seluruh A163 11819-11939: seluruh tubuh masuk dengan ruang aman,
-      // tanpa pan/geser mendadak; label tetap terbaca lewat skala 1.85.
-      const A163_FOCUS = new THREE.Vector3(0.25, 0.66, -0.95);
+      type CamKey = { start: number; end: number; dist: number; who?: string; who2?: string; prop?: string; prop2?: string; y?: number; wide?: boolean; off?: [number, number, number] };
       const keys: CamKey[] = [];
       for (const act of CONTRACT_ACTIONS) {
         const mo = act.motion as MotionPrim | undefined;
         if (!mo?.camDist) continue;
-        const infoCam = mo.prim === "camera" || mo.prim === "establishing" || !!mo.camAlt?.length || !!mo.gripDots?.length ||
-          !!mo.handToLProp || !!mo.handToRProp || !!mo.handToLTo || !!mo.handToRTo || !!mo.handToLFrom || !!mo.handToRFrom || !!mo.propTo;
-        if (!infoCam) continue;
         if (mo.camAlt?.length) {
-          // v18e4: A163 (dua segmen 11819-11848 dan 11849-11939) memakai satu
-          // kamera statis full-body agar Dontol utuh dan tidak terpotong lagi.
-          for (const seg of mo.camAlt) {
-            const a163 = act.id === "A163";
-            keys.push({ start: seg.from, end: seg.to, dist: a163 ? 3.0 : seg.dist,
-              who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off,
-              anchor: a163 ? A163_FOCUS : undefined });
-          }
+          for (const seg of mo.camAlt) keys.push({ start: seg.from, end: seg.to, dist: seg.dist,
+            who: seg.who, who2: seg.who2, prop: seg.prop, prop2: seg.prop2, y: seg.y ?? mo.camY, off: seg.off });
           continue;
         }
         keys.push({ start: mo.camFrom ?? act.start_frame, end: mo.camTo ?? act.end_frame, dist: mo.camDist,
@@ -2536,7 +2433,6 @@ export class World {
       }
       keys.sort((a, b) => a.start - b.start || a.dist - b.dist);
       const focusOf = (k: CamKey): THREE.Vector3 => {
-        if (k.anchor) return k.anchor.clone();
         if (k.wide) return new THREE.Vector3(...still.look);
         const pts: THREE.Vector3[] = [];
         if (k.who) {
@@ -2573,59 +2469,32 @@ export class World {
         else if (k.end < f) { if (!prev || k.end > prev.end || (k.end === prev.end && k.dist < prev.dist)) prev = k; }
         else if (k.start > f) { if (!next || k.start < next.start) next = k; }
       }
-      const LEAD = 18;
-      // Kamera statis (framing still) adalah default. Glide selesai TEPAT di
-      // awal kunci (v17 belum sampai di contact_frame), lalu kembali ke
-      // framing still dalam 18 frame sesudah kunci berakhir. Tidak ada
-      // push-in per aksi dan tidak ada kamera yang mengejar antar-aksi.
-      const basePos = fr.pos.clone(), baseLook = fr.look.clone();
-      const keyCam = (k: CamKey) => {
-        const focus = focusOf(k);
-        const dirV = new THREE.Vector3(...still.cam).sub(new THREE.Vector3(...still.look)).normalize();
-        dirV.y = Math.max(dirV.y, 0.22); dirV.normalize();
-        const pos = focus.clone().add(dirV.multiplyScalar(k.dist));
-        pos.y = Math.min(2.75, Math.max(0.55, pos.y));
-        pos.x = Math.min(4.55, Math.max(-4.55, pos.x));
-        pos.z = Math.min(3.35, pos.z);
-        return { pos, focus };
-      };
-      let camPos = basePos.clone(), lookAtPt = baseLook.clone();
+      const LEAD = 24;
+      let focus: THREE.Vector3, dist: number;
       if (cur) {
-        const kc = keyCam(cur);
-        // sibling camAlt berurutan (mis. A161): glide pendek dari segmen sebelumnya
+        // glide masuk dari kunci sebelumnya yang berakhir sebelum cur mulai
         const p = keys.filter((k) => k.end < cur!.start).sort((a, b) => b.end - a.end || a.dist - b.dist)[0];
-        if (p && cur.start - p.end <= 3) {
-          const u = glide((f - cur.start) / 8);
-          const kp = keyCam(p);
-          camPos = kp.pos.clone().lerp(kc.pos, u); lookAtPt = kp.focus.clone().lerp(kc.focus, u);
-        } else { camPos = kc.pos; lookAtPt = kc.focus; }
-      } else if (next && f >= next.start - LEAD) {
-        const u = glide((f - (next.start - LEAD)) / LEAD);
-        const kn = keyCam(next);
-        camPos = basePos.clone().lerp(kn.pos, u); lookAtPt = baseLook.clone().lerp(kn.focus, u);
-      } else if (prev && f <= prev.end + LEAD) {
-        const u = 1 - glide((f - prev.end) / LEAD);
-        const kp = keyCam(prev);
-        camPos = basePos.clone().lerp(kp.pos, u); lookAtPt = baseLook.clone().lerp(kp.focus, u);
-      }
-      camera.position.copy(camPos);
-      camera.lookAt(lookAtPt);
+        const glideU = p && cur.start - p.end < 400 ? glide((f - (cur.start - LEAD)) / (LEAD + 12)) : 1;
+        if (p && glideU < 1 && f >= cur.start - LEAD) {
+          focus = focusOf(p).lerp(focusOf(cur), glideU);
+          dist = p.dist + (cur.dist - p.dist) * glideU;
+        } else { focus = focusOf(cur); dist = cur.dist; }
+        dist *= 1 - 0.035 * Math.min(1, (f - cur.start) / 90); // push-in pelan CAS
+      } else if (next && prev && f >= next.start - LEAD) {
+        const u = glide((f - (next.start - LEAD)) / (LEAD + 12));
+        focus = focusOf(prev).lerp(focusOf(next), u);
+        dist = prev.dist + (next.dist - prev.dist) * u;
+      } else if (prev) { focus = focusOf(prev); dist = prev.dist; }
+      else if (next) { focus = focusOf(next); dist = next.dist; }
+      else { focus = new THREE.Vector3(...still.look); dist = 6; }
+      const dirV = new THREE.Vector3(...still.cam).sub(new THREE.Vector3(...still.look)).normalize();
+      dirV.y = Math.max(dirV.y, 0.22); dirV.normalize();
+      camera.position.copy(focus).add(dirV.multiplyScalar(dist));
+      camera.position.y = Math.min(2.75, Math.max(0.55, camera.position.y));
+      camera.position.x = Math.min(4.55, Math.max(-4.55, camera.position.x)); // kamera tidak menembus dinding saat tokoh keluar ruangan
+      camera.position.z = Math.min(3.35, camera.position.z);
+      camera.lookAt(focus);
       camera.fov = still.fov; camera.updateProjectionMatrix();
-      // Fokus DOF mengikuti titik yang benar-benar dilihat kamera frame ini.
-      camFocus = lookAtPt.clone();
-    }
-    // v18: pindah lokasi/waktu ditandai dip-hitam singkat 8 frame di cut still
-    // (tambahan dari fade naskah V007/V013 yang tetap dipertahankan).
-    if (f > 0) {
-      for (let k = -4; k <= 4; k++) {
-        const tt = f + k;
-        if (tt <= 0) continue;
-        const s1 = contractStillAt(tt), s0 = contractStillAt(tt - 1);
-        if (s1 === s0) continue;
-        const loc1 = LOC[s1] ?? STILLS[s1].scene, loc0 = LOC[s0] ?? STILLS[s0].scene;
-        if (loc1 === loc0 && STILLS[s1].scene === STILLS[s0].scene) continue;
-        fadeOpacity = Math.max(fadeOpacity, Math.max(0, 1 - Math.abs(k) / 4) * 0.9);
-      }
     }
     // Fade transisi naskah (V007/V013): quad hitam depan kamera.
     let fadeMesh = grp.userData.fadeMesh as THREE.Mesh | undefined;
@@ -2642,7 +2511,7 @@ export class World {
       fadeMesh.position.copy(camera.position).add(dirV.multiplyScalar(1.2));
       fadeMesh.lookAt(camera.position);
     }
-    return camFocus ?? target;
+    return target;
   }
 }
 export { STILLS };
