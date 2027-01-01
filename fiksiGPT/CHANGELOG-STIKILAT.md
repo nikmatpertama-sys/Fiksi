@@ -94,3 +94,13 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Menambahkan referensi `references/visual-stylekit-proof.md` (aturan inti, implementasi terbukti, keterbatasan jujur).
 - Implementasi proof: `dontol-episode-export-243/rebuild/fiksi-ricksclips-faithful/` dan bukti `dontol-episode-export-243/episode/proof-stylekit/` (self-QC, `UNVERIFIED`; verifier independen fresh belum tersedia).
 - Tidak mengubah aturan Tahap 1–9, VO, subtitle, atau naskah.
+
+## Revisi — upgrade environment 3D + integrasi 2D/3D (proof Portrait, self-QC)
+- Branch kerja `rebuild/fiksi-ricksclips-environment-upgrade` dari handoff `handoff/fiksi-ricksclips-stylekit-01da764d` (SHA `01da764d609b70c3b9f3b83b0591bcc28d1b2979`).
+- Upgrade set 3D (kantor + halaman kampung) di `web/main.js`: plafon berbalok + kipas langit-langit, jendela dengan jalan/lampu/rumah/pohon/jemuran di luar, rak paket, mesin fotokopi, troli paket (occluder 3D di depan kartu 2D), papan tugas, kerai jendela; kampung: tiang listrik + kabel, pohon kelapa, pisang, jemuran, sepeda, keranjang padi, kayu bakar, bunga, batu jalan, rumah jauh, gunung lebih halus.
+- Integrasi 2D/3D: karakter duduk memakai `pose:'sit'`, bayangan kontak + cast shadow, occlusion objek 3D di depan kartu 2D (troli paket di medium Dontol, pagar di depan anak kampung, keranjang di depan Dontol kecil), DOF dikurangi supaya latar tetap terbaca.
+- Kamera/framing: FOV kantor wide diturunkan ke 69–70° (dari 76–82°), kamera lebih dekat/rendah, karakter lebih besar; kamera ulang untuk shot Raka, chart, knock, kampung; transisi tanpa cut (pull-back lewat koridor, wipe lemari).
+- Proof Portrait baru 1080×1920, 30 fps, 495 frame di `dontol-episode-export-243/episode/proof-environment/`; status tetap self-QC `UNVERIFIED`.
+- Menambah spesifikasi dormant Portrait/Landscape (`PLANNED / DORMANT / NOT IMPLEMENTED`) di `references/visual-stylekit-proof.md`; tidak ada selector/flag pada `cf`, tidak ada render Landscape.
+- Blender/EEVEE tetap TIDAK tersedia (tidak ada executable, tidak ada modul `bpy`, tidak ada akses root/GPU) — dicatat sebagai blocker.
+- `SCRIPT.md`, `SCRIPT-BERSIH.md`, `script-lock.json`, audio/VO/subtitle, `main`, dan renderer karakter 2D (`rick.js`, `paint.js`, `motion.js`, `cast.js`) tidak diubah.

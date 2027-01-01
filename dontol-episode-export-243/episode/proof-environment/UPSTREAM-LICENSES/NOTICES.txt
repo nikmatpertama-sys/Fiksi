@@ -1,0 +1,4 @@
+three.js r160 - MIT License (vendored file web/lib/three.module.js keeps its license header)
+Lilita One font - SIL Open Font License (tools/LilitaOne.ttf, used by tools/sheets.mjs only)
+Style Kit Nbill27/StyleRicksClipskit @ 4ddfb321838d66988846536e27f7b85e99df62a2 - MIT (LICENSE file kept)
+Playwright / Chromium / @napi-rs/canvas are build tools only and are not redistributed in this ZIP.

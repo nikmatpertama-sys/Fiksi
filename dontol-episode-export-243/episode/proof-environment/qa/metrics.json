@@ -1,0 +1,19 @@
+{
+  "video": "fiksi-env-proof-16s-1080x1920.mp4",
+  "decoded_frames": 495,
+  "fps": 30,
+  "duration_s": 16.5,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "luma_mean": 0.4954,
+  "luma_p05": 0.1752,
+  "luma_p95": 0.9318,
+  "black_frames_luma_lt_0.02": 0,
+  "saturation_mean": 0.4471,
+  "frame_diff_mean": 13.7,
+  "frozen_frames_diff_lt_0.2": 0,
+  "max_frame_diff": 65.84,
+  "notes": "decoded all frames with ffmpeg; metrics on 36x64 downscaled RGB; not a substitute for human viewing"
+}

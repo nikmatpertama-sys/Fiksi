@@ -1,0 +1,12 @@
+/workspace/chats/ee059f8ecd9378d208ec6a9d/env-upgrade/dontol-episode-export-243/episode/proof-environment/scene-proof/fiksi-env-proof-16s-1080x1920.mp4 494 frames
+PASS  anything moving %               100.00   (target >= 95)
+PASS  local (non-camera) moving %     100.00   (target >= 91)
+PASS  dead frames %                     0.00   (target <= 4.5)
+PASS  longest dead stretch s            0.00   (target <= 0.7)
+PASS  avg moving area %                39.43   (target >= 30)
+PASS  composition change every s        1.37   (target <= 2.2)
+PASS  hard cuts                         1.00   (target <= 2)
+ok    camera roll frames %             76.92   (advisory >= 25)
+ok    pull-back frames %               32.59   (advisory >= 14)
+
+RESULT: PASS

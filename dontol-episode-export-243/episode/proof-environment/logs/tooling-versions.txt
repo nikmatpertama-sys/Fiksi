@@ -1,0 +1,14 @@
+Renderer: three.js r160 (vendored web/lib/three.module.js, MIT) inside the Ricks Clips Style Kit engine
+Headless browser: Chromium 161.0.8219.4 (playwright chromium-headless-shell v1260), ANGLE SwiftShader WebGL
+Blender / EEVEE: UNAVAILABLE (see blender-eevee-check.txt)
+
+v24.22.1
+ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers
+Python 3.12.3
+numpy 2.6.0 PIL 13.0.0 cv2 5.1.0
+chromium-1260
+chromium_headless_shell-1260
+ffmpeg-1013
+4
+               total        used        free      shared  buff/cache   available
+Mem:               8           0           7           0           0           7

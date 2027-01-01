@@ -30,18 +30,27 @@ Reference sheet/frame milik Ricks Clips di `reference/` **tidak** disalin ke pak
 - Transisi: kamera satu penerbangan kontinu; perpindahan kantor→kampung memakai **foreground wipe** (tepi lemari dekat lensa) yang menutup frame saat kamera berpindah set.
 - Kartu karakter = satu-satunya elemen 2D. Semua properti/FX/partikel = geometri 3D ber-ink (aturan D22b).
 
+## Upgrade environment v2 (proof Portrait 1080×1920)
+- Branch `rebuild/fiksi-ricksclips-environment-upgrade` dari handoff `01da764d609b70c3b9f3b83b0591bcc28d1b2979`. Proof baru: `dontol-episode-export-243/episode/proof-environment/` (11 still 1080×1920 + MP4 16,5 dtk 30 fps 495 frame + frame berurutan + QA). Proof v1 `episode/proof-stylekit/` dipertahankan utuh sebagai arsip.
+- `web/main.js`: set kantor & kampung diperkaya (balok plafon, kipas, panel lampu, kerai, luar jendela: jalan/lampu/rumah/pohon/jemuran, fotokopi `SIAP`, rak paket, hand truck, papan TUGAS, timbangan + kardus berlabel, rol lakban/label; kampung: tiang + kabel, kelapa, pisang, jemuran, sepeda, keranjang padi, kayu bakar, bunga, batu jalan, rumah jauh, gunung/awan diperhalus, sign `RUMAH PAK DARMA` di bawah kanopi), material kayu/beton/kaca baru, lighting matahari terarah + fill, bayangan kontak kuat.
+- Integrasi 2D/3D: coworker & Bu Sari `pose:'sit'`; occluder 3D di depan kartu (troli paket di medium Dontol, pagar di depan anak kampung, keranjang di depan Dontol kecil); DOF dikurangi; blokir aktor & meja 4,4 m ditata ulang untuk 9:16.
+- `web/story.js`: FOV wide 70°, kamera lebih dekat/rendah; macro chart utuh; kamera baru untuk Raka, Bu Sari, reverse Dontol, detail timbangan, detail karung, karakter kampung, wide kampung; transisi tanpa cut (pull-back lewat koridor, wipe lemari); `STILLS` 11 preset.
+- Status: **SELF-QC / VISUAL GATE UNVERIFIED**. Blender/EEVEE tetap **UNAVAILABLE**. Rincian: `docs/ENVIRONMENT-UPGRADE-REPORT.md`, `docs/STYLE-MATCH-REVIEW.md`.
+
 ## Cara render ulang
 ```bash
-# butuh: node >= 22, playwright + chromium (headless shell), @napi-rs/canvas, ffmpeg, python3 + numpy
+# butuh: node >= 22, playwright + chromium (headless shell), @napi-rs/canvas, ffmpeg, python3 + numpy + pillow
 node tools/sheets.mjs out/sheets
-node tools/render.mjs "$PWD/web" still  out/stills "office-wide,kampung-wide,office-macro-chart,office-medium-dontol,office-medium-raka,office-medium-busari,office-reverse-dontol,kampung-detail-sacks" 0.9 1080 1920 0
-node tools/render.mjs "$PWD/web" frames out/frames 0-494 1 0.92 540 960 1
-ffmpeg -framerate 30 -i out/frames/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 17 -movflags +faststart out/proof.mp4
-python3 tools/qa_motion.py out/proof.mp4
+node tools/render.mjs "$PWD/web" still  out/stills "office-macro-chart,office-wide,office-medium-group,office-detail-scale,office-medium-dontol,office-medium-raka,office-medium-busari,office-reverse-dontol,kampung-detail-sacks,kampung-character,kampung-wide" 0.95 1080 1920 2
+RESUME=1 node tools/render.mjs "$PWD/web" frames out/frames 0-494 1 0.9 1080 1920 0
+ffmpeg -framerate 30 -i out/frames/f%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 17 -preset slow -movflags +faststart out/proof.mp4
+python3 qa/qa_motion.py out/proof.mp4   # kit: tools/study/qa_motion.py + motion.py
 ```
-Di VM ini Chromium headless butuh pustaka sistem tambahan (diekspor lewat `LD_LIBRARY_PATH` + `FONTCONFIG_FILE` ke font DejaVu/Lilita). Di PC biasa cukup `npx playwright install chromium`.
+Di VM ini Chromium headless butuh pustaka sistem tambahan (diekspor lewat `LD_LIBRARY_PATH` + `FONTCONFIG_FILE` ke font DejaVu/Lilita). Di PC biasa cukup `npx playwright install chromium`. Render penuh 1080×1920 butuh diam-diam ±30–35 menit 1 proses di 4 vCPU SwiftShader (jangan paralel berlebihan; 4 proses justru lebih lambat).
 
 ## Batas yang diketahui
-- Proof 540×960 (bukan 1080×1920) untuk video karena render SwiftShader ±3 dtk/frame; stills 1080×1920.
-- Tanpa audio, tanpa caption bakar (VO terkunci tidak dipakai ulang di proof).
+- Proof video 1080×1920, 30 fps, 495 frame, tanpa audio & tanpa caption bakar (VO terkunci tidak dipakai ulang di proof).
+- Blender/EEVEE **tidak tersedia** di runtime ini; set tetap three.js Style Kit, bukan setara Blender penuh (kerapatan set & material masih di bawah referensi `docs/08`).
+- Tampilan samping/belakang karakter tidak ada (`rick.js` kartu depan, locked).
 - Render full episode, skill/mirror produksi penuh, dan perubahan `SCRIPT.md`/`script-lock.json` tidak dilakukan.
+- Reviewer visual independen & approval user: belum (`VISUAL GATE UNVERIFIED`).

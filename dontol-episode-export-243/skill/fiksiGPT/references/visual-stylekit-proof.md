@@ -30,3 +30,20 @@ Dipakai bila user meminta rebuild visual Fiksi memakai **Ricks Clips Style Kit**
 - Jangan ubah `main`, merge, atau buka PR tanpa perintah user.
 - Jangan pakai ElevenLabs/Gemini/TTS/image-video API berbayar.
 - Jangan salin video/audio/frame milik kanal Ricks Clips ke paket ZIP; style-match hanya mencantumkan path/commit/deskripsi referensi.
+
+## Format Portrait / Landscape — `PLANNED / DORMANT / NOT IMPLEMENTED`
+
+Status: rencana arsitektur masa depan saja. **Pemilihan format belum tersedia, belum berfungsi, belum diuji, dan belum boleh dipakai oleh user.**
+
+- Format yang kelak dapat dipilih saat menjalankan workflow `cf`:
+  - **Portrait**: 9:16, target output 1080×1920.
+  - **Landscape**: 16:9, target output 1920×1080.
+- Prinsip desain masa depan: **satu engine, satu set aset/karakter, satu sumber cerita** (`SCRIPT.md` + `script-lock.json`). Pilihan format kelak hanya menyesuaikan camera framing, blocking, safe area, komposisi, dan resolusi — bukan menggandakan engine, pipeline, scene, camera rig, atau aset.
+- Proof tugas environment (branch `rebuild/fiksi-ricksclips-environment-upgrade`) tetap **Portrait 9:16, 1080×1920**. Tidak ada proof Landscape, tidak ada selector format, dan tidak ada render multi-format pada tugas ini.
+- **Kapan boleh diaktifkan:** hanya setelah user menyatakan fondasi visual dan skill Fiksi final/disetujui. Implementasi pemilih format pada `cf`, framing/blocking adaptif, safe area, output dimensi, dan pengujian nyata untuk kedua format adalah tugas terpisah di masa depan.
+
+### Larangan ahora (sampai fitur diaktifkan)
+- Jangan menambah argumen, flag, menu, prompt interaktif, atau pilihan format pada perintah `cf`.
+- Jangan membuat UI selector atau konfigurasi aktif Portrait/Landscape.
+- Jangan membuat render Landscape, proof kedua, atau test multi-format.
+- Jangan mengklaim fitur ini tersedia, berfungsi, atau sudah diuji.
