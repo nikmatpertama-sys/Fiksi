@@ -87,3 +87,10 @@ Perubahan dibatasi pada kontrak sumber naskah dan penerjemahannya ke gerak/uruta
 - Memperbaiki script template render agar tahan output ffprobe CSV berakhiran koma (`-of csv=p=0` di ffmpeg baru): `sed 's/,$//'` pada hitung frame/FPS/audio dan `sed 's/[,x]$//'` pada dimensi di `render-animatic-chunk.sh`, `render-chunk.sh`, `verify-chunks.sh`, `merge-final.sh` (disamakan dengan script yang terbukti jalan di repo render).
 
 - Memperbaiki `compare-visual-qc.py`: metadata provenance di akar scene-lock (`baseline`, `*_sha256`, `version`, dll.) tidak lagi dihitung sebagai perubahan scene-lock yang wajib di-allowlist; perubahan non-scene lain tetap dilaporkan. Ini membuat regression-check PASS bersih untuk perubahan kode/data yang memang di-allowlist di semua episode.
+
+
+## Revisi — mode rebuild visual Ricks Clips Style Kit (proof)
+- Menambahkan mode **REBUILD VISUAL — RICKS CLIPS STYLE KIT**: pin repo `Nbill27/StyleRicksClipskit` + commit SHA + lisensi MIT, karakter 2D card dari `characters/rick.js`, dunia/props/FX 3D ber-ink, muka putih murni, proof 15–30 dtk + character sheets + set proof + style-match review + QA `qa_motion.py` + ZIP bukti.
+- Menambahkan referensi `references/visual-stylekit-proof.md` (aturan inti, implementasi terbukti, keterbatasan jujur).
+- Implementasi proof: `dontol-episode-export-243/rebuild/fiksi-ricksclips-faithful/` dan bukti `dontol-episode-export-243/episode/proof-stylekit/` (self-QC, `UNVERIFIED`; verifier independen fresh belum tersedia).
+- Tidak mengubah aturan Tahap 1–9, VO, subtitle, atau naskah.

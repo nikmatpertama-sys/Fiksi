@@ -7027,3 +7027,14 @@ films/cerita-fiksi-stikilat/
                                   lokasi QC dan bukan rumah file
                                   animasi/final/still terkunci
 ```
+
+
+## MODE REBUILD VISUAL — RICKS CLIPS STYLE KIT (blueprint langsung)
+
+Bila user meminta rebuild visual Fiksi dengan Ricks Clips Style Kit sebagai blueprint (bukan inspirasi longgar / bukan concept board):
+
+- Pin repo `https://github.com/Nbill27/StyleRicksClipskit`, catat commit SHA + lisensi MIT; pertahankan `LICENSE` + `THIRD_PARTY_NOTICES.md` kit. Baca `RULEBOOK.md`, `docs/01_STYLE_BIBLE.md`, `docs/07_RICKS_DEEP_STUDY.md`, `docs/08_SET_QUALITY_STUDY.md`, `characters/rick.js`, `engine/web/`, `tools/study/qa_motion.py` sebelum implementasi.
+- Karakter = 2D card `characters/rick.js` (LOCKED). Dunia/props/FX = 3D ber-ink. Muka putih murni (unlit). Cerita/tokoh/props/urutan dari `script/SCRIPT.md` (hash terkunci tidak berubah). Audio/VO/subtitle/master mix di luar scope.
+- Proof wajib: character sheets format kit, minimal 2 set dari SCRIPT (kantor/ruang rapat + satu lagi), scene proof 15–30 dtk satu kamera kontinu dengan aksi literal, contact sheet + mid-shot stills + sequential frames, style-match review + mismatch log, QA `qa_motion.py` angka mentah, manifest SHA-256, ZIP yang bisa diunduh user.
+- Dilarang: full episode render, ubah `main`/merge/PR tanpa perintah, TTS/API berbayar, menyalin video/audio/frame Ricks Clips ke ZIP, mengaku menonton video utama bila tidak diputar, klaim PASS tanpa verifier independen fresh (self-QC = `UNVERIFIED`).
+- Referensi lengkap: `references/visual-stylekit-proof.md`.

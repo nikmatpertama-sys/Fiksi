@@ -1,0 +1,11 @@
+FIKSI — Ricks Clips Style Kit rebuild (proof)
+Style Kit repo : https://github.com/Nbill27/StyleRicksClipskit
+Style Kit commit: 4ddfb321838d66988846536e27f7b85e99df62a2  (depth-1 clone 2026-01-01)
+License        : MIT (copyright (c) 2026 the kit contributors); LICENSE + THIRD_PARTY_NOTICES.md kept in this package.
+Fiksi repo     : https://github.com/nikmatpertama-sys/Fiksi
+Branch base    : main @ 21353d1e (local main in workspace; origin/main @ 39b47f6a)
+Work branch    : rebuild/fiksi-ricksclips-faithful-stylekit
+SCRIPT.md      : sha256 c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4 (unchanged)
+script-lock    : sha256 2b67cc594a122e9e738e75b4fa92fbbf382b65d30eb61b8973ac0b85b82ddb36 (unchanged)
+Primary video  : https://www.youtube.com/watch?v=uvpU0esVoKc — NOT VIEWED (no browser/YouTube in environment)
+Reference repo : https://github.com/zaikaman/ricksclips-style — not used as blueprint (only cross-check source named in prompt)
