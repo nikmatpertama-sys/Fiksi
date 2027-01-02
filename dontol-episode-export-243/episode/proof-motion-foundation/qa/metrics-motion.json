@@ -1,0 +1,78 @@
+{
+ "frames": 360,
+ "fps": 30,
+ "shots": [
+  "walk",
+  "yard"
+ ],
+ "cut_frame": 310,
+ "walk": {
+  "distance_m": 3.82,
+  "vmax_m_s": 0.824,
+  "v_start_m_s": 0.0,
+  "v_end_m_s": 0.0618,
+  "accel_frames": 14,
+  "decel_frames": 20,
+  "step_len_m": 0.36
+ },
+ "heading": {
+  "max_delta_per_frame_deg": 10.15,
+  "total_smooth_turn_deg": 360,
+  "max_view_change_per_frame_deg": 10.12,
+  "view_never_flips": true
+ },
+ "views": {
+  "coverage_frames": {
+   "front": 40.5,
+   "three-quarter": 77.8,
+   "profile": 76.3,
+   "three-quarter-back": 82.1,
+   "back": 83.3
+  },
+  "blend_frames": 39,
+  "longest_pure_run_frames": {
+   "front": 39,
+   "three-quarter": 63,
+   "profile": 50,
+   "three-quarter-back": 40,
+   "back": 74
+  }
+ },
+ "feet": {
+  "slideMax_m": 0,
+  "slideEvents": 0,
+  "steps_total": 31,
+  "steps_walk_phase": 13,
+  "steps_turn_phase": 17,
+  "stance_frame_samples": 442,
+  "swing_frame_samples": 278,
+  "frames_both_feet_planted_after_turn3": 47
+ },
+ "kid_contact": {
+  "frames": 25,
+  "hand_height_m_min": 0.603,
+  "hand_height_m_max": 0.646,
+  "pat_travel_m": 0.0428,
+  "surface_radius_ratio_min": 1.0,
+  "surface_radius_ratio_max": 1.0,
+  "hand_target_present_all": true
+ },
+ "pd_contact": {
+  "frames": 31,
+  "hand_height_m_min": 0.656,
+  "hand_height_m_max": 0.703,
+  "pat_travel_m": 0.0472,
+  "surface_radius_ratio_min": 1.0,
+  "surface_radius_ratio_max": 1.0,
+  "hand_target_present_all": true
+ },
+ "camera": {
+  "max_speed_m_s": 5.216,
+  "mean_speed_m_s": 0.44,
+  "fov_range": "33-50 (walk), 34-35 (yard)"
+ },
+ "scale": {
+  "kid_scale_constant": 0.95,
+  "pd_scale_constant": 1.0
+ }
+}

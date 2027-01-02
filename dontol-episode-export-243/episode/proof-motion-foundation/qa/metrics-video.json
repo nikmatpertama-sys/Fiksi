@@ -1,0 +1,19 @@
+{
+ "decoded_frames": 360,
+ "fps": 30,
+ "duration_s": 12.0,
+ "resolution": [
+  1080,
+  1920
+ ],
+ "luma_mean": 0.3224,
+ "luma_p05": 0.2592,
+ "luma_p95": 0.375,
+ "black_frames_luma_lt_0.02": 0,
+ "saturation_mean": 0.301,
+ "frame_diff_mean": 3.53,
+ "frozen_frames_diff_lt_0.2": 0,
+ "max_frame_diff": 44.95,
+ "frame_diff_at_cut_310": 44.95,
+ "notes": "decoded all frames with ffmpeg; metrics on 36x64 downscaled RGB; same recipe as episode/proof-environment/qa/metrics.json"
+}

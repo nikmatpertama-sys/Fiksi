@@ -1,0 +1,7 @@
+Repository: https://github.com/nikmatpertama-sys/Fiksi
+Branch:     rebuild/fiksi-threejs-motion-foundation-20270102
+Base SHA:   32edcebe81fde6bc6f111f0efae03077ce627eef (one-parent base, verified)
+Commit SHA: see `git log -1` on the branch / the final chat report (this file predates the commit that adds it)
+Remote:     pushed branch only (no force-push, main untouched, no merge, no PR)
+Proof:      dontol-episode-export-243/episode/proof-motion-foundation/scene-proof/fiksi-motion-proof-12s-1080x1920.mp4
+Status:     COMPLETED (proof, not full episode) — SELF-QC / UNVERIFIED

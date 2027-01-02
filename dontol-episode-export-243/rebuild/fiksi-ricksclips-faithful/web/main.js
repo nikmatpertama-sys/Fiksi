@@ -4,7 +4,8 @@
 // Rewritten for FIKSI: office meeting room set + kampung yard set, story.js shot plan, rick.js cast cards.
 import * as THREE from './lib/three.module.js';
 import * as P from './paint.js';
-import { SHOTS, TOTAL, shotAt, camAt, dofAt, lightFor, actorsAt, fxAt, worldAt, STILLS } from './story.js';
+import { SHOTS, TOTAL, FPS, shotAt, camAt, dofAt, lightFor, actorsAt, fxAt, STILLS, STILL_LIGHTS, SACKS, SACK_H, SACK_TIE_Y, SACK_TOP_Y, sackRadius, KID_WALKER, T as TIMELINE } from './story.js';
+import { drawCharView, MULTIVIEW, K_UNIT, viewName } from './views.js';
 
 const qs = new URLSearchParams(location.search);
 const W = +qs.get('w') || 1080, H = +qs.get('h') || 1920, MSAA = qs.has('msaa') ? +qs.get('msaa') : 4;
@@ -26,6 +27,8 @@ const texM = (c, rx_ = 1, ry_ = 1, color = '#ffffff') => toon({ map: P.tex(c, rx
 const cv2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 const signTex = (c, rep = false) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = rep ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; return t; };
 const flatMat = (c) => new THREE.MeshBasicMaterial({ map: signTex(c), toneMapped: false });
+// kraft cardboard texture for parcels (fluted kraft tone + carton border), replaces the wood-grain box look
+const cardTex = (() => { const [c, g] = cv2(256, 256); g.fillStyle = '#c79a62'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 256; i += 8) { g.fillStyle = i % 16 ? 'rgba(150,108,60,.10)' : 'rgba(230,200,150,.10)'; g.fillRect(0, i, 256, 2); } g.strokeStyle = 'rgba(120,84,44,.35)'; g.lineWidth = 3; g.strokeRect(6, 6, 244, 244); return c; })();
 const M = {
   plank: texM(P.planks(1), 3, 4), tableTop: texM(P.planks(5), 3, 1.2), beam: texM(P.beam(2, [30, 38, 34]), 1, 1), wood: toon({ color: '#7a5434' }),
   wall: texM(P.plaster(8, 42), 1, 1), wallV: toon({ color: '#e9d7b4' }), ceiling: toon({ color: '#f5f0e4' }), trim: toon({ color: '#f4ecda' }),
@@ -36,7 +39,7 @@ const M = {
   screen: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
   lamp: new THREE.MeshBasicMaterial({ color: '#fff6d8', toneMapped: false }), shade: toon({ color: '#2f7668' }),
   red: toon({ color: '#c0392b' }), teal: toon({ color: '#2f8f74' }), mustard: toon({ color: '#e0a020' }), blue: toon({ color: '#3f6fa8' }), violet: toon({ color: '#7a5aa0' }),
-  cardboard: texM(P.beam(11, [32, 44, 52]), 1, 1), burlap: texM(P.beam(13, [36, 38, 62]), 1, 1), white: toon({ color: '#f4f1ea' }),
+  cardboard: toon({ map: signTex(cardTex, true), color: '#ffffff' }), burlap: texM(P.beam(13, [36, 38, 62]), 1, 1), white: toon({ color: '#f4f1ea' }),
 };
 
 // ---------- ink / normal-depth contract (kit) ----------
@@ -328,21 +331,82 @@ AH(tbox(7.8, 0.06, 2.2, 1.6), M.plank, 0, 0.05, 3.5, { cast: false }); // teras 
   const pc = add(cyl(0.014, 0.014, 0.26, 8), M.mustard, -0.16, 0.545, 0.12, t, { cast: false }); pc.rotation.z = Math.PI / 2; pc.rotation.y = 0.4; }
 // sign "RUMAH PAK DARMA" above the door
 { const [c, g] = cv2(768, 168); g.fillStyle = '#7a5434'; g.fillRect(0, 0, 768, 168); g.strokeStyle = '#3b2a1c'; g.lineWidth = 14; g.strokeRect(7, 7, 754, 154); g.fillStyle = '#f6e6c4'; g.font = 'bold 74px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.fillText('RUMAH PAK DARMA', 384, 112); const p = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.74), new THREE.MeshBasicMaterial({ map: signTex(c), toneMapped: false })); p.position.set(VX, 3.15, -6.72); kampung.add(p); }
-// rice sacks (karung padi) lined up — hero props
-const SACK_X = [57.45, 58.4, 59.35, 60.3, 61.25, 62.2];
+// rice sacks (karung padi) — bulge/fold geometry + labels built below from story.js SACKS
+/* LEGACY-SACKS
 const sackTex = (() => { const [c, g] = cv2(256, 256); g.fillStyle = '#d9bd82'; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(150,120,70,.55)'; g.lineWidth = 2; for (let i = 0; i < 32; i++) { g.beginPath(); g.moveTo(i * 8, 0); g.lineTo(i * 8, 256); g.stroke(); g.beginPath(); g.moveTo(0, i * 8); g.lineTo(256, i * 8); g.stroke(); } g.strokeStyle = '#a8834a'; g.lineWidth = 5; g.setLineDash([10, 6]); g.beginPath(); g.moveTo(0, 120); g.lineTo(256, 120); g.stroke(); g.setLineDash([]); g.fillStyle = '#2e211d'; g.font = 'bold 46px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.fillText('PADI', 128, 80); g.fillStyle = '#c0392b'; g.font = 'bold 26px "DejaVu Sans", sans-serif'; g.fillText('SUKAMAJU', 128, 176); return c; })();
-M.sack = toon({ map: signTex(sackTex, true) });
-SACK_X.forEach((x, i) => {
-  const g = new THREE.Group(); g.position.set(x, 0, -3.35 + (i % 2 ? 0.06 : -0.04)); g.rotation.y = (i % 3 - 1) * 0.16; kampung.add(g);
-  const b = add(tbox(0.74, 0.92, 0.62, 0.72), M.sack, 0, 0.46, 0, g); b.scale.set(1, 1, 1);
-  add(cyl(0.1, 0.24, 0.24, 10), M.sack, 0, 1.0, 0, g); add(cyl(0.12, 0.12, 0.05, 10), toon({ color: '#8a5a34' }), 0, 0.95, 0, g, { cast: false });
-  add(box(0.76, 0.04, 0.64), toon({ color: '#8a5a34' }), 0, 0.12, 0, g, { cast: false });
+LEGACY-SACKS */
+const sackClothTex = (() => {
+  const [c, g] = cv2(512, 512);
+  g.fillStyle = '#d9bd82'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 512; i += 4) { g.fillStyle = i % 8 ? 'rgba(160,128,74,.20)' : 'rgba(255,240,200,.14)'; g.fillRect(i, 0, 2, 512); g.fillRect(0, i, 512, 2); }
+  const fold = (x0, y0, x1, y1, w, a) => { g.strokeStyle = `rgba(120,90,46,${a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2 + 14, (y0 + y1) / 2, x1, y1); g.stroke(); };
+  fold(20, 300, 150, 420, 12, 0.22); fold(180, 330, 320, 470, 14, 0.2); fold(360, 280, 470, 430, 10, 0.2);
+  fold(60, 110, 110, 250, 8, 0.16); fold(380, 100, 470, 240, 9, 0.16);
+  g.strokeStyle = '#a8834a'; g.lineWidth = 5; g.setLineDash([10, 6]); g.beginPath(); g.moveTo(0, 462); g.lineTo(512, 462); g.stroke(); g.setLineDash([]);
+  return c;
+})();
+const sackLabelTex = (() => {
+  const [c, g] = cv2(512, 512); g.clearRect(0, 0, 512, 512);
+  g.fillStyle = 'rgba(246,232,200,.95)'; g.fillRect(146, 130, 220, 150);
+  g.strokeStyle = '#7a5434'; g.lineWidth = 7; g.strokeRect(146, 130, 220, 150);
+  g.fillStyle = '#2e211d'; g.font = 'bold 74px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.fillText('PADI', 256, 212);
+  g.fillStyle = '#c0392b'; g.font = 'bold 36px "DejaVu Sans", sans-serif'; g.fillText('SUKAMAJU', 256, 262);
+  return c;
+})();
+M.sack = toon({ map: signTex(sackClothTex, true) });
+const sackRope = toon({ color: '#6f4a2a' });
+const sackLabelMat = new THREE.MeshBasicMaterial({ map: signTex(sackLabelTex), transparent: true, toneMapped: false, depthWrite: false });
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+SACKS.forEach((S, i) => {
+  const g = new THREE.Group(); g.position.set(S.x, 0, S.z); g.rotation.y = S.ry; kampung.add(g);
+  const pts = []; const NH = 22;
+  for (let k = 0; k <= NH; k++) { const t = k / NH; pts.push(new THREE.Vector2(sackRadius(t) * (1 + 0.035 * Math.cos(t * 13)), t * SACK_H)); }
+  pts.push(new THREE.Vector2(sackRadius(1) * 0.82, SACK_H + 0.05));
+  const geo = new THREE.LatheGeometry(pts, 36);
+  const pos = geo.attributes.position;
+  for (let k = 0; k < pos.count; k++) {
+    const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k);
+    const t = clamp01(y / SACK_H), ang = Math.atan2(x, z);
+    const fold = 1 + 0.045 * Math.sin(ang * 5 + t * 7 + i) * Math.sin(Math.PI * clamp01(t * 1.1)) + 0.02 * Math.sin(ang * 9 - t * 4);
+    pos.setXYZ(k, x * fold * 1.08, y, z * fold * 0.88);
+  }
+  geo.computeVertexNormals();
+  add(geo, M.sack, 0, 0, 0, g);
+  const neckPts = [new THREE.Vector2(sackRadius(1) * 0.95, SACK_H), new THREE.Vector2(0.20, SACK_H + 0.07), new THREE.Vector2(0.115, SACK_TIE_Y), new THREE.Vector2(0.13, SACK_TIE_Y + 0.05), new THREE.Vector2(0.215, SACK_TOP_Y), new THREE.Vector2(0.15, SACK_TOP_Y + 0.02)];
+  add(new THREE.LatheGeometry(neckPts, 22), M.sack, 0, 0, 0, g);
+  const rope = add(new THREE.TorusGeometry(0.125, 0.022, 8, 20), sackRope, 0, SACK_TIE_Y, 0, g, { cast: false }); rope.rotation.x = Math.PI / 2;
+  const lb = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), sackLabelMat); lb.position.set(0, 0.50, 0.368); g.add(lb);
 });
+// woven rice baskets (keranjang padi): tapered weave body, bamboo hoops + stakes, rim, handles, grain mound
+const weaveTex = (() => {
+  const [c, g] = cv2(256, 256); g.fillStyle = '#c99a5a'; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 16) for (let x = 0; x < 256; x += 32) {
+    const off = ((y / 16) % 2) * 16, px = (x + off) % 256;
+    g.fillStyle = ((x / 32) % 2) ? '#b07a3c' : '#dcb271'; g.fillRect(px, y, 28, 14);
+    g.fillStyle = 'rgba(60,35,15,.35)'; g.fillRect(px, y + 13, 28, 2);
+  }
+  return c;
+})();
+M.weave = toon({ map: signTex(weaveTex, true) }); M.bamboo = toon({ color: '#b98a4e' });
+const basket = (x, z, ry = 0, sc = 1) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(sc); kampung.add(g);
+  const prof = [[0.26, 0.0], [0.30, 0.10], [0.335, 0.26], [0.36, 0.44]].map(([r, y]) => new THREE.Vector2(r, y));
+  add(new THREE.LatheGeometry(prof, 22), new THREE.MeshToonMaterial({ gradientMap: grad, map: signTex(weaveTex, true), side: THREE.DoubleSide }), 0, 0, 0, g);
+  add(cyl(0.26, 0.26, 0.02, 22), M.wood, 0, 0.012, 0, g);
+  add(new THREE.TorusGeometry(0.365, 0.028, 8, 26), M.bamboo, 0, 0.44, 0, g).rotation.x = Math.PI / 2;
+  for (const y of [0.13, 0.27]) { const r = 0.30 + (y - 0.10) * 0.17; add(new THREE.TorusGeometry(r + 0.012, 0.016, 6, 24), M.bamboo, 0, y, 0, g, { cast: false }).rotation.x = Math.PI / 2; }
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; const st = add(box(0.024, 0.47, 0.024), M.bamboo, Math.sin(a) * 0.345, 0.235, Math.cos(a) * 0.345, g, { cast: false }); st.rotation.z = -Math.sin(a) * 0.12; st.rotation.x = Math.cos(a) * 0.12; }
+  for (const s of [-1, 1]) { const h = add(new THREE.TorusGeometry(0.085, 0.014, 6, 14, Math.PI), M.bamboo, s * 0.355, 0.42, 0, g, { cast: false }); h.rotation.y = Math.PI / 2; h.rotation.z = s * -0.35; }
+  const gr = add(new THREE.SphereGeometry(0.29, 16, 10), toon({ color: '#e8d08a' }), 0, 0.43, 0, g); gr.scale.set(1.06, 0.34, 1.06);
+  return g;
+};
+basket(58.30, 0.55, 0.4, 0.95); basket(60.55, -1.75, 0.35, 1.0); basket(62.85, -2.30, -0.3, 0.95);
 // picket fence (children watch from behind it) + "AGEN SUKAMAJU" board
 for (let x = 54.8; x <= 65.4; x += 0.24) { if (x > 58.9 && x < 59.6) continue; AK(box(0.1, 1.05 + 0.04 * Math.sin(x * 7), 0.06), M.white, x, 0.53, 2.45); }
-for (const y of [0.36, 0.82]) { AK(box(5.0, 0.09, 0.08), M.wood, 56.9, y, 2.42); AK(box(5.9, 0.09, 0.08), M.wood, 62.3, y, 2.42); }
-for (const x of [59.15, 59.4]) AK(tbox(0.16, 1.45, 0.16, 1), M.wood, x, 0.72, 2.4);
-{ const [c, g] = cv2(640, 220); g.fillStyle = '#2f8f74'; g.fillRect(0, 0, 640, 220); g.strokeStyle = '#1c5a4a'; g.lineWidth = 12; g.strokeRect(8, 8, 624, 204); g.fillStyle = '#fff6e0'; g.font = 'bold 66px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.fillText('AGEN', 320, 90); g.fillText('SUKAMAJU', 320, 176); const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.82), new THREE.MeshBasicMaterial({ map: signTex(c), toneMapped: false })); p.position.set(62.3, 1.0, 2.36); kampung.add(p); }
+for (const y of [0.36, 0.82]) { AK(box(4.0, 0.09, 0.08), M.wood, 56.82, y, 2.42); AK(box(5.5, 0.09, 0.08), M.wood, 62.43, y, 2.42); }
+// gate posts at the edges of the 0.7 m opening (x 58.9..59.6); the camera enters the yard through this gate
+for (const x of [58.82, 59.68]) AK(tbox(0.16, 1.20, 0.16, 1), M.wood, x, 0.60, 2.42);
+{ const [c, g] = cv2(640, 220); g.fillStyle = '#2f8f74'; g.fillRect(0, 0, 640, 220); g.strokeStyle = '#1c5a4a'; g.lineWidth = 12; g.strokeRect(8, 8, 624, 204); g.fillStyle = '#fff6e0'; g.font = 'bold 66px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.fillText('AGEN', 320, 90); g.fillText('SUKAMAJU', 320, 176); const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.82), new THREE.MeshBasicMaterial({ map: signTex(c), toneMapped: false })); p.position.set(56.35, 1.0, 2.36); kampung.add(p); }
 // trees, banana plants, shrubs
 const tree = (x, z, h = 4.2, s = 1) => { const g = new THREE.Group(); g.position.set(x, 0, z); kampung.add(g); add(cyl(0.18, 0.28, h * 0.55, 10), M.trunk, 0, h * 0.275, 0, g, { cast: true }); add(new THREE.SphereGeometry(h * 0.34, 12, 10), M.leaf, 0, h * 0.72, 0, g).scale.set(1.15, 0.9, 1.15); add(new THREE.SphereGeometry(h * 0.24, 10, 8), M.leaf2, h * 0.18, h * 0.6, 0.1, g); add(new THREE.SphereGeometry(h * 0.2, 10, 8), M.leaf, -h * 0.2, h * 0.64, -0.05, g); return g; };
 tree(53.6, -2.2, 5.2); tree(66.6, -3.8, 4.6); tree(54.4, 2.8, 4.2); tree(67.2, 2.2, 3.8); tree(52.0, -7.5, 5.6);
@@ -366,7 +430,7 @@ const hen = (x, z, col, seed) => { const g = new THREE.Group(); g.position.set(x
   add(new THREE.ConeGeometry(0.14, 0.3, 8), bodyM, -0.3, 0.46, 0, g).rotation.z = 0.9;
   for (const s of [-1, 1]) add(cyl(0.022, 0.022, 0.2, 6), M.mustard, 0, 0.1, s * 0.08, g);
   g.userData = { x, z, seed, bodyM }; chickens.push(g); return g; };
-hen(58.5, 0.1, '#f4f1ea', 1); hen(60.9, 0.4, '#c98a4a', 2); hen(61.7, -1.2, '#f4f1ea', 3); hen(57.7, 1.3, '#b86a3a', 4);
+hen(55.7, -1.7, '#f4f1ea', 1); hen(63.4, -1.8, '#c98a4a', 2); hen(63.7, -0.5, '#f4f1ea', 3); hen(55.5, 0.4, '#b86a3a', 4);
 // clouds near kampung
 for (const c of clouds) { c.position.x += VX; c.position.z -= 10; c.position.y = 24 + (c.position.y % 22); c.userData.baseX = c.position.x; }
 
@@ -398,13 +462,30 @@ const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 const drawActors = (items, cam) => {
   cards.forEach((c) => { c.mesh.visible = c.blob.visible = false; });
   items.forEach((a, i) => {
-    const c = getCard(i); c.draw(a.key, a.draw);
-    c.mesh.visible = true; c.mesh.position.set(a.x, a.y, a.z);
+    const c = getCard(i); c.mesh.visible = true; c.mesh.position.set(a.x, a.y, a.z);
     const s = a.s || 1; c.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
-    c.mesh.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z) + (a.yaw || 0), a.roll || 0);
+    const yaw = Math.atan2(cam.position.x - a.x, cam.position.z - a.z);
+    c.mesh.rotation.set(0, yaw + (a.yaw || 0), a.roll || 0);
     c.mat.color.set(a.tint || '#ffffff'); c.mat.opacity = a.alpha ?? 1;
     c.mesh.castShadow = a.shadow !== false; c.mesh.renderOrder = a.order || 2;
     if (a.blob !== false) { c.blob.visible = true; c.blob.position.set(a.x, (a.ground ?? 0) + 0.025, a.z); c.blob.scale.set(0.95 * s, 0.62 * s, 1); }
+    if (a.views && MULTIVIEW.includes(a.who)) {
+      // multi-direction 2D cut-out: blended views by heading relative to camera; hand locked to a world contact point
+      const o = { ...a.o };
+      let handLocal = null;
+      if (a.handWorld) {
+        const rx = Math.cos(yaw), rz = -Math.sin(yaw), U = K_UNIT * s, sgn = a.delta < 0 ? -1 : 1;
+        const dxm = (a.handWorld[0] - a.x) * rx + (a.handWorld[2] - a.z) * rz, dym = a.handWorld[1] - a.y;
+        handLocal = [sgn * dxm / U, -dym / U];
+        o.handR = handLocal;
+      }
+      const gq = o.gait || { L: { dx: 0, lift: 0 }, R: { dx: 0, lift: 0 } };
+      const r1 = (v) => Math.round(v * 10) / 10;
+      const key = ['v', a.who, a.delta.toFixed(2), o.expr, r1(o.look * 10), o.blink ? 1 : 0, r1(gq.L.dx), r1(gq.L.lift), r1(gq.R.dx), r1(gq.R.lift), r1(o.bob || 0), r1(o.lean || 0), r1(o.headTilt || 0), r1(o.headDx || 0), r1((o.swing || [0, 0])[0]), r1((o.swing || [0, 0])[1]), handLocal ? handLocal.map((v) => Math.round(v)).join(',') : '-'].join('|');
+      c.draw(key, (g) => drawCharView(g, a.who, a.delta, o));
+    } else {
+      c.draw(a.key, a.draw);
+    }
   });
 };
 
@@ -529,19 +610,20 @@ const swapForNd = (on) => {
 
 let CAM_OVERRIDE = null;
 window.renderFrame = (f) => {
-  const S = shotAt(f), L = lightFor(S, f), C = CAM_OVERRIDE || camAt(f);
+  const S = shotAt(f), C = CAM_OVERRIDE || camAt(f);
+  const L = (STILL_ID && STILL_LIGHTS[STILL_ID]) ? { ...STILL_LIGHTS[STILL_ID] } : lightFor(S, f);
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  const Wst = worldAt(f); worldState(Wst, f);
+  const Wst = { wipe: -1, glow: 0 }; worldState(Wst, f);
   placeSun(L, new THREE.Vector3(...C.look));
   sky.position.copy(camera.position);
-  drawActors([...actorsAt(f), ...fxAt(f)], camera);
+  drawActors([...actorsAt(f, C.pos), ...fxAt(f)], camera);
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   const fog = scene.fog; scene.fog = null; const sm = renderer.shadowMap.enabled; renderer.shadowMap.enabled = false; renderer.shadowMap.autoUpdate = false;
   swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); swapForNd(false);
   scene.fog = fog; renderer.shadowMap.enabled = sm; renderer.shadowMap.autoUpdate = true;
-  const D = dofAt(f);
+  const D = dofAt(f); if (STILL_ID && STILL_ID.startsWith('env-office')) { D.cinf = 0; D.focus = 4; }
   inkU.px.value = 2.6; inkU.flash.value = 0;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf; dofU.near.value = D.near ?? 1;
@@ -549,7 +631,22 @@ window.renderFrame = (f) => {
   if (Wst.wipe >= 0) { renderer.autoClear = false; renderer.clearDepth(); renderer.render(wipeScene, fsCam); renderer.autoClear = true; }
   return true;
 };
-window.renderStill = (id) => { const s = STILLS[id]; if (!s) throw new Error('no still ' + id); CAM_OVERRIDE = s.cam; window.renderFrame(s.f); CAM_OVERRIDE = null; return true; };
+let STILL_ID = null;
+window.renderStill = (id) => { const s = STILLS[id]; if (!s) throw new Error('no still ' + id); STILL_ID = id; CAM_OVERRIDE = s.cam || null; window.renderFrame(s.f); CAM_OVERRIDE = null; STILL_ID = null; return true; };
 window.STILL_IDS = Object.keys(STILLS);
 window.TOTAL = TOTAL;
+// ---------- QC trace (no rendering): planted feet, hand contact targets, 2D view shown ----------
+window.qcTrace = () => {
+  const rows = [];
+  for (let f = 0; f < TOTAL; f++) {
+    const C = camAt(f), items = actorsAt(f, C.pos);
+    const kid = items.find((a) => a.who === 'dontolkecil'), pd = items.find((a) => a.who === 'pakdarma');
+    const w = KID_WALKER.frames[f];
+    rows.push({ f, shot: shotAt(f).id, cam: C.pos,
+      kid: { x: kid.x, z: kid.z, heading: kid.heading, delta: kid.delta, view: viewName(kid.delta), scale: kid.s, cardZ: kid.z, gait: kid.o.gait, bob: kid.o.bob, drive: w.drive,
+        handTarget: kid.handWorld, handInContact: f >= TIMELINE.CONTACT0 && f <= TIMELINE.CONTACT1 },
+      pd: { x: pd.x, z: pd.z, delta: pd.delta, view: viewName(pd.delta), handTarget: pd.handWorld, handInContact: f >= TIMELINE.PD_CONTACT0 && f <= TIMELINE.PD_CONTACT1 } });
+  }
+  return { rows, stats: KID_WALKER.stats, total: TOTAL, fps: FPS, stepLen: 0.36, sackH: SACK_H, sK: 0.95 };
+};
 window.ready = true;

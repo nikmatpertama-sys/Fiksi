@@ -1,0 +1,16 @@
+# FIKSI — locked files (SHA-256 before = after, compared with base 32edcebe81fde6bc6f111f0efae03077ce627eef)
+# path is relative to repo root. Verified on 2027-01-02 in the worktree of branch rebuild/fiksi-threejs-motion-foundation-20270102.
+
+# Script files (sha256 identik dengan nilai terkunci di prompt)
+c5c31e9303d457eab8540d892bd17c978548661ad80cd8b76218826df9afbec4  dontol-episode-export-243/script/SCRIPT.md
+5d0c6f684baef233bf3b03ac09f3d98911101101e7e41ca16b3c3bfad356a2de  dontol-episode-export-243/script/SCRIPT-BERSIH.md
+2b67cc594a122e9e738e75b4fa92fbbf382b65d30eb61b8973ac0b85b82ddb36  dontol-episode-export-243/script/script-lock.json
+
+# Locked 2D character renderer files (sha256 identik dengan base 32edcebe; diff kosong)
+9dcd7c763cb8675d07283d19c53ff7c79063aa08a2052f490cdc384d173e334a  dontol-episode-export-243/rebuild/fiksi-ricksclips-faithful/web/rick.js
+f6da9ebf340a1828eb7eb9858abb3f1471f49eaf8bc703688bd2fa6604ad1ddc  dontol-episode-export-243/rebuild/fiksi-ricksclips-faithful/web/cast.js
+90b342fc03a632aa192dc98debf2bcc2d6f8e33f5d3ffc2093360c1a90d65a71  dontol-episode-export-243/rebuild/fiksi-ricksclips-faithful/web/paint.js
+d895b4d0531fbd1126596e8a558801660edab305c7bfd2d0544dcb64c4e4ffcd  dontol-episode-export-243/rebuild/fiksi-ricksclips-faithful/web/motion.js
+
+# Not touched: audio, VO, subtitle, master mix, episode pipeline, main branch, old branches, episode/proof-environment, episode/proof-stylekit.
+# Portrait/Landscape selector: PLANNED / DORMANT / NOT IMPLEMENTED (no flag, menu or selector added).

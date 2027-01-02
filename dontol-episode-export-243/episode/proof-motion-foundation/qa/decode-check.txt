@@ -1,0 +1,1 @@
+ffmpeg -v error -xerror -i /workspace/chats/ee059f8ecd9378d208ec6a9d/env-work/mf-render/fiksi-motion-proof-12s-1080x1920.mp4 -f null - : exit=0 ; stderr_bytes=0

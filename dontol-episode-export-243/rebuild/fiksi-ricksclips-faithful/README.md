@@ -41,7 +41,14 @@ python3 tools/qa_motion.py out/proof.mp4
 ```
 Di VM ini Chromium headless butuh pustaka sistem tambahan (diekspor lewat `LD_LIBRARY_PATH` + `FONTCONFIG_FILE` ke font DejaVu/Lilita). Di PC biasa cukup `npx playwright install chromium`.
 
+## Motion foundation (2027-01-02) — pengganti rencana proof 16,5 dtk di atas
+Rencana shot di `web/story.js` sekarang adalah **proof motion 12,0 dtk / 360 frame / 2 shot** (Beat 2 kampung; label *isolated motion test — bukan perubahan naskah*). Detail: `docs/MOTION-FOUNDATION-REPORT.md` dan `dontol-episode-export-243/episode/proof-motion-foundation/REPORT.md`.
+- `web/views.js` (baru) — view 2D multi-arah additive: front, 3/4, profile, 3/4-belakang, back; dipilih dari heading relatif kamera; `MULTIVIEW = ['dontolkecil','pakdarma','kidA','kidB']` (karakter lain fallback kartu depan `rick.js`).
+- `web/locomotion.js` (baru) — `buildWalker()`: kaki ditanam di koordinat dunia (tanpa sliding), bob, ayunan lengan, langkah putar; berhenti tanpa mulai langkah baru.
+- `web/main.js` — `drawActors` memakai `drawCharView` + kunci tangan ke titik kontak dunia; `window.qcTrace()`; P1: karung goni membengkak berlipat, keranjang anyam, kardus kraft, gerbang pagar 0,7 m.
+- Render ulang proof motion: lihat `docs/MOTION-FOUNDATION-REPORT.md` bagian "Cara render ulang".
+
 ## Batas yang diketahui
-- Proof 540×960 (bukan 1080×1920) untuk video karena render SwiftShader ±3 dtk/frame; stills 1080×1920.
+- Proof video lama (16,5 dtk, 540×960) sudah digantikan proof motion 12,0 dtk 1080×1920 (`episode/proof-motion-foundation/`). Stills tetap 1080×1920.
 - Tanpa audio, tanpa caption bakar (VO terkunci tidak dipakai ulang di proof).
 - Render full episode, skill/mirror produksi penuh, dan perubahan `SCRIPT.md`/`script-lock.json` tidak dilakukan.

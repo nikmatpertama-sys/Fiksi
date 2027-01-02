@@ -1,0 +1,7 @@
+frames 360 | cut frame 310 mad at cut 49.487
+non-cut MAD: median 3.205 p95 12.968 max 20.181
+luma range 57.31..103.85
+freeze frames: 0 []
+pop events: 0 []
+flicker events: 19 [{'f': 9, 'dlum': -1.377}, {'f': 10, 'dlum': -2.381}, {'f': 11, 'dlum': -1.415}, {'f': 13, 'dlum': -1.654}, {'f': 14, 'dlum': -2.195}, {'f': 18, 'dlum': -1.325}, {'f': 64, 'dlum': -1.394}, {'f': 65, 'dlum': -2.192}]
+top non-cut MAD frames: [(78, 20.181), (79, 17.68), (12, 16.556), (11, 16.326), (10, 16.161), (9, 15.944)]

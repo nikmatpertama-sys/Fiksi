@@ -1,0 +1,12 @@
+/workspace/chats/ee059f8ecd9378d208ec6a9d/env-work/mf-render/fiksi-motion-proof-12s-1080x1920.mp4 359 frames
+PASS  anything moving %               100.00   (target >= 95)
+PASS  local (non-camera) moving %     100.00   (target >= 91)
+PASS  dead frames %                     0.00   (target <= 4.5)
+PASS  longest dead stretch s            0.00   (target <= 0.7)
+FAIL  avg moving area %                29.69   (target >= 30)
+FAIL  composition change every s        5.98   (target <= 2.2)
+PASS  hard cuts                         0.00   (target <= 2)
+ok    camera roll frames %             30.36   (advisory >= 25)
+LOW   pull-back frames %                0.28   (advisory >= 14)
+
+RESULT: 2 FAIL(S): add story actions / reactors / background life / parallax, then re-check
